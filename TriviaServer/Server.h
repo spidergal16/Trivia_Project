@@ -39,9 +39,7 @@ private:
 
 	void serve(int port);
 	void acceptClient();
-	void clientHandler(SOCKET clientSocket);
-	static std::string usersToString(const std::set<std::string>& users); // Converts a set of users to string with correct formatting
-	static std::string readFile(std::ifstream& file);
+	void clientHandler(SOCKET clientSocket);	
 
 	SOCKET _serverSocket;
 };

@@ -14,8 +14,6 @@ int main()
 
 		std::thread serverThread(&Server::mainThread, &myServer, 8826);
 		serverThread.join();
-
-
 	}
 	catch (std::exception& e)
 	{
