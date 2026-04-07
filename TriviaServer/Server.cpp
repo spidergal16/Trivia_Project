@@ -86,6 +86,11 @@ void Server::acceptClient()
 	if (client_socket == INVALID_SOCKET)
 		throw std::exception(__FUNCTION__);
 
+	LoginRequestHandler loginHandler;
+
+	std::pair<SOCKET, LoginRequestHandler> newClient(client_socket, loginHandler);
+	m_connectedUsers.emplace(newClient);
+
 	std::cout << "Client accepted. Server and client can speak" << std::endl;
 	// the function that handle the conversation with the client
 	
