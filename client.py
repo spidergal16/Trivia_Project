@@ -1,7 +1,7 @@
 import socket
 
 SERVER_IP = "127.0.0.1"
-SERVER_PORT = 3333
+SERVER_PORT = 8826
 
 def main():
     msgToSend = "hello"
@@ -22,14 +22,14 @@ def main():
         print("Error while trying to connect to the server: ", e)
 
     try:
-        sock.sendall(msgToSend.encode())
         server_msg = sock.recv(1024).decode()
+        sock.sendall(msgToSend.encode())
     except Exception as e:
         print("Error server disconnected or other error: ", e)
 
     print(server_msg)
 
     sock.close()
-    
+
 if __name__ == "__main__":
     main()
