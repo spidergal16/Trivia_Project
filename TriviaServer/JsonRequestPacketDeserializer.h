@@ -2,6 +2,8 @@
 #include <string>
 #include <vector>
 
+#include "nlohmann/json.hpp"
+
 class JsonRequestPacketDeserializer
 {
 public:
@@ -49,4 +51,6 @@ public:
 	static CreateRoomRequest deserializeCreateRoomRequest(std::vector<unsigned char> buffer);
 
 	static SubmitAnswerRequest deserializeSubmitAnswerRequest(std::vector<unsigned char> buffer);
+
+	static void to_json(nlohmann::json& j, const std::vector<unsigned char> buffer);	
 };
