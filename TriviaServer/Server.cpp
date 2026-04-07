@@ -84,8 +84,10 @@ void Server::acceptClient()
 
 
 void Server::clientHandler(SOCKET clientSocket)
-{						
-	std::string message = Helper::getHelloMessage(clientSocket);			
-			
-	Helper::sendData(clientSocket, "hello");
+{									
+	Helper::sendData(clientSocket, "Hello");
+
+	std::string message = Helper::getHelloMessage(clientSocket);
+	
+	std::cout << message << std::endl;
 }
