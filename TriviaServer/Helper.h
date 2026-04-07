@@ -24,6 +24,7 @@ public:
 	static void sendData(SOCKET sc, std::string message);	
 	static std::string getPaddedNumber(int num, int digits);
 	static std::string getHelloMessage(SOCKET sc);
+	static void waitForInput();
 
 private:
 	static char* getPartFromSocket(SOCKET sc, int bytesNum);

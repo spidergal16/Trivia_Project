@@ -2,6 +2,7 @@
 
 #include "WSAInitializer.h"
 #include "Server.h"
+#include "Helper.h"
 #include <iostream>
 #include <exception>
 
@@ -13,7 +14,10 @@ int main()
 		Server myServer;
 
 		std::thread serverThread(&Server::mainThread, &myServer, 8826);
-		serverThread.join();
+		serverThread.detach();
+
+		std::thread exitThread(&Helper::waitForInput);
+		exitThread.join();
 	}
 	catch (std::exception& e)
 	{

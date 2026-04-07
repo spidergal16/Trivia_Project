@@ -54,6 +54,18 @@ std::string Helper::getHelloMessage(SOCKET sc)
 	return res;
 }
 
+void Helper::waitForInput()
+{
+	std::string userInput = "";
+
+	while (userInput != "EXIT")
+	{
+		std::cin >> userInput;
+	}
+
+	exit(1);
+}
+
 // recieve data from socket according byteSize
 // this is private function
 char* Helper::getPartFromSocket(SOCKET sc, int bytesNum)

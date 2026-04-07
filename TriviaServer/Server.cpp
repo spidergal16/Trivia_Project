@@ -50,15 +50,31 @@ void Server::serve(int port)
 	{
 		// the main thread is only accepting clients 
 		// and add then to the list of handlers
-		std::cout << "Waiting for client connection request" << std::endl;
-		acceptClient();		
+		std::cout << "Waiting for client connection request" << std::endl;		
+		try
+		{
+			acceptClient();
+		}
+		
+		catch (const std::exception& e)
+		{
+			std::cerr << e.what() << std::endl;
+		}
 	}
 }
 
 void Server::mainThread(int port)
 {
-	std::thread connectorThread(&Server::serve, this, port);
-	connectorThread.detach();
+	try
+	{		
+		std::thread connectorThread(&Server::serve, this, port);
+		connectorThread.detach();
+	}
+	
+	catch (const std::exception& e)
+	{
+		std::cout << e.what() << std::endl;
+	}
 
 	while (true)
 	{
