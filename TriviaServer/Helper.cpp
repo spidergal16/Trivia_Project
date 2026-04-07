@@ -63,7 +63,7 @@ void Helper::waitForInput()
 		std::cin >> userInput;
 	}
 
-	exit(1);
+	exit(0);
 }
 
 // recieve data from socket according byteSize

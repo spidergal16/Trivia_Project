@@ -75,11 +75,6 @@ void Server::mainThread(int port)
 	{
 		std::cout << e.what() << std::endl;
 	}
-
-	while (true)
-	{
-
-	}
 }
 
 void Server::acceptClient()
