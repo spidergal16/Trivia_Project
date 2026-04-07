@@ -4,8 +4,8 @@
 class LoginRequestHandler : public IRequestHandler
 {
 public:
-	bool isRequestRelevant(RequestInfo);
-	RequestResult handleRequest(RequestInfo);
+	bool isRequestRelevant(RequestInfo reqInfo) override;
+	RequestResult handleRequest(RequestInfo reqInfo) override;
 
 private:
 	RequestResult login(RequestInfo);
