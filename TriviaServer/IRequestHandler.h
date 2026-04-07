@@ -4,6 +4,7 @@
 
 class IRequestHandler
 {
+public:
 	typedef struct RequestInfo
 	{
 		unsigned char id;
@@ -17,8 +18,6 @@ class IRequestHandler
 		IRequestHandler* newHandler;
 	} RequestResult;
 
-
-public:
 	virtual bool isRequestRelevant(RequestInfo reqInfo) = 0;
 	virtual RequestResult handleRequest(RequestInfo reqInfo) = 0;
 };
