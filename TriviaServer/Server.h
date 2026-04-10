@@ -2,6 +2,7 @@
 
 #include "IRequestHandler.h"
 #include "LoginRequestHandler.h"
+#include "Communicator.h"
 
 #include <WinSock2.h>
 #include <Windows.h>
@@ -20,16 +21,6 @@ class Server
 public:
 	Server();
 	~Server();	
-	void mainThread(int port);		
-
-private:
-	// Fields	
-	std::map<SOCKET, IRequestHandler> m_connectedUsers;
-
-	void serve(int port);
-	void acceptClient();
-	void clientHandler(SOCKET clientSocket);	
-
-	SOCKET _serverSocket;
+	void run(int port);			
 };
 
