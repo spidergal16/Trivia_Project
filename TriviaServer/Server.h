@@ -13,14 +13,9 @@
 #include <string>
 #include <map>
 
-#include <mutex>
-#include <condition_variable>
-
 class Server
 {
-public:
-	Server();
-	~Server();	
+public:	
 	void run(int port);			
 };
 

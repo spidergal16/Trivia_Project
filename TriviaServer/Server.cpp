@@ -4,14 +4,14 @@
 #include <exception>
 
 #include <thread>
-#include <chrono>
 
 void Server::run(int port)
 {
 	try
 	{
-		std::thread connectorThread(&Communicator::startHandleRequests, this, port);
-		connectorThread.detach();
+		Communicator communicator;
+
+		communicator.startHandleRequests();
 	}
 
 	catch (const std::exception& e)

@@ -22,7 +22,7 @@ public:
 
 private:
 	SOCKET m_serverSocket;
-	std::map<SOCKET, IRequestHandler*> m_clients;
+	std::map<SOCKET, LoginRequestHandler*> m_clients;
 
 	void bindAndListen();
 	void handleNewClient(SOCKET soc);
