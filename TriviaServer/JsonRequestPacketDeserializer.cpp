@@ -53,6 +53,33 @@ JsonRequestPacketDeserializer::JoinRoomRequest JsonRequestPacketDeserializer::de
     return joinRoomInfo;
 }
 
+JsonRequestPacketDeserializer::CreateRoomRequest JsonRequestPacketDeserializer::deserializeCreateRoomRequest(std::vector<unsigned char> buffer)
+{
+    nlohmann::json jsonInfo;
+    to_json(jsonInfo, buffer);
+
+    CreateRoomRequest createRoomInfo;
+
+    createRoomInfo.maxUsers = jsonInfo.at("maxUsers");
+    createRoomInfo.questionCount = jsonInfo.at("questionCount");
+    createRoomInfo.questionTimeout = jsonInfo.at("questionTimeout");
+    createRoomInfo.roomName = jsonInfo.at("roomName");
+
+    return createRoomInfo;
+}
+
+JsonRequestPacketDeserializer::SubmitAnswerRequest JsonRequestPacketDeserializer::deserializeSubmitAnswerRequest(std::vector<unsigned char> buffer)
+{
+    nlohmann::json jsonInfo;
+    to_json(jsonInfo, buffer);
+
+    SubmitAnswerRequest submitAnswerInfo;
+
+    submitAnswerInfo.answerId = jsonInfo.at("answerId");
+
+    return submitAnswerInfo;
+}
+
 void JsonRequestPacketDeserializer::to_json(nlohmann::json& j, const std::vector<unsigned char> buffer)
 { 
     int i = 0;
