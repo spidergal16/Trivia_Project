@@ -11,6 +11,6 @@ private:
 	RequestResult login(RequestInfo);
 	RequestResult signup(RequestInfo);
 
-	LoginManager& m_loginManager;
-	RequestHandlerFactory& m_handlerFactory;
+	/*LoginManager& m_loginManager;
+	RequestHandlerFactory& m_handlerFactory;*/
 };

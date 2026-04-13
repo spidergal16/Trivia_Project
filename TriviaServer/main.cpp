@@ -8,6 +8,7 @@
 
 int main()
 {
+	std::cout << sizeof(int) << std::endl;
 	try
 	{
 		WSAInitializer wsaInit;
