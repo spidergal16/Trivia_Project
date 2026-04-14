@@ -77,7 +77,19 @@ void Communicator::bindAndListen()
 
 void Communicator::handleNewClient(SOCKET soc)
 {
-	std::string message = Helper::getHelloMessage(soc);
+	int code = 0;
+	std::vector<unsigned char> message = Helper::getMessage(soc, &code);
 
-	std::cout << message << std::endl;
+	// Handle login requests
+	if (code == LOGIN_CODE)
+	{
+		JsonRequestPacketDeserializer::LoginRequest loginInfo = JsonRequestPacketDeserializer::deserializeLoginRequest(message);
+	}
+
+	// Handle sign up requests
+	else if (code == SIGNUP_CODE)
+	{
+		JsonRequestPacketDeserializer::SignUpRequest signUpInfo = JsonRequestPacketDeserializer::deserializeSignUpRequest(message);
+	}
+	
 }
