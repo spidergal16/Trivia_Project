@@ -3,6 +3,8 @@
 #include "IRequestHandler.h"
 #include "LoginRequestHandler.h"
 #include "Helper.h"
+#include "JsonRequestPacketDeserializer.h"
+#include "JsonResponsePacketSerializer.h"
 
 #include <WinSock2.h>
 #include <Windows.h>
@@ -25,5 +27,5 @@ private:
 	std::map<SOCKET, LoginRequestHandler*> m_clients;
 
 	void bindAndListen();
-	void handleNewClient(SOCKET soc);
+	void handleNewClient(SOCKET soc);	
 };

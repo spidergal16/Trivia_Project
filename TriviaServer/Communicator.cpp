@@ -77,8 +77,6 @@ void Communicator::bindAndListen()
 
 void Communicator::handleNewClient(SOCKET soc)
 {
-	Helper::sendData(soc, "Hello");
-
 	std::string message = Helper::getHelloMessage(soc);
 
 	std::cout << message << std::endl;
