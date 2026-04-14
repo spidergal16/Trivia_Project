@@ -50,7 +50,7 @@ string Helper::getPaddedNumber(int num, int digits)
 std::vector<unsigned char> Helper::getMessage(SOCKET sc)
 {	
 	string code(getPartFromSocket(sc, 1));
-	int codeInt = static_cast<int>(static_cast<unsigned char>(code[0])) << 24;
+	int codeInt = static_cast<int>(static_cast<unsigned char>(code[0]));
 
 	if (codeInt != LOGIN_CODE && codeInt != SIGNUP_CODE && codeInt != LOGOUT_CODE)
 	{
