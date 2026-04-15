@@ -4,13 +4,13 @@ bool LoginRequestHandler::isRequestRelevant(RequestInfo reqInfo)
 {
     if (reqInfo.buffer.size() <= 5)
     {
-
+        return false;
     }
-    return false;
+    return true;
 }
 
 RequestResult LoginRequestHandler::handleRequest(RequestInfo reqInfo)
 {
-
-    return RequestResult();
+    
+    return 
 }
