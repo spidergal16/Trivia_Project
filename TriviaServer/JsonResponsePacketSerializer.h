@@ -52,10 +52,10 @@ typedef struct GetPlayersInRoomResponse
 class JsonResponsePacketSerializer
 {
 public:
-	Buffer serializeResponse(ErrorResponse response);
-	Buffer serializeResponse(LoginResponse response);
-	Buffer serializeResponse(SignupResponse response);
-	Buffer serializeResponse(LogoutResponse response);
+	static Buffer serializeResponse(ErrorResponse response);
+	static Buffer serializeResponse(LoginResponse response);
+	static Buffer serializeResponse(SignupResponse response);
+	static Buffer serializeResponse(LogoutResponse response);
 	/*Buffer serializeResponse(GetRoomsResponse response);
 	Buffer serializerResponse(GetPlayersInRoomResponse response);
 	Buffer serializeResponse(JoinRoomResponse response);

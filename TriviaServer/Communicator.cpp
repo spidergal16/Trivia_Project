@@ -84,6 +84,14 @@ void Communicator::handleNewClient(SOCKET soc)
 	if (code == LOGIN_CODE)
 	{
 		JsonRequestPacketDeserializer::LoginRequest loginInfo = JsonRequestPacketDeserializer::deserializeLoginRequest(message);
+
+		LoginResponse response;
+		response.status = 1;
+
+		std::vector<unsigned char> responseBuffer = JsonResponsePacketSerializer::serializeResponse(response);
+		std::string responseStr(responseBuffer.begin(), responseBuffer.end());
+
+		Helper::sendData(soc, responseStr);
 	}
 
 	// Handle sign up requests
