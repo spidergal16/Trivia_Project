@@ -84,15 +84,17 @@ void Communicator::handleNewClient(SOCKET soc)
 	time_t receivalTime;
 	time(&receivalTime);
 
+	// Create the request's info
 	IRequestHandler::RequestInfo reqInfo;
 	reqInfo.buffer = message;
 	reqInfo.receivalTime = receivalTime;
-	currentId++;
+	currentId++; // Increment the id
 	reqInfo.id = currentId;
 
 	// Handle login requests
 	if (code == LOGIN_CODE)
 	{
+		// Send the result to the user
 		IRequestHandler::RequestResult result = (m_clients.at(soc))->handleRequest(reqInfo);
 
 		std::string responseStr((result.response).begin(), (result.response).end());		
