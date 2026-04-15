@@ -1,5 +1,7 @@
 #include "Communicator.h"
 
+unsigned char currentId;
+
 Communicator::Communicator()
 {
 	// this server use TCP. that why SOCK_STREAM & IPPROTO_TCP
@@ -65,8 +67,8 @@ void Communicator::bindAndListen()
 
 	LoginRequestHandler loginHandler;
 
-	std::pair<SOCKET, LoginRequestHandler> newClient(client_socket, loginHandler);
-	m_clients.emplace(newClient);
+	std::pair<SOCKET, LoginRequestHandler> newClientHandler(client_socket, loginHandler);
+	m_clients.emplace(newClientHandler);
 
 	std::cout << "Client accepted. Server and client can speak" << std::endl;
 	// the function that handle the conversation with the client
@@ -79,17 +81,21 @@ void Communicator::handleNewClient(SOCKET soc)
 {
 	int code = 0;
 	std::vector<unsigned char> message = Helper::getMessage(soc, &code);
+	time_t receivalTime;
+	time(&receivalTime);
+
+	IRequestHandler::RequestInfo reqInfo;
+	reqInfo.buffer = message;
+	reqInfo.receivalTime = receivalTime;
+	currentId++;
+	reqInfo.id = currentId;
 
 	// Handle login requests
 	if (code == LOGIN_CODE)
 	{
-		JsonRequestPacketDeserializer::LoginRequest loginInfo = JsonRequestPacketDeserializer::deserializeLoginRequest(message);
+		IRequestHandler::RequestResult result = (m_clients.at(soc))->handleRequest(reqInfo);
 
-		LoginResponse response;
-		response.status = 1;
-
-		std::vector<unsigned char> responseBuffer = JsonResponsePacketSerializer::serializeResponse(response);
-		std::string responseStr(responseBuffer.begin(), responseBuffer.end());
+		std::string responseStr((result.response).begin(), (result.response).end());		
 
 		Helper::sendData(soc, responseStr);
 	}
@@ -97,15 +103,7 @@ void Communicator::handleNewClient(SOCKET soc)
 	// Handle sign up requests
 	else if (code == SIGNUP_CODE)
 	{
-		JsonRequestPacketDeserializer::SignUpRequest signUpInfo = JsonRequestPacketDeserializer::deserializeSignUpRequest(message);
-
-		SignupResponse response;
-		response.status = 1;
-
-		std::vector<unsigned char> responseBuffer = JsonResponsePacketSerializer::serializeResponse(response);
-		std::string responseStr(responseBuffer.begin(), responseBuffer.end());
-
-		Helper::sendData(soc, responseStr);
+		
 	}
 	
 }
