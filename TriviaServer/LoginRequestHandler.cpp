@@ -1,5 +1,8 @@
 #include "LoginRequestHandler.h"
 
+#include "JsonRequestPacketDeserializer.h"
+#include "JsonResponsePacketSerializer.h"
+
 bool LoginRequestHandler::isRequestRelevant(RequestInfo reqInfo)
 {
     if (reqInfo.buffer.size() <= 5)
@@ -9,13 +12,58 @@ bool LoginRequestHandler::isRequestRelevant(RequestInfo reqInfo)
     return true;
 }
 
-RequestResult LoginRequestHandler::handleRequest(RequestInfo reqInfo)
+IRequestHandler::RequestResult LoginRequestHandler::handleRequest(RequestInfo reqInfo)
 {
-    JsonRequestPacketDeserializer::LoginRequest loginInfo = JsonRequestPacketDeserializer::deserializeLoginRequest(message);
+    int codeInt = static_cast<int>(static_cast<unsigned char>(reqInfo.buffer[0]));
 
-    LoginResponse response;
-    response.status = 1;
+    if (codeInt == LOGIN_CODE)
+    {
+        return this->login(reqInfo);
+    }
 
-    std::vector<unsigned char> responseBuffer = JsonResponsePacketSerializer::serializeResponse(response);
-    return 
+    else if (codeInt == SIGNUP_CODE)
+    {
+        return this->signup(reqInfo);
+    }
+
+    else
+    {
+        throw std::runtime_error("Invalid code!");
+    }
+}
+
+IRequestHandler::RequestResult LoginRequestHandler::login(RequestInfo reqInfo)
+{
+    JsonRequestPacketDeserializer::LoginRequest logRequest = JsonRequestPacketDeserializer::deserializeLoginRequest(reqInfo.buffer);
+
+    unsigned int status = m_loginManager.login(logRequest.username, logRequest.password);
+
+    JsonResponsePacketSerializer::LoginResponse logResponse;
+    logResponse.status = status;
+
+    Buffer responseBuffer = JsonResponsePacketSerializer::serializeResponse(logResponse);
+
+    IRequestHandler::RequestResult reqResult;
+    reqResult.response = responseBuffer;
+    reqResult.newHandler = nullptr;
+
+    return reqResult;
+}
+
+IRequestHandler::RequestResult LoginRequestHandler::signup(RequestInfo reqInfo)
+{
+    JsonRequestPacketDeserializer::SignUpRequest signUpRequest = JsonRequestPacketDeserializer::deserializeSignUpRequest(reqInfo.buffer);
+
+    unsigned int status = m_loginManager.signup(signUpRequest.username, signUpRequest.password);
+
+    JsonResponsePacketSerializer::SignupResponse signUpResponse;
+    signUpResponse.status = status;
+
+    Buffer responseBuffer = JsonResponsePacketSerializer::serializeResponse(signUpResponse);
+
+    IRequestHandler::RequestResult reqResult;
+    reqResult.response = responseBuffer;
+    reqResult.newHandler = nullptr;
+
+    return reqResult;
 }
