@@ -1,5 +1,10 @@
 #pragma once
 #include "IRequestHandler.h"
+#include "LoginManager.h"
+
+#define LOGIN_CODE 102
+#define SIGNUP_CODE 103
+
 
 class LoginRequestHandler : public IRequestHandler
 {
@@ -11,6 +16,6 @@ private:
 	RequestResult login(RequestInfo reqInfo);
 	RequestResult signup(RequestInfo reqInfo);
 
-	/*LoginManager& m_loginManager;
-	RequestHandlerFactory& m_handlerFactory;*/
+	LoginManager& m_loginManager;
+	RequestHandlerFactory& m_handlerFactory;
 };
