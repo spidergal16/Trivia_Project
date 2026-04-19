@@ -49,3 +49,21 @@ IRequestHandler::RequestResult LoginRequestHandler::login(RequestInfo reqInfo)
 
     return reqResult;
 }
+
+IRequestHandler::RequestResult LoginRequestHandler::signup(RequestInfo reqInfo)
+{
+    JsonRequestPacketDeserializer::SignUpRequest signUpRequest = JsonRequestPacketDeserializer::deserializeSignUpRequest(reqInfo.buffer);
+
+    unsigned int status = m_loginManager.signup(signUpRequest.username, signUpRequest.password);
+
+    JsonResponsePacketSerializer::SignupResponse signUpResponse;
+    signUpResponse.status = status;
+
+    Buffer responseBuffer = JsonResponsePacketSerializer::serializeResponse(signUpResponse);
+
+    IRequestHandler::RequestResult reqResult;
+    reqResult.response = responseBuffer;
+    reqResult.newHandler = nullptr;
+
+    return reqResult;
+}
