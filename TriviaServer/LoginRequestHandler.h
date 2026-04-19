@@ -8,8 +8,8 @@ public:
 	RequestResult handleRequest(RequestInfo reqInfo) override;
 
 private:
-	RequestResult login(RequestInfo);
-	RequestResult signup(RequestInfo);
+	RequestResult login(RequestInfo reqInfo);
+	RequestResult signup(RequestInfo reqInfo);
 
 	/*LoginManager& m_loginManager;
 	RequestHandlerFactory& m_handlerFactory;*/
