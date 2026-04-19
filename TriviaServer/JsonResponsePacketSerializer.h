@@ -13,31 +13,6 @@ using json = nlohmann::json;
 using Byte = unsigned char;
 using Buffer = std::vector<Byte>;
 
-typedef struct ErrorResponse
-{
-	std::string message;
-} ErrorResponse;
-
-typedef struct LoginResponse
-{
-	unsigned int status;
-} LoginResponse;
-
-typedef struct SignupResponse
-{
-	unsigned int status;
-} SignupResponse;
-
-typedef struct LogoutResponse
-{
-	unsigned int status;
-} LogoutResponse;
-
-typedef struct LogoutResponse
-{
-	unsigned int status;
-} LogoutResponse;
-
 //typedef struct GetRoomsResponse
 //{
 //	unsigned int status;
@@ -52,6 +27,31 @@ typedef struct GetPlayersInRoomResponse
 class JsonResponsePacketSerializer
 {
 public:
+	typedef struct ErrorResponse
+	{
+		std::string message;
+	} ErrorResponse;
+
+	typedef struct LoginResponse
+	{
+		unsigned int status;
+	} LoginResponse;
+
+	typedef struct SignupResponse
+	{
+		unsigned int status;
+	} SignupResponse;
+
+	typedef struct LogoutResponse
+	{
+		unsigned int status;
+	} LogoutResponse;
+
+	typedef struct LogoutResponse
+	{
+		unsigned int status;
+	} LogoutResponse;
+
 	static Buffer serializeResponse(ErrorResponse response);
 	static Buffer serializeResponse(LoginResponse response);
 	static Buffer serializeResponse(SignupResponse response);
