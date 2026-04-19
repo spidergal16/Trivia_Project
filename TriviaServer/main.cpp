@@ -14,7 +14,7 @@ int main()
 		WSAInitializer wsaInit;
 		Server myServer;
 
-		std::thread serverThread(&Server::mainThread, &myServer, 8826);
+		std::thread serverThread(&Server::run, &myServer, 8826);
 		serverThread.detach();
 
 		std::thread exitThread(&Helper::waitForInput);
