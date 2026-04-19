@@ -5,11 +5,18 @@
 
 #define DB_FILE_NAME "TriviaDB.sqlite"
 
-class SqliteDatabase : IDatabase
+class SqliteDatabase : public IDatabase
 {
+public:
+	virtual ~SqliteDatabase() = default;
+
 	bool open() override;
 	bool close() override;
-	bool doesUserExist(std::string username) const override;
-	bool doesPasswordMatch(std::string username, std::string passwrod) const override;	
-	int addNewUser(std::string username, std::string password, std::string email) const override;
+	bool doesUserExist(const std::string& username) const override;
+	bool doesPasswordMatch(const std::string& username, const std::string& passwrod) const override;
+	int addNewUser(const std::string& username, const std::string& password, const std::string& email) const override;
+
+private:
+	sqlite3* db;
+
 };
