@@ -2,7 +2,9 @@
 
 LoginRequestHandler* RequestHandlerFactory::createLoginRequestHandler()
 {
-    return nullptr;
+    LoginRequestHandler* loginHandler = new LoginRequestHandler;
+
+    return loginHandler;
 }
 
 LoginManager& RequestHandlerFactory::getLoginManager()

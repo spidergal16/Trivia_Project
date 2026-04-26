@@ -1,6 +1,7 @@
 #pragma once
 #include "IRequestHandler.h"
 #include "LoginManager.h"
+#include "RequestHandlerFactory.h"
 
 #define LOGIN_CODE 102
 #define SIGNUP_CODE 103
