@@ -3,7 +3,7 @@
 #include <vector>
 #include <string>
 
-class Helper
+class LoginManager
 {
 public:
 	SignUpStatus signup(std::string username, std::string password, std::string mail);
