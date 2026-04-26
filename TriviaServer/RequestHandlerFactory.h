@@ -11,5 +11,5 @@ private:
 
 public:
 	LoginRequestHandler* createLoginRequestHandler();
-	LoginManager& getLoginManager() const;
+	LoginManager& getLoginManager();
 };
