@@ -1,6 +1,11 @@
 #include "LoggedUser.h"
 
-std::string LoggedUser::getUsername()
+LoggedUser::LoggedUser(string username)
 {
-    return this->m_username;
+	this->m_username = username;
+}
+
+string LoggedUser::getUsername() const
+{
+	return this->m_username;
 }
