@@ -59,7 +59,7 @@ IRequestHandler::RequestResult LoginRequestHandler::signup(RequestInfo reqInfo)
 {
     JsonRequestPacketDeserializer::SignUpRequest signUpRequest = JsonRequestPacketDeserializer::deserializeSignUpRequest(reqInfo.buffer);
 
-    unsigned int status = m_loginManager.signup(signUpRequest.username, signUpRequest.password);
+    unsigned int status = m_loginManager.signup(signUpRequest.username, signUpRequest.password, signUpRequest.email);
 
     JsonResponsePacketSerializer::SignupResponse signUpResponse;
     signUpResponse.status = status;
