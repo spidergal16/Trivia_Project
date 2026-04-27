@@ -17,7 +17,7 @@ void Server::run(int port)
 {
 	try
 	{		
-		Communicator communicator;
+		Communicator communicator(this->m_handlerFactory);
 
 		communicator.startHandleRequests();
 	}

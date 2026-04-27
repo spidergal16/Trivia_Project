@@ -2,11 +2,13 @@
 
 unsigned char currentId;
 
-Communicator::Communicator()
+Communicator::Communicator(RequestHandlerFactory factory)
 {
 	// this server use TCP. that why SOCK_STREAM & IPPROTO_TCP
 	// if the server use UDP we will use: SOCK_DGRAM & IPPROTO_UDP
 	m_serverSocket = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);	
+
+	this->m_handlerFactory = factory;
 
 	if (m_serverSocket == INVALID_SOCKET)
 		throw std::exception(__FUNCTION__ " - socket");
@@ -65,9 +67,9 @@ void Communicator::bindAndListen()
 	if (client_socket == INVALID_SOCKET)
 		throw std::runtime_error(__FUNCTION__);
 
-	LoginRequestHandler loginHandler;
+	LoginRequestHandler* loginHandler = this->m_handlerFactory.createLoginRequestHandler();
 
-	std::pair<SOCKET, LoginRequestHandler> newClientHandler(client_socket, loginHandler);
+	std::pair<SOCKET, LoginRequestHandler*> newClientHandler(client_socket, loginHandler);
 	m_clients.emplace(newClientHandler);
 
 	std::cout << "Client accepted. Server and client can speak" << std::endl;
