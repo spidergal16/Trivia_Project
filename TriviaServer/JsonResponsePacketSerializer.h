@@ -78,11 +78,36 @@ typedef struct getHighScoreResponse
 class JsonResponsePacketSerializer
 {
 public:
-	Buffer serializeResponse(ErrorResponse response);
-	Buffer serializeResponse(LoginResponse response);
-	Buffer serializeResponse(SignupResponse response);
-	Buffer serializeResponse(LogoutResponse response);
-	Buffer serializeResponse(GetRoomsResponse response);
+	typedef struct ErrorResponse
+	{
+		std::string message;
+	} ErrorResponse;
+
+	typedef struct LoginResponse
+	{
+		IRequestHandler::RequestResult status;
+	} LoginResponse;
+
+	typedef struct SignupResponse
+	{
+		unsigned int status;
+	} SignupResponse;
+
+	typedef struct LogoutResponse
+	{
+		unsigned int status;
+	} LogoutResponse;
+
+	typedef struct LogoutResponse
+	{
+		unsigned int status;
+	} LogoutResponse;
+
+	static Buffer serializeResponse(ErrorResponse response);
+	static Buffer serializeResponse(LoginResponse response);
+	static Buffer serializeResponse(SignupResponse response);
+	static Buffer serializeResponse(LogoutResponse response);
+	/*Buffer serializeResponse(GetRoomsResponse response);
 	Buffer serializerResponse(GetPlayersInRoomResponse response);
 	Buffer serializeResponse(JoinRoomResponse response);
 	Buffer serializeResponse(CreateRoomResponse response);
@@ -98,5 +123,5 @@ public:
 	Buffer serializeResponse(LeaveGameResponse response);*/
 
 private:
-	void buildBuffer(Buffer& buffer, const Byte& msgCode, const json& j);
+	static void buildBuffer(Buffer& buffer, const Byte& msgCode, const json& j);
 };
