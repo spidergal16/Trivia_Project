@@ -1,6 +1,6 @@
 #include "JsonResponsePacketSerializer.h"
 
-void buildBuffer(Buffer& buffer, const Byte& msgCode, const json& j)
+void JsonResponsePacketSerializer::buildBuffer(Buffer& buffer, const Byte& msgCode, const json& j)
 {
     buffer.push_back(msgCode);
 

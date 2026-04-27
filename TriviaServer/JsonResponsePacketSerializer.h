@@ -72,5 +72,5 @@ public:
 	Buffer serializeResponse(LeaveGameResponse response);*/
 
 private:
-	void buildBuffer(const Byte& msgCode,const int& jsonLength, const json& j);
+	void buildBuffer(Buffer& buffer, const Byte& msgCode, const json& j);
 };
