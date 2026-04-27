@@ -47,11 +47,32 @@ string Helper::getPaddedNumber(int num, int digits)
 
 }
 
-std::string Helper::getHelloMessage(SOCKET sc)
-{
-	char* s = getPartFromSocket(sc, 5, 0);
-	string res(s);
-	return res;
+std::vector<unsigned char> Helper::getMessage(SOCKET sc, int* codeInput)
+{	
+	string code(getPartFromSocket(sc, 1));
+	int codeInt = static_cast<int>(static_cast<unsigned char>(code[0]));
+
+	if (codeInt != LOGIN_CODE && codeInt != SIGNUP_CODE && codeInt != LOGOUT_CODE)
+	{
+		throw std::runtime_error("Invalid Code!");
+	}
+
+	*codeInput = codeInt;
+
+	string lengthStr(getPartFromSocket(sc, 4));
+
+	int length = (static_cast<int>(static_cast<unsigned char>(lengthStr[0])) << 24) |
+		(static_cast<int>(static_cast<unsigned char>(lengthStr[1])) << 16) |
+		(static_cast<int>(static_cast<unsigned char>(lengthStr[2])) << 8) |
+		(static_cast<int>(static_cast<unsigned char>(lengthStr[3])));
+
+	string messageData(getPartFromSocket(sc, length));
+
+	string messageStr = code + lengthStr + messageData;
+
+	std::vector<unsigned char> messageVector(messageStr.begin(), messageStr.end());
+	
+	return messageVector;
 }
 
 void Helper::waitForInput()
