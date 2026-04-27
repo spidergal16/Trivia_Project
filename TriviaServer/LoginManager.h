@@ -1,6 +1,7 @@
 #pragma once
 #include "LoggedUser.h"
 #include "IRequestHandler.h"
+#include "IDatabase.h"
 #include <string>
 #include <vector>
 

@@ -101,6 +101,8 @@ void Communicator::handleNewClient(SOCKET soc)
 
 		std::string responseStr((result.response).begin(), (result.response).end());		
 
+		
+
 		Helper::sendData(soc, responseStr);
 	}
 
