@@ -98,11 +98,6 @@ public:
 		unsigned int status;
 	} LogoutResponse;
 
-	typedef struct LogoutResponse
-	{
-		unsigned int status;
-	} LogoutResponse;
-
 	static Buffer serializeResponse(ErrorResponse response);
 	static Buffer serializeResponse(LoginResponse response);
 	static Buffer serializeResponse(SignupResponse response);
