@@ -1,0 +1,55 @@
+#include "LoginManager.h"
+
+unsigned int LoginManager::signup(string username, string password, string mail)
+{
+    bool isUsernameValid = !(m_database->m_doesUserExist(username));
+    if (isUsernameValid == false)
+    {
+        return 0;
+    }
+
+    int userId = m_database->addNewUser(username, password, mail);
+
+    if (userId == -1)
+    {
+        return 0;
+    }
+
+    return 1;
+}
+
+unsigned int LoginManager::login(string username, string password)
+{
+    bool isUsernameValid = (m_database->m_doesUserExist(username));
+
+    if (isUsernameValid == false)
+    {
+        return 0;
+    }
+
+    LoggedUser user = LoggedUser(username);
+    this->m_loggedUsers.push_back(user);
+
+    return 1;
+}
+
+unsigned int LoginManager::logout(string username)
+{
+    bool isUsernameValid = (m_database->m_doesUserExist(username));
+
+    if (isUsernameValid == false)
+    {
+        return 0;
+    }
+
+    for (auto it = m_loggedUsers.begin(); it != m_loggedUsers.end(); ++it)
+    {
+        if (it->getUsername() == username)
+        {
+            m_loggedUsers.erase(it);
+            it = m_loggedUsers.end();
+        }
+    }
+
+    return 1;
+}
