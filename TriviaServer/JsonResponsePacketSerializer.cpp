@@ -1,6 +1,18 @@
 #include "JsonResponsePacketSerializer.h"
 
-void buildBuffer(Buffer& buffer, const Byte& msgCode, const json& j)
+void to_json(json& j, const RoomData& room)
+{
+    j = json{
+        {"id", room.id},
+        {"name", room.name},
+        {"maxPlayers", room.maxPlayers},
+        {"numOfQuestionsInGame", room.numOfQuestionsInGame},
+        {"timePerQuestion", room.timePerQuestion},
+        {"isActive", room.isActive}
+    };
+}
+
+void JsonResponsePacketSerializer::buildBuffer(Buffer& buffer, const Byte& msgCode, const json& j)
 {
     buffer.push_back(msgCode);
 
@@ -65,6 +77,61 @@ Buffer JsonResponsePacketSerializer::serializeResponse(LogoutResponse response)
     json j = json{ {"status", response.status} };
 
     buildBuffer(buffer, msgCode, j);
+
+    return buffer;
+}
+
+Buffer JsonResponsePacketSerializer::serializeResponse(GetRoomsResponse response)
+{
+    Buffer buffer;
+    Byte msgCode = static_cast<Byte>(GET_ROOMS_CODE);
+    json j = json{ {"status", response.status}, {"rooms", response.rooms} };
+
+    this->buildBuffer(buffer, msgCode, j);
+
+    return buffer;
+}
+
+Buffer JsonResponsePacketSerializer::serializerResponse(GetPlayersInRoomResponse response)
+{
+    Buffer buffer;
+    Byte msgCode = static_cast<Byte>(GET_PLAYERS_IN_ROOM_CODE);
+    json j = json{ {"room", response.room} };
+
+    this->buildBuffer(buffer, msgCode, j);
+
+    return buffer;
+}
+
+Buffer JsonResponsePacketSerializer::serializeResponse(JoinRoomResponse response)
+{
+    Buffer buffer;
+    Byte msgCode = static_cast<Byte>(JOIN_ROOM_CODE);
+    json j = json{ {"status", response.status} };
+
+    this->buildBuffer(buffer, msgCode, j);
+
+    return buffer;
+}
+
+Buffer JsonResponsePacketSerializer::serializeResponse(CreateRoomResponse response)
+{
+    Buffer buffer;
+    Byte msgCode = static_cast<Byte>(CREATE_ROOM_CODE);
+    json j = json{ {"status", response.status} };
+
+    this->buildBuffer(buffer, msgCode, j);
+
+    return buffer;
+}
+
+Buffer JsonResponsePacketSerializer::serializeResponse(getHighScoreResponse response)
+{
+    Buffer buffer;
+    Byte msgCode = static_cast<Byte>(GET_HIGH_SCORE_CODE);
+    json j = json{ {"status", response.status}, {"statistics", response.statistics} };
+
+    this->buildBuffer(buffer, msgCode, j);
 
     return buffer;
 }
