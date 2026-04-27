@@ -13,31 +13,6 @@ using json = nlohmann::json;
 using Byte = unsigned char;
 using Buffer = std::vector<Byte>;
 
-typedef struct ErrorResponse
-{
-	std::string message;
-} ErrorResponse;
-
-typedef struct LoginResponse
-{
-	unsigned int status;
-} LoginResponse;
-
-typedef struct SignupResponse
-{
-	unsigned int status;
-} SignupResponse;
-
-typedef struct LogoutResponse
-{
-	unsigned int status;
-} LogoutResponse;
-
-typedef struct LogoutResponse
-{
-	unsigned int status;
-} LogoutResponse;
-
 //typedef struct GetRoomsResponse
 //{
 //	unsigned int status;
@@ -52,10 +27,35 @@ typedef struct GetPlayersInRoomResponse
 class JsonResponsePacketSerializer
 {
 public:
-	Buffer serializeResponse(ErrorResponse response);
-	Buffer serializeResponse(LoginResponse response);
-	Buffer serializeResponse(SignupResponse response);
-	Buffer serializeResponse(LogoutResponse response);
+	typedef struct ErrorResponse
+	{
+		std::string message;
+	} ErrorResponse;
+
+	typedef struct LoginResponse
+	{
+		unsigned int status;
+	} LoginResponse;
+
+	typedef struct SignupResponse
+	{
+		unsigned int status;
+	} SignupResponse;
+
+	typedef struct LogoutResponse
+	{
+		unsigned int status;
+	} LogoutResponse;
+
+	typedef struct LogoutResponse
+	{
+		unsigned int status;
+	} LogoutResponse;
+
+	static Buffer serializeResponse(ErrorResponse response);
+	static Buffer serializeResponse(LoginResponse response);
+	static Buffer serializeResponse(SignupResponse response);
+	static Buffer serializeResponse(LogoutResponse response);
 	/*Buffer serializeResponse(GetRoomsResponse response);
 	Buffer serializerResponse(GetPlayersInRoomResponse response);
 	Buffer serializeResponse(JoinRoomResponse response);
