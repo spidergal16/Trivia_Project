@@ -1,5 +1,7 @@
 #include "Communicator.h"
 
+unsigned char currentId;
+
 Communicator::Communicator()
 {
 	// this server use TCP. that why SOCK_STREAM & IPPROTO_TCP
@@ -65,8 +67,8 @@ void Communicator::bindAndListen()
 
 	LoginRequestHandler loginHandler;
 
-	std::pair<SOCKET, LoginRequestHandler> newClient(client_socket, loginHandler);
-	m_clients.emplace(newClient);
+	std::pair<SOCKET, LoginRequestHandler> newClientHandler(client_socket, loginHandler);
+	m_clients.emplace(newClientHandler);
 
 	std::cout << "Client accepted. Server and client can speak" << std::endl;
 	// the function that handle the conversation with the client
@@ -77,9 +79,33 @@ void Communicator::bindAndListen()
 
 void Communicator::handleNewClient(SOCKET soc)
 {
-	Helper::sendData(soc, "Hello");
+	int code = 0;
+	std::vector<unsigned char> message = Helper::getMessage(soc, &code);
+	time_t receivalTime;
+	time(&receivalTime);
 
-	std::string message = Helper::getHelloMessage(soc);
+	// Create the request's info
+	IRequestHandler::RequestInfo reqInfo;
+	reqInfo.buffer = message;
+	reqInfo.receivalTime = receivalTime;
+	currentId++; // Increment the id
+	reqInfo.id = currentId;
 
-	std::cout << message << std::endl;
+	// Handle login requests
+	if (code == LOGIN_CODE)
+	{
+		// Send the result to the user
+		IRequestHandler::RequestResult result = (m_clients.at(soc))->handleRequest(reqInfo);
+
+		std::string responseStr((result.response).begin(), (result.response).end());		
+
+		Helper::sendData(soc, responseStr);
+	}
+
+	// Handle sign up requests
+	else if (code == SIGNUP_CODE)
+	{
+		
+	}
+	
 }
