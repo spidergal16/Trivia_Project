@@ -48,7 +48,7 @@ string Helper::getPaddedNumber(int num, int digits)
 }
 
 std::vector<unsigned char> Helper::getMessage(SOCKET sc, int* codeInput)
-{
+{	
 	string code(getPartFromSocket(sc, 1));
 	int codeInt = static_cast<int>(static_cast<unsigned char>(code[0]));
 
@@ -71,7 +71,7 @@ std::vector<unsigned char> Helper::getMessage(SOCKET sc, int* codeInput)
 	string messageStr = code + lengthStr + messageData;
 
 	std::vector<unsigned char> messageVector(messageStr.begin(), messageStr.end());
-
+	
 	return messageVector;
 }
 
