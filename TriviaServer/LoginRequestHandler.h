@@ -10,6 +10,8 @@
 class LoginRequestHandler : public IRequestHandler
 {
 public:
+	virtual ~LoginRequestHandler();
+	LoginRequestHandler() = default;
 	bool isRequestRelevant(RequestInfo reqInfo) override;
 	RequestResult handleRequest(RequestInfo reqInfo) override;
 

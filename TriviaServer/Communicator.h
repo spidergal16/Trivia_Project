@@ -3,6 +3,7 @@
 #include "IRequestHandler.h"
 #include "LoginRequestHandler.h"
 #include "Helper.h"
+#include "RequestHandlerFactory.h"
 
 #include <WinSock2.h>
 #include <Windows.h>
@@ -23,6 +24,8 @@ public:
 private:
 	SOCKET m_serverSocket;
 	std::map<SOCKET, LoginRequestHandler*> m_clients;
+
+	RequestHandlerFactory& m_handlerFactory;
 
 	void bindAndListen();
 	void handleNewClient(SOCKET soc);

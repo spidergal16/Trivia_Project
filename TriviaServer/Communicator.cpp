@@ -31,11 +31,11 @@ void Communicator::startHandleRequests()
 
 	// Connects between the socket and the configuration (port and etc..)
 	if (bind(m_serverSocket, (struct sockaddr*)&sa, sizeof(sa)) == SOCKET_ERROR)
-		throw std::exception(__FUNCTION__ " - bind");
+		throw std::runtime_error(__FUNCTION__ " - bind");
 
 	// Start listening for incoming requests of clients
 	if (listen(m_serverSocket, SOMAXCONN) == SOCKET_ERROR)
-		throw std::exception(__FUNCTION__ " - listen");
+		throw std::runtime_error(__FUNCTION__ " - listen");
 	std::cout << "Listening on port " << PORT << std::endl;
 
 	while (true)
@@ -61,7 +61,7 @@ void Communicator::bindAndListen()
 	// the process will not continue until a client connects to the server
 	SOCKET client_socket = accept(m_serverSocket, NULL, NULL);
 	if (client_socket == INVALID_SOCKET)
-		throw std::exception(__FUNCTION__);
+		throw std::runtime_error(__FUNCTION__);
 
 	LoginRequestHandler loginHandler;
 

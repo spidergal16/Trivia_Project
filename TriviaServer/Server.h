@@ -17,5 +17,9 @@ class Server
 {
 public:	
 	void run(int port);			
+
+private:
+	IDatabase* m_database;
+	RequestHandlerFactory m_handlerFactory;
 };
 
