@@ -4,6 +4,11 @@
 #include <string>
 #include <WinSock2.h>
 
+#define ERROR_CODE 200
+#define LOGIN_CODE 102
+#define SIGNUP_CODE 103
+#define LOGOUT_CODE 104
+
 
 enum MessageType : byte
 {
@@ -21,9 +26,9 @@ public:
 	static int getMessageTypeCode(SOCKET sc);
 	static int getIntPartFromSocket(SOCKET sc, int bytesNum);
 	static std::string getStringPartFromSocket(SOCKET sc, int bytesNum);
-	static void sendData(SOCKET sc, std::string message);	
+	static void sendData(SOCKET sc, std::string message);
 	static std::string getPaddedNumber(int num, int digits);
-	static std::string getHelloMessage(SOCKET sc);
+	static std::vector<unsigned char> getMessage(SOCKET sc, int* codeInput);
 	static void waitForInput();
 
 private:
