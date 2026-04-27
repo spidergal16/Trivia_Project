@@ -3,6 +3,11 @@
 #include "JsonRequestPacketDeserializer.h"
 #include "JsonResponsePacketSerializer.h"
 
+LoginManager::LoginManager(IDatabase* database)
+{
+    m_database = database;
+}
+
 bool LoginRequestHandler::isRequestRelevant(RequestInfo reqInfo)
 {
     if (reqInfo.buffer.size() <= 5)

@@ -5,10 +5,15 @@
 
 #include <thread>
 
+Server::Server()
+{
+	RequestHandlerFactory
+}
+
 void Server::run(int port)
 {
 	try
-	{
+	{		
 		Communicator communicator;
 
 		communicator.startHandleRequests();
