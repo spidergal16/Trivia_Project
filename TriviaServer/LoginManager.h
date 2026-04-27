@@ -11,9 +11,9 @@ class LoginManager
 {
 public:
 	LoginManager(IDatabase* database);
-	IRequestHandler::RequestResult signup(string username, string password, string mail);
-	IRequestHandler::RequestResult login(string username, string password);
-	IRequestHandler::RequestResult logout(string username);
+	unsigned int signup(string username, string password, string mail);
+	unsigned int login(string username, string password);
+	unsigned int logout(string username);
 
 private:
 	IDatabase* m_database;
