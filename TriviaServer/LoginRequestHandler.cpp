@@ -3,6 +3,11 @@
 #include "JsonRequestPacketDeserializer.h"
 #include "JsonResponsePacketSerializer.h"
 
+LoginManager::LoginManager(IDatabase* database)
+{
+    m_database = database;
+}
+
 bool LoginRequestHandler::isRequestRelevant(RequestInfo reqInfo)
 {
     if (reqInfo.buffer.size() <= 5)
@@ -54,7 +59,7 @@ IRequestHandler::RequestResult LoginRequestHandler::signup(RequestInfo reqInfo)
 {
     JsonRequestPacketDeserializer::SignUpRequest signUpRequest = JsonRequestPacketDeserializer::deserializeSignUpRequest(reqInfo.buffer);
 
-    unsigned int status = m_loginManager.signup(signUpRequest.username, signUpRequest.password);
+    unsigned int status = m_loginManager.signup(signUpRequest.username, signUpRequest.password, signUpRequest.email);
 
     JsonResponsePacketSerializer::SignupResponse signUpResponse;
     signUpResponse.status = status;

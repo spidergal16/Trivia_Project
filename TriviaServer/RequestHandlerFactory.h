@@ -10,6 +10,8 @@ private:
 	IDatabase* m_database;
 
 public:
+	RequestHandlerFactory();
+	RequestHandlerFactory(IDatabase* database);
 	LoginRequestHandler* createLoginRequestHandler();
 	LoginManager& getLoginManager();
 };
