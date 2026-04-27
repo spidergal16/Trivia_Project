@@ -34,7 +34,7 @@ public:
 
 	typedef struct LoginResponse
 	{
-		unsigned int status;
+		IRequestHandler::RequestResult status;
 	} LoginResponse;
 
 	typedef struct SignupResponse
