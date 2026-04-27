@@ -1,16 +1,18 @@
 #pragma once
-#include "IDatabase.h"
-#include <vector>
+#include "LoggedUser.h"
 #include <string>
+#include <vector>
 
-class Helper
+using namespace std;
+
+class LoginManager
 {
 public:
-	SignUpStatus signup(std::string username, std::string password, std::string mail);
-	LoginStatus login(std::string username, std::string password);
-	logout(std::string username);
+	unsigned int signup(string username, string password, string mail);
+	unsigned int login(string username, string password);
+	unsigned int logout(string username);
 
 private:
 	IDatabase* m_database;
-	std::vector<LoggedUser> m_loggedUsers;
+	vector<LoggedUser> m_loggedUsers;
 };
