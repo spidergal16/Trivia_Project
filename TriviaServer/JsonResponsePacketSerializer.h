@@ -85,7 +85,7 @@ public:
 
 	typedef struct LoginResponse
 	{
-		IRequestHandler::RequestResult status;
+		unsigned int status;
 	} LoginResponse;
 
 	typedef struct SignupResponse
@@ -107,11 +107,11 @@ public:
 	static Buffer serializeResponse(LoginResponse response);
 	static Buffer serializeResponse(SignupResponse response);
 	static Buffer serializeResponse(LogoutResponse response);
-	/*Buffer serializeResponse(GetRoomsResponse response);
-	Buffer serializerResponse(GetPlayersInRoomResponse response);
-	Buffer serializeResponse(JoinRoomResponse response);
-	Buffer serializeResponse(CreateRoomResponse response);
-	Buffer serializeResponse(getHighScoreResponse response);
+	static Buffer serializeResponse(GetRoomsResponse response);
+	static Buffer serializerResponse(GetPlayersInRoomResponse response);
+	static Buffer serializeResponse(JoinRoomResponse response);
+	static Buffer serializeResponse(CreateRoomResponse response);
+	static Buffer serializeResponse(getHighScoreResponse response);
 	/*Buffer serializeResponse(getPersonalStatsResponse response);
 	Buffer serializeResponse(CloseRoomResponse response);
 	Buffer serializeResponse(StartGameResponse response);
@@ -123,5 +123,5 @@ public:
 	Buffer serializeResponse(LeaveGameResponse response);*/
 
 private:
-	void buildBuffer(const Byte& msgCode,const int& jsonLength, const json& j);
+	static void buildBuffer(Buffer& buffer, const Byte& msgCode, const json& j);
 };

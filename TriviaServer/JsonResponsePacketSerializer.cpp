@@ -43,7 +43,7 @@ Buffer JsonResponsePacketSerializer::serializeResponse(ErrorResponse response)
     Byte msgCode = static_cast<Byte>(ERROR_CODE);
     json j = json{ {"errorMsg", response.message} };
     
-    this->buildBuffer(buffer, msgCode, j);
+    buildBuffer(buffer, msgCode, j);
 
     return buffer;
 }
@@ -54,7 +54,7 @@ Buffer JsonResponsePacketSerializer::serializeResponse(LoginResponse response)
     Byte msgCode = static_cast<Byte>(LOGIN_CODE);
     json j = json{ {"status", response.status} };
 
-    this->buildBuffer(buffer, msgCode, j);
+    buildBuffer(buffer, msgCode, j);
 
     return buffer;
 }
@@ -65,7 +65,7 @@ Buffer JsonResponsePacketSerializer::serializeResponse(SignupResponse response)
     Byte msgCode = static_cast<Byte>(SIGNUP_CODE);
     json j = json{ {"status", response.status} };
 
-    this->buildBuffer(buffer, msgCode, j);
+    buildBuffer(buffer, msgCode, j);
 
     return buffer;
 }
@@ -76,7 +76,7 @@ Buffer JsonResponsePacketSerializer::serializeResponse(LogoutResponse response)
     Byte msgCode = static_cast<Byte>(LOGOUT_CODE);
     json j = json{ {"status", response.status} };
 
-    this->buildBuffer(buffer, msgCode, j);
+    buildBuffer(buffer, msgCode, j);
 
     return buffer;
 }
@@ -87,7 +87,7 @@ Buffer JsonResponsePacketSerializer::serializeResponse(GetRoomsResponse response
     Byte msgCode = static_cast<Byte>(GET_ROOMS_CODE);
     json j = json{ {"status", response.status}, {"rooms", response.rooms} };
 
-    this->buildBuffer(buffer, msgCode, j);
+    buildBuffer(buffer, msgCode, j);
 
     return buffer;
 }
@@ -98,7 +98,7 @@ Buffer JsonResponsePacketSerializer::serializerResponse(GetPlayersInRoomResponse
     Byte msgCode = static_cast<Byte>(GET_PLAYERS_IN_ROOM_CODE);
     json j = json{ {"room", response.room} };
 
-    this->buildBuffer(buffer, msgCode, j);
+    buildBuffer(buffer, msgCode, j);
 
     return buffer;
 }
@@ -109,7 +109,7 @@ Buffer JsonResponsePacketSerializer::serializeResponse(JoinRoomResponse response
     Byte msgCode = static_cast<Byte>(JOIN_ROOM_CODE);
     json j = json{ {"status", response.status} };
 
-    this->buildBuffer(buffer, msgCode, j);
+    buildBuffer(buffer, msgCode, j);
 
     return buffer;
 }
@@ -120,7 +120,7 @@ Buffer JsonResponsePacketSerializer::serializeResponse(CreateRoomResponse respon
     Byte msgCode = static_cast<Byte>(CREATE_ROOM_CODE);
     json j = json{ {"status", response.status} };
 
-    this->buildBuffer(buffer, msgCode, j);
+    buildBuffer(buffer, msgCode, j);
 
     return buffer;
 }
@@ -131,7 +131,7 @@ Buffer JsonResponsePacketSerializer::serializeResponse(getHighScoreResponse resp
     Byte msgCode = static_cast<Byte>(GET_HIGH_SCORE_CODE);
     json j = json{ {"status", response.status}, {"statistics", response.statistics} };
 
-    this->buildBuffer(buffer, msgCode, j);
+    buildBuffer(buffer, msgCode, j);
 
     return buffer;
 }
