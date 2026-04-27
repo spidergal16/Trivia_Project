@@ -8,6 +8,7 @@
 class SqliteDatabase : public IDatabase
 {
 public:
+	SqliteDatabase() = default;
 	virtual ~SqliteDatabase() = default;
 
 	bool open() override;

@@ -1,5 +1,6 @@
 #include "Server.h"
 #include "Helper.h"
+#include "SqliteDatabase.h"
 
 #include <exception>
 
@@ -7,7 +8,9 @@
 
 Server::Server()
 {
-	RequestHandlerFactory
+	m_database = new SqliteDatabase();
+	m_database->open();
+	this->m_handlerFactory = RequestHandlerFactory(this->m_database);
 }
 
 void Server::run(int port)

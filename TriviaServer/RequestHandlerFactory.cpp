@@ -1,5 +1,11 @@
 #include "RequestHandlerFactory.h"
 #include "RequestHandlerFactory.h"
+#include "RequestHandlerFactory.h"
+
+RequestHandlerFactory::RequestHandlerFactory()
+{
+
+}
 
 RequestHandlerFactory::RequestHandlerFactory(IDatabase* database)
 {
