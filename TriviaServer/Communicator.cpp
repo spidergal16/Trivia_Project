@@ -97,7 +97,7 @@ void Communicator::handleNewClient(SOCKET soc)
 		// Send the result to the user
 		IRequestHandler::RequestResult result = (m_clients.at(soc))->handleRequest(reqInfo);
 
-		std::string responseStr((result.response).begin(), (result.response).end());
+		std::string responseStr((result.response).begin(), (result.response).end());		
 
 		Helper::sendData(soc, responseStr);
 	}
@@ -105,7 +105,7 @@ void Communicator::handleNewClient(SOCKET soc)
 	// Handle sign up requests
 	else if (code == SIGNUP_CODE)
 	{
-
+		
 	}
-
+	
 }
