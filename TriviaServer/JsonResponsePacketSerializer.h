@@ -9,9 +9,24 @@ using json = nlohmann::json;
 #define LOGIN_CODE 102
 #define SIGNUP_CODE 103
 #define LOGOUT_CODE 104
+#define GET_ROOMS_CODE 105
+#define GET_PLAYERS_IN_ROOM_CODE 106
+#define JOIN_ROOM_CODE 107
+#define CREATE_ROOM_CODE 108
+#define GET_HIGH_SCORE_CODE 109
 
 using Byte = unsigned char;
 using Buffer = std::vector<Byte>;
+
+typedef struct RoomData
+{
+	unsigned int id;
+	std::string name;
+	unsigned int maxPlayers;
+	unsigned int numOfQuestionsInGame;
+	unsigned int timePerQuestion;
+	unsigned int isActive;
+} RoomData;
 
 typedef struct ErrorResponse
 {
@@ -33,21 +48,32 @@ typedef struct LogoutResponse
 	unsigned int status;
 } LogoutResponse;
 
-typedef struct LogoutResponse
+typedef struct GetRoomsResponse
 {
 	unsigned int status;
-} LogoutResponse;
-
-//typedef struct GetRoomsResponse
-//{
-//	unsigned int status;
-//	std::vector<RoomData> rooms;
-//} GetRoomsResponse;
+	std::vector<RoomData> rooms;
+} GetRoomsResponse;
 
 typedef struct GetPlayersInRoomResponse
 {
-	std::vector<std::string> rooms;
+	std::vector<std::string> room;
 } GetPlayersInRoomResponse;
+
+typedef struct JoinRoomResponse
+{
+	unsigned int status;
+} JoinRoomResponse;
+
+typedef struct CreateRoomResponse
+{
+	unsigned int status;
+} CreateRoomResponse;
+
+typedef struct getHighScoreResponse
+{
+	unsigned int status;
+	std::vector<std::string> statistics;
+} getHighScoreResponse;
 
 class JsonResponsePacketSerializer
 {
@@ -56,12 +82,12 @@ public:
 	Buffer serializeResponse(LoginResponse response);
 	Buffer serializeResponse(SignupResponse response);
 	Buffer serializeResponse(LogoutResponse response);
-	/*Buffer serializeResponse(GetRoomsResponse response);
+	Buffer serializeResponse(GetRoomsResponse response);
 	Buffer serializerResponse(GetPlayersInRoomResponse response);
 	Buffer serializeResponse(JoinRoomResponse response);
 	Buffer serializeResponse(CreateRoomResponse response);
 	Buffer serializeResponse(getHighScoreResponse response);
-	Buffer serializeResponse(getPersonalStatsResponse response);
+	/*Buffer serializeResponse(getPersonalStatsResponse response);
 	Buffer serializeResponse(CloseRoomResponse response);
 	Buffer serializeResponse(StartGameResponse response);
 	Buffer serializeResponse(GetRoomStateResponse response);
@@ -72,5 +98,5 @@ public:
 	Buffer serializeResponse(LeaveGameResponse response);*/
 
 private:
-	void buildBuffer(const Byte& msgCode,const int& jsonLength, const json& j);
+	void buildBuffer(Buffer& buffer, const Byte& msgCode, const json& j);
 };
