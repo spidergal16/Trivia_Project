@@ -31,7 +31,7 @@ Buffer JsonResponsePacketSerializer::serializeResponse(ErrorResponse response)
     Byte msgCode = static_cast<Byte>(ERROR_CODE);
     json j = json{ {"errorMsg", response.message} };
     
-    buildBuffer(buffer, msgCode, j);
+    this->buildBuffer(buffer, msgCode, j);
 
     return buffer;
 }
@@ -42,7 +42,7 @@ Buffer JsonResponsePacketSerializer::serializeResponse(LoginResponse response)
     Byte msgCode = static_cast<Byte>(LOGIN_CODE);
     json j = json{ {"status", response.status} };
 
-    buildBuffer(buffer, msgCode, j);
+    this->buildBuffer(buffer, msgCode, j);
 
     return buffer;
 }
@@ -53,7 +53,7 @@ Buffer JsonResponsePacketSerializer::serializeResponse(SignupResponse response)
     Byte msgCode = static_cast<Byte>(SIGNUP_CODE);
     json j = json{ {"status", response.status} };
 
-    buildBuffer(buffer, msgCode, j);
+    this->buildBuffer(buffer, msgCode, j);
 
     return buffer;
 }
@@ -64,7 +64,7 @@ Buffer JsonResponsePacketSerializer::serializeResponse(LogoutResponse response)
     Byte msgCode = static_cast<Byte>(LOGOUT_CODE);
     json j = json{ {"status", response.status} };
 
-    buildBuffer(buffer, msgCode, j);
+    this->buildBuffer(buffer, msgCode, j);
 
     return buffer;
 }
