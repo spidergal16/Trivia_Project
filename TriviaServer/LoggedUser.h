@@ -1,11 +1,14 @@
 #pragma once
 #include <string>
 
+using namespace std;
+
 class LoggedUser
 {
 public:
-	std::string getUsername();
+	LoggedUser(string username);
+	string getUsername() const;
 
 private:
-	std::string m_username;
+	string m_username;
 };
