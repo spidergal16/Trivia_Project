@@ -1,6 +1,7 @@
 #include "RequestHandlerFactory.h"
+#include "LoginRequestHandler.h"
 
-RequestHandlerFactory::RequestHandlerFactory() : m_loginManager(LoginManager(nullptr))
+RequestHandlerFactory::RequestHandlerFactory() : m_loginManager(LoginManager(nullptr)), m_database(nullptr)
 {    
 }
 
