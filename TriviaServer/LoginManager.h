@@ -11,9 +11,9 @@ class LoginManager
 {
 public:
 	LoginManager(IDatabase* database);
-	unsigned int signup(string username, string password, string mail);
-	unsigned int login(string username, string password);
-	unsigned int logout(string username);
+	unsigned int signup(const string& username, const string& password, const string& mail);
+	unsigned int login(const string& username, const string& password);
+	unsigned int logout(const string& username);
 
 private:
 	IDatabase* m_database;

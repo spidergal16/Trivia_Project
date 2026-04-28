@@ -1,8 +1,8 @@
 #include "LoginManager.h"
 
-unsigned int LoginManager::signup(string username, string password, string mail)
+unsigned int LoginManager::signup(const string& username, const string& password, const string& mail)
 {
-    bool isUsernameValid = !(m_database->m_doesUserExist(username));
+    bool isUsernameValid = !(m_database->doesUserExist(username));
     if (isUsernameValid == false)
     {
         return 0;
@@ -18,9 +18,9 @@ unsigned int LoginManager::signup(string username, string password, string mail)
     return 1;
 }
 
-unsigned int LoginManager::login(string username, string password)
+unsigned int LoginManager::login(const string& username, const string& password)
 {
-    bool isUsernameValid = (m_database->m_doesUserExist(username));
+    bool isUsernameValid = (m_database->doesUserExist(username));
 
     if (isUsernameValid == false)
     {
@@ -33,9 +33,9 @@ unsigned int LoginManager::login(string username, string password)
     return 1;
 }
 
-unsigned int LoginManager::logout(string username)
+unsigned int LoginManager::logout(const string& username)
 {
-    bool isUsernameValid = (m_database->m_doesUserExist(username));
+    bool isUsernameValid = (m_database->doesUserExist(username));
 
     if (isUsernameValid == false)
     {
