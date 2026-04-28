@@ -1,7 +1,6 @@
 #pragma once
 #include "IRequestHandler.h"
 #include "LoginManager.h"
-#include "RequestHandlerFactory.h"
 
 #define LOGIN_CODE 102
 #define SIGNUP_CODE 103
@@ -11,7 +10,7 @@ class LoginRequestHandler : public IRequestHandler
 {
 public:
 	virtual ~LoginRequestHandler();
-	LoginRequestHandler() = default;
+	LoginRequestHandler(LoginManager& loginManager, RequestHandlerFactory& handlerFactory);
 	bool isRequestRelevant(RequestInfo reqInfo) override;
 	RequestResult handleRequest(RequestInfo reqInfo) override;
 

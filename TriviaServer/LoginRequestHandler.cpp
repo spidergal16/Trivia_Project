@@ -1,11 +1,15 @@
 #include "LoginRequestHandler.h"
-
+#include "RequestHandlerFactory.h"
 #include "JsonRequestPacketDeserializer.h"
 #include "JsonResponsePacketSerializer.h"
 
 LoginManager::LoginManager(IDatabase* database)
 {
     m_database = database;
+}
+
+LoginRequestHandler::LoginRequestHandler(LoginManager& loginManager, RequestHandlerFactory& handlerFactory) : m_loginManager(loginManager), m_handlerFactory(handlerFactory)
+{    
 }
 
 bool LoginRequestHandler::isRequestRelevant(RequestInfo reqInfo)
