@@ -3,6 +3,7 @@
 #include <vector>
 #include <string>
 #include <WinSock2.h>
+#include "JsonResponsePacketSerializer.h"
 
 #define ERROR_CODE 200
 #define LOGIN_CODE 102
