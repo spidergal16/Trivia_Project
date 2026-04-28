@@ -13,6 +13,13 @@ Server::Server()
 	this->m_handlerFactory = RequestHandlerFactory(this->m_database);
 }
 
+Server::~Server()
+{
+	m_database->close();
+
+	delete m_database;
+}
+
 void Server::run(int port)
 {
 	try

@@ -18,6 +18,7 @@ class Server
 {
 public:	
 	Server();
+	~Server();
 	void run(int port);			
 
 private:
