@@ -79,35 +79,45 @@ void Communicator::bindAndListen()
 
 void Communicator::handleNewClient(SOCKET soc)
 {
-	int code = 0;
-	std::vector<unsigned char> message = Helper::getMessage(soc, &code);
-	time_t receivalTime;
-	time(&receivalTime);
-
-	// Create the request's info
-	IRequestHandler::RequestInfo reqInfo;
-	reqInfo.buffer = message;
-	reqInfo.receivalTime = receivalTime;
-	currentId++; // Increment the id
-	reqInfo.id = currentId;
-
-	// Handle login requests
-	if (code == LOGIN_CODE)
+	try
 	{
-		// Send the result to the user
-		IRequestHandler::RequestResult result = (m_clients.at(soc))->handleRequest(reqInfo);
+		int code = 0;
+		std::vector<unsigned char> message = Helper::getMessage(soc, &code);
+		time_t receivalTime;
+		time(&receivalTime);
 
-		std::string responseStr((result.response).begin(), (result.response).end());		
+		// Create the request's info
+		IRequestHandler::RequestInfo reqInfo;
+		reqInfo.buffer = message;
+		reqInfo.receivalTime = receivalTime;
+		currentId++; // Increment the id
+		reqInfo.id = currentId;
 
-		
+		// Handle login requests
+		if (code == LOGIN_CODE)
+		{
+			// Send the result to the user
+			IRequestHandler::RequestResult result = (m_clients.at(soc))->handleRequest(reqInfo);
 
-		Helper::sendData(soc, responseStr);
-	}
+			std::string responseStr((result.response).begin(), (result.response).end());
 
-	// Handle sign up requests
-	else if (code == SIGNUP_CODE)
-	{
-		
+			Helper::sendData(soc, responseStr);
+		}
+
+		// Handle sign up requests
+		else if (code == SIGNUP_CODE)
+		{
+			// Send the result to the user
+			IRequestHandler::RequestResult result = (m_clients.at(soc))->handleRequest(reqInfo);
+
+			std::string responseStr((result.response).begin(), (result.response).end());
+
+			Helper::sendData(soc, responseStr);
+		}
 	}
 	
+	catch (const std::exception& e)
+	{
+		std::cerr << "An error occured: " << e.what() << std::endl;
+	}
 }

@@ -80,21 +80,12 @@ JsonRequestPacketDeserializer::SubmitAnswerRequest JsonRequestPacketDeserializer
     return submitAnswerInfo;
 }
 
-void JsonRequestPacketDeserializer::to_json(nlohmann::json& j, const std::vector<unsigned char> buffer)
+void JsonRequestPacketDeserializer::to_json(nlohmann::json& j, const std::vector<unsigned char>& buffer)
 { 
-    int i = 0;
-    unsigned int dataLen = (static_cast<unsigned int>(buffer[2]) << 24) |
-        (static_cast<unsigned int>(buffer[3]) << 16) |
-        (static_cast<unsigned int>(buffer[4]) << 8) |
-        (static_cast<unsigned int>(buffer[5]));
-
-    std::string strJson = "";
-
-    for (i = 6; i < buffer.size(); i++)
+    if (buffer.size() < 5)
     {
-        strJson += buffer[i];
+        throw std::runtime_error("Invalid buffer size!");
     }
 
-    auto jsonTemp = nlohmann::json::parse(strJson);    
-    j = jsonTemp;
+    j = nlohmann::json::parse(buffer.begin() + 5, buffer.end());
 }
