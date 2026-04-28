@@ -56,6 +56,7 @@ std::vector<unsigned char> Helper::getMessage(SOCKET sc, int* codeInput)
 
 	if (codeInt != LOGIN_CODE && codeInt != SIGNUP_CODE && codeInt != LOGOUT_CODE)
 	{
+		std::cout << codeInt << std::endl;
 		throw std::runtime_error("Invalid Code!");
 	}
 
