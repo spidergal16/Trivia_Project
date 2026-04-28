@@ -2,7 +2,7 @@
 
 unsigned int LoginManager::signup(string username, string password, string mail)
 {
-    bool isUsernameValid = !(m_database->m_doesUserExist(username));
+    bool isUsernameValid = !(m_database->doesUserExist(username));
     if (isUsernameValid == false)
     {
         return 0;
@@ -20,7 +20,7 @@ unsigned int LoginManager::signup(string username, string password, string mail)
 
 unsigned int LoginManager::login(string username, string password)
 {
-    bool isUsernameValid = (m_database->m_doesUserExist(username));
+    bool isUsernameValid = (m_database->doesUserExist(username));
 
     if (isUsernameValid == false)
     {
@@ -35,7 +35,7 @@ unsigned int LoginManager::login(string username, string password)
 
 unsigned int LoginManager::logout(string username)
 {
-    bool isUsernameValid = (m_database->m_doesUserExist(username));
+    bool isUsernameValid = (m_database->doesUserExist(username));
 
     if (isUsernameValid == false)
     {
