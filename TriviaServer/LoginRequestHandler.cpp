@@ -8,6 +8,10 @@ LoginManager::LoginManager(IDatabase* database)
     m_database = database;
 }
 
+LoginRequestHandler::~LoginRequestHandler()
+{
+}
+
 LoginRequestHandler::LoginRequestHandler(LoginManager& loginManager, RequestHandlerFactory& handlerFactory) : m_loginManager(loginManager), m_handlerFactory(handlerFactory)
 {    
 }
