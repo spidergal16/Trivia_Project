@@ -12,7 +12,7 @@ LoginRequestHandler::LoginRequestHandler(LoginManager& loginManager, RequestHand
 {    
 }
 
-bool LoginRequestHandler::isRequestRelevant(RequestInfo reqInfo)
+bool LoginRequestHandler::isRequestRelevant(RequestInfo& reqInfo)
 {
     if (reqInfo.buffer.size() <= 5)
     {
@@ -21,7 +21,7 @@ bool LoginRequestHandler::isRequestRelevant(RequestInfo reqInfo)
     return true;
 }
 
-IRequestHandler::RequestResult LoginRequestHandler::handleRequest(RequestInfo reqInfo)
+IRequestHandler::RequestResult LoginRequestHandler::handleRequest(RequestInfo& reqInfo)
 {
     int codeInt = static_cast<int>(static_cast<unsigned char>(reqInfo.buffer[0]));
 
@@ -41,7 +41,7 @@ IRequestHandler::RequestResult LoginRequestHandler::handleRequest(RequestInfo re
     }
 }
 
-IRequestHandler::RequestResult LoginRequestHandler::login(RequestInfo reqInfo)
+IRequestHandler::RequestResult LoginRequestHandler::login(RequestInfo& reqInfo)
 {
     JsonRequestPacketDeserializer::LoginRequest logRequest = JsonRequestPacketDeserializer::deserializeLoginRequest(reqInfo.buffer);
 
@@ -59,7 +59,7 @@ IRequestHandler::RequestResult LoginRequestHandler::login(RequestInfo reqInfo)
     return reqResult;
 }
 
-IRequestHandler::RequestResult LoginRequestHandler::signup(RequestInfo reqInfo)
+IRequestHandler::RequestResult LoginRequestHandler::signup(RequestInfo& reqInfo)
 {
     JsonRequestPacketDeserializer::SignUpRequest signUpRequest = JsonRequestPacketDeserializer::deserializeSignUpRequest(reqInfo.buffer);
 
