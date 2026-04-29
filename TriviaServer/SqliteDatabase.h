@@ -20,4 +20,6 @@ public:
 private:
 	sqlite3* db;
 
+	bool addQuestionsToTable() const;
+
 };

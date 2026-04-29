@@ -184,3 +184,8 @@ int SqliteDatabase::addNewUser(const std::string& username, const std::string& p
 
 	return newId;
 }
+
+bool SqliteDatabase::addQuestionsToTable() const
+{
+	return false;
+}
