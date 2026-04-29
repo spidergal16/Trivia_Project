@@ -1,0 +1,23 @@
+#pragma once
+
+#include "IDatabase.h"
+#include "sqlite3.h"
+
+#define DB_FILE_NAME "TriviaDB.sqlite"
+
+class SqliteDatabase : public IDatabase
+{
+public:
+	SqliteDatabase() = default;
+	virtual ~SqliteDatabase() = default;
+
+	bool open() override;
+	bool close() override;
+	bool doesUserExist(const std::string& username) const override;
+	bool doesPasswordMatch(const std::string& username, const std::string& passwrod) const override;
+	int addNewUser(const std::string& username, const std::string& password, const std::string& email) const override;
+
+private:
+	sqlite3* db;
+
+};

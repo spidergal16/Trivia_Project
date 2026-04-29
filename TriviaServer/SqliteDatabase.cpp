@@ -1,0 +1,170 @@
+#include "SqliteDatabase.h"
+
+#include <iostream>
+#include <io.h>
+#include "pch.h"
+
+bool SqliteDatabase::open()
+{	
+	int fileExist = _access(DB_FILE_NAME, 0);
+	int res = sqlite3_open(DB_FILE_NAME, &db);
+	if (res != SQLITE_OK)
+	{
+		db = nullptr;
+		std::cerr << "Failed to open DB" << std::endl;
+		return false;
+	}
+
+	if (fileExist != 0)
+	{
+		// Create the users' table
+		const char* sqlStatement1 = "CREATE TABLE USERS (ID INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, USERNAME TEXT NOT NULL, PASSWORD TEXT NOT NULL, EMAIL TEXT NOT NULL);";		
+
+		char** errMessage = nullptr;
+		res = sqlite3_exec(db, sqlStatement1, nullptr, nullptr, errMessage);
+		if (res != SQLITE_OK)
+		{
+			return false;
+		}
+	}
+
+	return true;
+}
+
+bool SqliteDatabase::close()
+{
+	if (sqlite3_close(db) != SQLITE_OK)
+	{
+		db = nullptr;
+		return false;
+	}
+	
+	else
+	{
+		db = nullptr;
+		return true;
+	}	
+}
+
+bool SqliteDatabase::doesUserExist(const std::string& username) const
+{
+	sqlite3_stmt* findUser;
+	int execRes = 0;
+	bool found = false;
+
+	std::string findUserStr = "SELECT 1 FROM USERS WHERE USERNAME = ?1 LIMIT 1;";
+
+	// Prepare the statement
+	if (sqlite3_prepare_v2(db, findUserStr.c_str(), -1, &findUser, nullptr) != SQLITE_OK)
+	{
+		std::cerr << "Error preparing the statement!" << std::endl;
+		return false;
+	}
+
+	// Enter the argument into the statement
+	sqlite3_bind_text(findUser, 1, username.c_str(), username.length(), SQLITE_STATIC);
+
+	execRes = sqlite3_step(findUser);
+
+	if (execRes == SQLITE_ROW)
+	{
+		found = true;
+	}
+
+	else if (execRes != SQLITE_DONE)
+	{
+		throw std::runtime_error("Failed to execute the statement!");
+	}
+
+	sqlite3_finalize(findUser);
+
+	return found;
+}
+
+bool SqliteDatabase::doesPasswordMatch(const std::string& username, const std::string& passwrod) const
+{
+	sqlite3_stmt* getPassword;
+	int execRes = 0;
+	bool matches = false;	
+	std::string tablePasswordStr = "";
+
+	std::string getPasswordStr = "SELECT PASSWORD FROM USERS WHERE USERNAME = ?1 LIMIT 1;";
+
+	// Prepare the statement
+	if (sqlite3_prepare_v2(db, getPasswordStr.c_str(), -1, &getPassword, nullptr) != SQLITE_OK)
+	{
+		std::cerr << "Error preparing the statement!" << std::endl;
+		return false;
+	}
+
+	// Enter the argument into the statement
+	sqlite3_bind_text(getPassword, 1, username.c_str(), username.length(), SQLITE_STATIC);
+
+	execRes = sqlite3_step(getPassword);
+
+	if (execRes == SQLITE_ROW)
+	{
+		const unsigned char* passwordFromTable = sqlite3_column_text(getPassword, 0);
+
+		if (passwordFromTable != nullptr)
+		{
+			tablePasswordStr = std::string(reinterpret_cast<const char*>(passwordFromTable));
+		}
+
+		else
+		{
+			throw std::runtime_error("An error occured while executing the statement!");
+		}
+	}
+	
+	else
+	{
+		throw std::runtime_error("Failed to execute the statement!");
+	}
+
+	if (tablePasswordStr == passwrod)
+	{
+		matches = true;
+	}
+
+	sqlite3_finalize(getPassword);
+
+	return matches;
+}
+
+int SqliteDatabase::addNewUser(const std::string& username, const std::string& password, const std::string& email) const
+{
+	sqlite3_stmt* insertUser;
+	int execRes = 0;	
+	int newId = -1;
+
+	std::string insertUserStr = "INSERT INTO USERS (USERNAME, PASSWORD, EMAIL) VALUES (?1, ?2, ?3);";
+
+	// Prepare the statement
+	if (sqlite3_prepare_v2(db, insertUserStr.c_str(), -1, &insertUser, nullptr) != SQLITE_OK)
+	{
+		std::cerr << "Error preparing the statement!" << std::endl;
+		return -1;
+	}
+
+	// Enter the argument into the statement
+	sqlite3_bind_text(insertUser, 1, username.c_str(), username.length(), SQLITE_STATIC);
+	sqlite3_bind_text(insertUser, 2, password.c_str(), password.length(), SQLITE_STATIC);
+	sqlite3_bind_text(insertUser, 3, email.c_str(), email.length(), SQLITE_STATIC);
+
+	execRes = sqlite3_step(insertUser);
+
+	if (execRes == SQLITE_DONE)
+	{
+		newId = sqlite3_last_insert_rowid(db);
+	}
+
+	else
+	{
+		throw std::runtime_error("Failed to execute the statement!");
+	}
+
+	sqlite3_finalize(insertUser);
+
+	return newId;
+}
