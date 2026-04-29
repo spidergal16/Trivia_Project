@@ -5,7 +5,7 @@
 #include "pch.h"
 
 bool SqliteDatabase::open()
-{	
+{
 	int fileExist = _access(DB_FILE_NAME, 0);
 	int res = sqlite3_open(DB_FILE_NAME, &db);
 	if (res != SQLITE_OK)
@@ -18,10 +18,26 @@ bool SqliteDatabase::open()
 	if (fileExist != 0)
 	{
 		// Create the users' table
-		const char* sqlStatement1 = "CREATE TABLE USERS (ID INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, USERNAME TEXT NOT NULL, PASSWORD TEXT NOT NULL, EMAIL TEXT NOT NULL);";		
+		const char* createUsersTable = "CREATE TABLE USERS (ID INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, USERNAME TEXT NOT NULL, PASSWORD TEXT NOT NULL, EMAIL TEXT NOT NULL);";
 
 		char** errMessage = nullptr;
-		res = sqlite3_exec(db, sqlStatement1, nullptr, nullptr, errMessage);
+		res = sqlite3_exec(db, createUsersTable, nullptr, nullptr, errMessage);
+		if (res != SQLITE_OK)
+		{
+			return false;
+		}
+
+		const char* createQuestionsTable = "CREATE TABLE QUESTIONS (ID INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, QUESTION TEXT NOT NULL);";
+		errMessage = nullptr;
+		res = sqlite3_exec(db, createQuestionsTable, nullptr, nullptr, errMessage);
+		if (res != SQLITE_OK)
+		{
+			return false;
+		}
+
+		const char* createAnswersTable = "CREATE TABLE ANSWERS (ID INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, QUESTION_ID INTEGER NOT NULL, CORRECT_ANSWER TEXT NOT NULL, WRONG_ANSWER1 TEXT NOT NULL, WRONG_ANSWER2 TEXT NOT NULL, WRONG_ANSWER3 TEXT NOT NULL);";
+		errMessage = nullptr;
+		res = sqlite3_exec(db, createAnswersTable, nullptr, nullptr, errMessage);
 		if (res != SQLITE_OK)
 		{
 			return false;
@@ -38,12 +54,12 @@ bool SqliteDatabase::close()
 		db = nullptr;
 		return false;
 	}
-	
+
 	else
 	{
 		db = nullptr;
 		return true;
-	}	
+	}
 }
 
 bool SqliteDatabase::doesUserExist(const std::string& username) const
@@ -85,7 +101,7 @@ bool SqliteDatabase::doesPasswordMatch(const std::string& username, const std::s
 {
 	sqlite3_stmt* getPassword;
 	int execRes = 0;
-	bool matches = false;	
+	bool matches = false;
 	std::string tablePasswordStr = "";
 
 	std::string getPasswordStr = "SELECT PASSWORD FROM USERS WHERE USERNAME = ?1 LIMIT 1;";
@@ -116,7 +132,7 @@ bool SqliteDatabase::doesPasswordMatch(const std::string& username, const std::s
 			throw std::runtime_error("An error occured while executing the statement!");
 		}
 	}
-	
+
 	else
 	{
 		throw std::runtime_error("Failed to execute the statement!");
@@ -135,7 +151,7 @@ bool SqliteDatabase::doesPasswordMatch(const std::string& username, const std::s
 int SqliteDatabase::addNewUser(const std::string& username, const std::string& password, const std::string& email) const
 {
 	sqlite3_stmt* insertUser;
-	int execRes = 0;	
+	int execRes = 0;
 	int newId = -1;
 
 	std::string insertUserStr = "INSERT INTO USERS (USERNAME, PASSWORD, EMAIL) VALUES (?1, ?2, ?3);";
