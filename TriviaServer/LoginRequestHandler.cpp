@@ -1,9 +1,22 @@
 #include "LoginRequestHandler.h"
-
+#include "RequestHandlerFactory.h"
 #include "JsonRequestPacketDeserializer.h"
 #include "JsonResponsePacketSerializer.h"
 
-bool LoginRequestHandler::isRequestRelevant(RequestInfo reqInfo)
+LoginManager::LoginManager(IDatabase* database)
+{
+    m_database = database;
+}
+
+LoginRequestHandler::~LoginRequestHandler()
+{
+}
+
+LoginRequestHandler::LoginRequestHandler(LoginManager& loginManager, RequestHandlerFactory& handlerFactory) : m_loginManager(loginManager), m_handlerFactory(handlerFactory)
+{    
+}
+
+bool LoginRequestHandler::isRequestRelevant(RequestInfo& reqInfo)
 {
     if (reqInfo.buffer.size() <= 5)
     {
@@ -12,7 +25,7 @@ bool LoginRequestHandler::isRequestRelevant(RequestInfo reqInfo)
     return true;
 }
 
-IRequestHandler::RequestResult LoginRequestHandler::handleRequest(RequestInfo reqInfo)
+IRequestHandler::RequestResult LoginRequestHandler::handleRequest(RequestInfo& reqInfo)
 {
     int codeInt = static_cast<int>(static_cast<unsigned char>(reqInfo.buffer[0]));
 
@@ -32,7 +45,7 @@ IRequestHandler::RequestResult LoginRequestHandler::handleRequest(RequestInfo re
     }
 }
 
-IRequestHandler::RequestResult LoginRequestHandler::login(RequestInfo reqInfo)
+IRequestHandler::RequestResult LoginRequestHandler::login(RequestInfo& reqInfo)
 {
     JsonRequestPacketDeserializer::LoginRequest logRequest = JsonRequestPacketDeserializer::deserializeLoginRequest(reqInfo.buffer);
 
@@ -50,11 +63,11 @@ IRequestHandler::RequestResult LoginRequestHandler::login(RequestInfo reqInfo)
     return reqResult;
 }
 
-IRequestHandler::RequestResult LoginRequestHandler::signup(RequestInfo reqInfo)
+IRequestHandler::RequestResult LoginRequestHandler::signup(RequestInfo& reqInfo)
 {
     JsonRequestPacketDeserializer::SignUpRequest signUpRequest = JsonRequestPacketDeserializer::deserializeSignUpRequest(reqInfo.buffer);
 
-    unsigned int status = m_loginManager.signup(signUpRequest.username, signUpRequest.password);
+    unsigned int status = m_loginManager.signup(signUpRequest.username, signUpRequest.password, signUpRequest.email);
 
     JsonResponsePacketSerializer::SignupResponse signUpResponse;
     signUpResponse.status = status;

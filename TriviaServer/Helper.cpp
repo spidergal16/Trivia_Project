@@ -49,28 +49,45 @@ string Helper::getPaddedNumber(int num, int digits)
 
 std::vector<unsigned char> Helper::getMessage(SOCKET sc, int* codeInput)
 {	
-	string code(getPartFromSocket(sc, 1));
-	int codeInt = static_cast<int>(static_cast<unsigned char>(code[0]));
+	int i = 0;
+
+	char* codeChar = getPartFromSocket(sc, 1);
+	int codeInt = static_cast<int>(static_cast<unsigned char>(codeChar[0]));
 
 	if (codeInt != LOGIN_CODE && codeInt != SIGNUP_CODE && codeInt != LOGOUT_CODE)
 	{
+		std::cout << codeInt << std::endl;
 		throw std::runtime_error("Invalid Code!");
 	}
 
 	*codeInput = codeInt;
 
-	string lengthStr(getPartFromSocket(sc, 4));
+	char* lengthChar = getPartFromSocket(sc, 4);
 
-	int length = (static_cast<int>(static_cast<unsigned char>(lengthStr[0])) << 24) |
-		(static_cast<int>(static_cast<unsigned char>(lengthStr[1])) << 16) |
-		(static_cast<int>(static_cast<unsigned char>(lengthStr[2])) << 8) |
-		(static_cast<int>(static_cast<unsigned char>(lengthStr[3])));
+	int length = (static_cast<int>(static_cast<unsigned char>(lengthChar[0])) << 24) |
+		(static_cast<int>(static_cast<unsigned char>(lengthChar[1])) << 16) |
+		(static_cast<int>(static_cast<unsigned char>(lengthChar[2])) << 8) |
+		(static_cast<int>(static_cast<unsigned char>(lengthChar[3])));
 
-	string messageData(getPartFromSocket(sc, length));
+	delete[] lengthChar;
 
-	string messageStr = code + lengthStr + messageData;
+	char* messageDataChar = getPartFromSocket(sc, length);
 
-	std::vector<unsigned char> messageVector(messageStr.begin(), messageStr.end());
+	std::vector<unsigned char> messageVector;	
+
+	messageVector.push_back(static_cast<unsigned char>(codeInt));
+
+	messageVector.push_back(static_cast<unsigned char>((length >> 24) & 0xFF));
+	messageVector.push_back(static_cast<unsigned char>((length >> 16) & 0xFF));
+	messageVector.push_back(static_cast<unsigned char>((length >> 8) & 0xFF));
+	messageVector.push_back(static_cast<unsigned char>(length & 0xFF));
+
+	for (i = 0; i < length; i++)
+	{
+		messageVector.push_back(messageDataChar[i]);
+	}
+
+	delete[] messageDataChar;
 	
 	return messageVector;
 }
@@ -101,17 +118,23 @@ char* Helper::getPartFromSocket(SOCKET sc, int bytesNum, int flags)
 		return (char*)"";
 	}
 
-	char* data = new char[bytesNum + 1];
+	char* data = new char[bytesNum];
 	int res = recv(sc, data, bytesNum, flags);
 
-	if (res == INVALID_SOCKET)
+	if (res == SOCKET_ERROR)
 	{
+		delete[] data;
 		std::string s = "Error while recieving from socket: ";
 		s += std::to_string(sc);
 		throw std::runtime_error(s.c_str());
 	}
 
-	data[bytesNum] = 0;
+	else if (res == 0)
+	{
+		delete[] data;
+		throw std::runtime_error("Client disconnected from the server.");
+	}
+	
 	return data;
 }
 

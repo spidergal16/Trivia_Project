@@ -1,5 +1,20 @@
 #include "JsonResponsePacketSerializer.h"
 
+<<<<<<< HEAD
+=======
+void to_json(json& j, const RoomData& room)
+{
+    j = json{
+        {"id", room.id},
+        {"name", room.name},
+        {"maxPlayers", room.maxPlayers},
+        {"numOfQuestionsInGame", room.numOfQuestionsInGame},
+        {"timePerQuestion", room.timePerQuestion},
+        {"isActive", room.isActive}
+    };
+}
+
+>>>>>>> 71525d531f6cd55b5327db74e15c14c7a59f5ffc
 void JsonResponsePacketSerializer::buildBuffer(Buffer& buffer, const Byte& msgCode, const json& j)
 {
     buffer.push_back(msgCode);
@@ -31,7 +46,7 @@ Buffer JsonResponsePacketSerializer::serializeResponse(ErrorResponse response)
     Byte msgCode = static_cast<Byte>(ERROR_CODE);
     json j = json{ {"errorMsg", response.message} };
     
-    this->buildBuffer(buffer, msgCode, j);
+    buildBuffer(buffer, msgCode, j);
 
     return buffer;
 }
@@ -42,7 +57,7 @@ Buffer JsonResponsePacketSerializer::serializeResponse(LoginResponse response)
     Byte msgCode = static_cast<Byte>(LOGIN_CODE);
     json j = json{ {"status", response.status} };
 
-    this->buildBuffer(buffer, msgCode, j);
+    buildBuffer(buffer, msgCode, j);
 
     return buffer;
 }
@@ -53,7 +68,7 @@ Buffer JsonResponsePacketSerializer::serializeResponse(SignupResponse response)
     Byte msgCode = static_cast<Byte>(SIGNUP_CODE);
     json j = json{ {"status", response.status} };
 
-    this->buildBuffer(buffer, msgCode, j);
+    buildBuffer(buffer, msgCode, j);
 
     return buffer;
 }
@@ -64,7 +79,62 @@ Buffer JsonResponsePacketSerializer::serializeResponse(LogoutResponse response)
     Byte msgCode = static_cast<Byte>(LOGOUT_CODE);
     json j = json{ {"status", response.status} };
 
-    this->buildBuffer(buffer, msgCode, j);
+    buildBuffer(buffer, msgCode, j);
+
+    return buffer;
+}
+
+Buffer JsonResponsePacketSerializer::serializeResponse(GetRoomsResponse response)
+{
+    Buffer buffer;
+    Byte msgCode = static_cast<Byte>(GET_ROOMS_CODE);
+    json j = json{ {"status", response.status}, {"rooms", response.rooms} };
+
+    buildBuffer(buffer, msgCode, j);
+
+    return buffer;
+}
+
+Buffer JsonResponsePacketSerializer::serializerResponse(GetPlayersInRoomResponse response)
+{
+    Buffer buffer;
+    Byte msgCode = static_cast<Byte>(GET_PLAYERS_IN_ROOM_CODE);
+    json j = json{ {"room", response.room} };
+
+    buildBuffer(buffer, msgCode, j);
+
+    return buffer;
+}
+
+Buffer JsonResponsePacketSerializer::serializeResponse(JoinRoomResponse response)
+{
+    Buffer buffer;
+    Byte msgCode = static_cast<Byte>(JOIN_ROOM_CODE);
+    json j = json{ {"status", response.status} };
+
+    buildBuffer(buffer, msgCode, j);
+
+    return buffer;
+}
+
+Buffer JsonResponsePacketSerializer::serializeResponse(CreateRoomResponse response)
+{
+    Buffer buffer;
+    Byte msgCode = static_cast<Byte>(CREATE_ROOM_CODE);
+    json j = json{ {"status", response.status} };
+
+    buildBuffer(buffer, msgCode, j);
+
+    return buffer;
+}
+
+Buffer JsonResponsePacketSerializer::serializeResponse(getHighScoreResponse response)
+{
+    Buffer buffer;
+    Byte msgCode = static_cast<Byte>(GET_HIGH_SCORE_CODE);
+    json j = json{ {"status", response.status}, {"statistics", response.statistics} };
+
+    buildBuffer(buffer, msgCode, j);
 
     return buffer;
 }

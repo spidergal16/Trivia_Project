@@ -4,11 +4,11 @@ import json
 SERVER_IP = "127.0.0.1"
 SERVER_PORT = 8826
 
-LOGIN_CODE = 2
-SIGN_UP_CODE = 3
+LOGIN_CODE = 102
+SIGN_UP_CODE = 103
 
-def buildMsg(msg):
-    buffer = turnIntToBytes(LOGIN_CODE, 1) + "" + turnIntToBytes(len(msg), 4) + msg
+def buildMsg(msg, code):
+    buffer = turnIntToBytes(code, 1) + turnIntToBytes(len(msg), 4) + msg.encode()
     return buffer
 
 def turnIntToBytes(num, bytes):
@@ -19,15 +19,15 @@ def buildSignUpMsg():
     password = input("enter password: ")
     mail = input("enter your gmail: ")
 
-    template = '{username: "' + username + '", password: "' + password + '", mail: ' + mail + '}'
-    return buildMsg(template)
+    template = '{"username": "' + username + '", "password": "' + password + '", "email": "' + mail + '"}'
+    return buildMsg(template, SIGN_UP_CODE)
 
 def buildLoginMsg():
     username = input("enter username: ")
     password = input("enter password: ")
 
-    template = '{username: "' + username + '", password: "' + password + '"}'
-    return buildMsg(template)
+    template = '{"username": "' + username + '", "password": "' + password + '"}'
+    return buildMsg(template, LOGIN_CODE)
 
 def showMenu():
     print("1 - signup")
@@ -69,10 +69,14 @@ def main():
     while msgToSend != None:
         msgToSend = showMenu()
         try:
-            sock.sendall(msgToSend.encode())
-            msgCode = sock.recv(1).decode()
-            msgLength = sock.recv(4).decode()
-            serverMsg = sock.recv(int(msgLength)).decode()
+            sock.sendall(msgToSend)
+            msgCodeBytes = sock.recv(1)
+            msgCode = int.from_bytes(msgCodeBytes, byteorder='big')
+
+            msgLengthBytes = sock.recv(4)
+            msgLength = int.from_bytes(msgLengthBytes, byteorder='big')
+
+            serverMsg = sock.recv(msgLength).decode()
             print(msgCode)
             print(msgLength)
             print(serverMsg)

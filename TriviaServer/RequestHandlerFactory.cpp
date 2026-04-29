@@ -1,8 +1,18 @@
 #include "RequestHandlerFactory.h"
+#include "LoginRequestHandler.h"
+
+RequestHandlerFactory::RequestHandlerFactory() : m_loginManager(LoginManager(nullptr)), m_database(nullptr)
+{    
+}
+
+RequestHandlerFactory::RequestHandlerFactory(IDatabase* database) : m_loginManager(LoginManager(database))
+{
+    m_database = database;    
+}
 
 LoginRequestHandler* RequestHandlerFactory::createLoginRequestHandler()
 {
-    LoginRequestHandler* loginHandler = new LoginRequestHandler(this);
+    LoginRequestHandler* loginHandler = new LoginRequestHandler(this->m_loginManager, *this);
 
     return loginHandler;
 }
