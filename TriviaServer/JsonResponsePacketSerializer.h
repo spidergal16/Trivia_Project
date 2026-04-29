@@ -118,9 +118,5 @@ public:
 	Buffer serializeResponse(LeaveGameResponse response);*/
 
 private:
-<<<<<<< HEAD
-	void buildBuffer(Buffer& buffer, const Byte& msgCode, const json& j);
-=======
 	static void buildBuffer(Buffer& buffer, const Byte& msgCode, const json& j);
->>>>>>> 71525d531f6cd55b5327db74e15c14c7a59f5ffc
 };

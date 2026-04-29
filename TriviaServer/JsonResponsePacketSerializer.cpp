@@ -1,7 +1,5 @@
 #include "JsonResponsePacketSerializer.h"
 
-<<<<<<< HEAD
-=======
 void to_json(json& j, const RoomData& room)
 {
     j = json{
@@ -14,7 +12,6 @@ void to_json(json& j, const RoomData& room)
     };
 }
 
->>>>>>> 71525d531f6cd55b5327db74e15c14c7a59f5ffc
 void JsonResponsePacketSerializer::buildBuffer(Buffer& buffer, const Byte& msgCode, const json& j)
 {
     buffer.push_back(msgCode);
