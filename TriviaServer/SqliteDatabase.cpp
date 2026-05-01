@@ -27,7 +27,7 @@ bool SqliteDatabase::open()
 			return false;
 		}
 
-		const char* createQuestionsTable = "CREATE TABLE QUESTIONS (ID INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, QUESTION TEXT NOT NULL);";
+		const char* createQuestionsTable = "CREATE TABLE QUESTIONS (ID INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, QUESTION_TEXT TEXT NOT NULL);";
 		errMessage = nullptr;
 		res = sqlite3_exec(db, createQuestionsTable, nullptr, nullptr, errMessage);
 		if (res != SQLITE_OK)
@@ -35,7 +35,7 @@ bool SqliteDatabase::open()
 			return false;
 		}
 
-		const char* createAnswersTable = "CREATE TABLE ANSWERS (ID INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, QUESTION_ID INTEGER NOT NULL, CORRECT_ANSWER TEXT NOT NULL, WRONG_ANSWER1 TEXT NOT NULL, WRONG_ANSWER2 TEXT NOT NULL, WRONG_ANSWER3 TEXT NOT NULL);";
+		const char* createAnswersTable = "CREATE TABLE ANSWERS (ID INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, QUESTION_ID INTEGER NOT NULL, ANSWER_TEXT TEXT NOT NULL, IS_RIGHT INTEGER, FOREIGN KEY(QUESTION_ID) REFERENCES QUESTIONS(ID));";
 		errMessage = nullptr;
 		res = sqlite3_exec(db, createAnswersTable, nullptr, nullptr, errMessage);
 		if (res != SQLITE_OK)
