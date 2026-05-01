@@ -4,6 +4,7 @@
 #include "sqlite3.h"
 
 #define DB_FILE_NAME "TriviaDB.sqlite"
+#define PYTHON_SCRIPT_PATH "../sqliteDB.py"
 
 class SqliteDatabase : public IDatabase
 {
@@ -20,6 +21,6 @@ public:
 private:
 	sqlite3* db;
 
-	bool addQuestionsToTable() const;
+	void addQuestionsAndAnswersToTable() const;
 
 };

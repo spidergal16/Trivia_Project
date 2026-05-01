@@ -2,9 +2,9 @@ import sqlite3
 import requests
 import html
 
-SQLITE_FILE_NAME = "TriviaServer/TriviaDB.sqlite"
+SQLITE_FILE_NAME = "TriviaDB.sqlite"
 
-API_URL = "https://opentdb.com/api.php?amount=10&type=multiple"
+API_URL = "https://opentdb.com/api.php?amount=10&category=17&type=multiple"
 
 
 def add_questions_to_db():

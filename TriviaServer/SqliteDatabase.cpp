@@ -2,6 +2,8 @@
 
 #include <iostream>
 #include <io.h>
+#include <string>
+
 #include "pch.h"
 
 bool SqliteDatabase::open()
@@ -42,6 +44,8 @@ bool SqliteDatabase::open()
 		{
 			return false;
 		}
+
+		addQuestionsAndAnswersToTable();
 	}
 
 	return true;
@@ -185,7 +189,9 @@ int SqliteDatabase::addNewUser(const std::string& username, const std::string& p
 	return newId;
 }
 
-bool SqliteDatabase::addQuestionsToTable() const
+void SqliteDatabase::addQuestionsAndAnswersToTable() const
 {
-	return false;
+	std::string command = "python.exe " + std::string(PYTHON_SCRIPT_PATH);
+
+	system(command.c_str());
 }
