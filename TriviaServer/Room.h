@@ -13,12 +13,15 @@ typedef struct RoomData
 	unsigned int isActive;
 } RoomData;
 
-class Server
+class Room
 {
 public:
+	Room();
+	Room(LoggedUser user, RoomData data);
 	void addUser(LoggedUser user);
 	void removeUser(LoggedUser user);
 	std::vector<string> getAllUsers();
+	unsigned int isActive();
 
 private:
 	RoomData m_metadata;

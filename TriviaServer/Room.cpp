@@ -1,11 +1,21 @@
 #include "Room.h"
 
-void Server::addUser(LoggedUser user)
+Room::Room()
+{
+}
+
+Room::Room(LoggedUser user, RoomData data)
+{
+    this->m_metadata = data;
+    this->m_users.push_back(user);
+}
+
+void Room::addUser(LoggedUser user)
 {
     this->m_users.push_back(user);
 }
 
-void Server::removeUser(LoggedUser user)
+void Room::removeUser(LoggedUser user)
 {
     auto it = std::find(this->m_users.begin(), this->m_users.end(), user);
     if (it != this->m_users.end())
@@ -14,7 +24,7 @@ void Server::removeUser(LoggedUser user)
     }
 }
 
-std::vector<string> Server::getAllUsers()
+std::vector<string> Room::getAllUsers()
 {
     std::vector<std::string> users;
 
@@ -24,4 +34,9 @@ std::vector<string> Server::getAllUsers()
     }
 
     return users;
+}
+
+unsigned int Room::isActive()
+{
+    return this->m_metadata.isActive;
 }
