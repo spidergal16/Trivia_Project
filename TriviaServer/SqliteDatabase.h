@@ -3,11 +3,15 @@
 #include "IDatabase.h"
 #include "sqlite3.h"
 
+#include <list>
+#include <string>
+
 #define DB_FILE_NAME "TriviaDB.sqlite"
+#define PYTHON_SCRIPT_PATH "../sqliteDB.py"
 
 class SqliteDatabase : public IDatabase
 {
-public:
+public:	
 	SqliteDatabase() = default;
 	virtual ~SqliteDatabase() = default;
 
@@ -16,8 +20,11 @@ public:
 	bool doesUserExist(const std::string& username) const override;
 	bool doesPasswordMatch(const std::string& username, const std::string& passwrod) const override;
 	int addNewUser(const std::string& username, const std::string& password, const std::string& email) const override;
+	//std::list<	
 
 private:
 	sqlite3* db;
+
+	void addQuestionsAndAnswersToTable() const;
 
 };
