@@ -28,6 +28,7 @@ bool SqliteDatabase::open()
 			return false;
 		}
 
+		// Create questions table
 		const char* createQuestionsTable = "CREATE TABLE QUESTIONS (ID INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, QUESTION_TEXT TEXT NOT NULL);";
 		errMessage = nullptr;
 		res = sqlite3_exec(db, createQuestionsTable, nullptr, nullptr, errMessage);
@@ -36,6 +37,7 @@ bool SqliteDatabase::open()
 			return false;
 		}
 
+		// Create answers table
 		const char* createAnswersTable = "CREATE TABLE ANSWERS (ID INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, QUESTION_ID INTEGER NOT NULL, ANSWER_TEXT TEXT NOT NULL, IS_RIGHT INTEGER, FOREIGN KEY(QUESTION_ID) REFERENCES QUESTIONS(ID));";
 		errMessage = nullptr;
 		res = sqlite3_exec(db, createAnswersTable, nullptr, nullptr, errMessage);
@@ -44,7 +46,17 @@ bool SqliteDatabase::open()
 			return false;
 		}
 
+		// Add questions and answers to DB
 		addQuestionsAndAnswersToTable();
+
+		// Create statistics table
+		const char* createStatisticsTable = "CREATE TABLE STATISTICS (ID INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, ANSWERS_NUM INTEGER, CORRECT_ANSWERS_NUM INTEGER, AVERAGE_TIME FLOAT, GAMES_NUM INTEGER);";
+		errMessage = nullptr;
+		res = sqlite3_exec(db, createStatisticsTable, nullptr, nullptr, errMessage);
+		if (res != SQLITE_OK)
+		{
+			return false;
+		}
 	}
 
 	return true;
