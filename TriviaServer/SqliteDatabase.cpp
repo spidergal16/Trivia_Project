@@ -281,6 +281,41 @@ std::list<Question> SqliteDatabase::getQuestions(int questionNum) const
 	return qList;
 }
 
+float SqliteDatabase::getPlayerAverageAnswerTime(const std::string& username) const
+{
+	float averageTime = 0;
+	int execRes = 0;
+
+	// Querry to get average time
+	std::string getAverageTimeQuerry = "SELECT AVERAGE_TIME FROM STATISTICS WHERE USERNAME = ?1 LIMIT 1;";
+	sqlite3_stmt* getAvgTime;
+
+	// Prepare the statement
+	if (sqlite3_prepare_v2(db, getAverageTimeQuerry.c_str(), -1, &getAvgTime, nullptr) != SQLITE_OK)
+	{		
+		throw std::runtime_error("Error preparing the statement!");
+	}
+
+	// Enter the argument into the statement
+	sqlite3_bind_text(getAvgTime, 1, username.c_str(), username.length(), SQLITE_STATIC);
+
+	execRes = sqlite3_step(getAvgTime);
+
+	if (execRes == SQLITE_ROW)
+	{
+		averageTime = sqlite3_column_double(getAvgTime, 0);	
+	}
+
+	else
+	{
+		throw std::runtime_error("Failed to execute the statement!");
+	}
+
+	sqlite3_finalize(getAvgTime);
+
+	return averageTime;
+}
+
 void SqliteDatabase::addQuestionsAndAnswersToTable() const
 {
 	std::string command = "python.exe " + std::string(PYTHON_SCRIPT_PATH);
