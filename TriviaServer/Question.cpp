@@ -16,8 +16,7 @@ std::vector<std::string> Question::getPossibleAnswers() const
 	return this->m_possibleAnswers;
 }
 
-int Question::getCorrectAnswerId() const
+std::string Question::getCorrectAnswer() const
 {
-	// TODO: Implement this function
-	return -1;
+	return this->m_possibleAnswers[0];
 }

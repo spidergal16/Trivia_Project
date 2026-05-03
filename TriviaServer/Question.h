@@ -9,7 +9,7 @@ public:
 	Question(const std::string& question, const std::vector<std::string>& possibleAnswer);
 	std::string getQuestion() const;
 	std::vector<std::string> getPossibleAnswers() const;
-	int getCorrectAnswerId() const;
+	std::string getCorrectAnswer() const;
 
 private:
 	std::string m_question;
