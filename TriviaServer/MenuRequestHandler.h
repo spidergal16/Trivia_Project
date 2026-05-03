@@ -16,6 +16,7 @@
 class MenuRequestHandler : public IRequestHandler
 {
 public:
+	MenuRequestHandler(LoggedUser user, RequestHandlerFactory& handlerFactory);
 	bool isRequestRelevant(RequestInfo& info);
     IRequestHandler::RequestResult handleRequest(RequestInfo& info);
 
