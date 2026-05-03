@@ -452,11 +452,10 @@ int SqliteDatabase::getNumOfPlayerGames(const std::string& username) const
 }
 
 int SqliteDatabase::getPlayerScore(const std::string& username) const
-{
+{	
 	const float ACCURACY_WEIGHT = 80;
 	const float SPEED_WEIGHT = 20;
 	const float BONUS_TIME_LIMIT = 20;
-
 
 	int totalAnswersNum = getNumOfTotalAnswers(username);
 	if (totalAnswersNum <= 0)
@@ -467,16 +466,18 @@ int SqliteDatabase::getPlayerScore(const std::string& username) const
 	int correctAnswersNum = getNumOfCorrectAnswers(username);	
 	float avgTime = getPlayerAverageAnswerTime(username);
 
+	// Get score for the accuracy
 	float accuracyScore = ACCURACY_WEIGHT * (static_cast<float>(correctAnswersNum) / totalAnswersNum);
 
+	// Get score for the speed
 	float speedRatio = (BONUS_TIME_LIMIT - avgTime) / BONUS_TIME_LIMIT;
 	if (speedRatio < 0)
 	{
 		speedRatio = 0;
 	}
-
 	float speedScore = SPEED_WEIGHT * speedRatio;
 
+	// Get and return total score
 	int playerScore = static_cast<int>(std::round(accuracyScore + speedScore));
 	
 	if (playerScore < 0)
