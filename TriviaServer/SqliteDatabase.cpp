@@ -2,6 +2,8 @@
 
 #include <iostream>
 #include <io.h>
+#include <cmath>
+#include <algorithm>
 
 #include "pch.h"
 
@@ -447,6 +449,47 @@ int SqliteDatabase::getNumOfPlayerGames(const std::string& username) const
 	sqlite3_finalize(getGamesNum);
 
 	return gamesNum;
+}
+
+int SqliteDatabase::getPlayerScore(const std::string& username) const
+{
+	const float ACCURACY_WEIGHT = 80;
+	const float SPEED_WEIGHT = 20;
+	const float BONUS_TIME_LIMIT = 20;
+
+
+	int totalAnswersNum = getNumOfTotalAnswers(username);
+	if (totalAnswersNum <= 0)
+	{
+		return 0;
+	}
+
+	int correctAnswersNum = getNumOfCorrectAnswers(username);	
+	float avgTime = getPlayerAverageAnswerTime(username);
+
+	float accuracyScore = ACCURACY_WEIGHT * (static_cast<float>(correctAnswersNum) / totalAnswersNum);
+
+	float speedRatio = (BONUS_TIME_LIMIT - avgTime) / BONUS_TIME_LIMIT;
+	if (speedRatio < 0)
+	{
+		speedRatio = 0;
+	}
+
+	float speedScore = SPEED_WEIGHT * speedRatio;
+
+	int playerScore = static_cast<int>(std::round(accuracyScore + speedScore));
+	
+	if (playerScore < 0)
+	{
+		return 0;
+	}
+
+	else if (playerScore > 100)
+	{
+		return 100;
+	}
+
+	return playerScore;
 }
 
 void SqliteDatabase::addQuestionsAndAnswersToTable() const
