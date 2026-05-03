@@ -20,7 +20,7 @@ public:
 	bool doesUserExist(const std::string& username) const override;
 	bool doesPasswordMatch(const std::string& username, const std::string& passwrod) const override;
 	int addNewUser(const std::string& username, const std::string& password, const std::string& email) const override;
-	std::list<	
+	//std::list<	
 
 private:
 	sqlite3* db;

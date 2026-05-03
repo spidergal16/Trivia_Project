@@ -6,7 +6,7 @@
 class Question
 {
 public:
-	Question(std::string question, std::vector<std::string> possibleAnswer);
+	Question(const std::string& question, const std::vector<std::string>& possibleAnswer);
 	std::string getQuestion() const;
 	std::vector<std::string> getPossibleAnswers() const;
 	int getCorrectAnswerId() const;
