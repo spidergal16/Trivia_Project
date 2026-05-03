@@ -23,6 +23,12 @@ public:
 	int addNewUser(const std::string& username, const std::string& password, const std::string& email) const override;
 	std::list<Question> getQuestions(int questionNum) const;
 
+	float getPlayerAverageAnswerTime(const std::string& username) const;
+	int getNumOfCorrectAnswers(const std::string& username) const;
+	int getNumOfTotalAnswers(const std::string& username) const;
+	int getNumOfPlayerGames(const std::string& username) const;	
+	int getPlayerScore(const std::string& username) const;
+
 private:
 	sqlite3* db;
 
