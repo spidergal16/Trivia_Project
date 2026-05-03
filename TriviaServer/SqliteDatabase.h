@@ -26,6 +26,5 @@ public:
 private:
 	sqlite3* db;
 
-	void addQuestionsAndAnswersToTable() const;
-	int getQuestionId(const std::string& questionStr) const;
+	void addQuestionsAndAnswersToTable() const;	
 };

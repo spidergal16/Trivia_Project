@@ -194,7 +194,7 @@ std::list<Question> SqliteDatabase::getQuestions(int questionNum) const
 	std::list<Question> qList;		
 
 	// Querry to get the questions
-	std::string getQuestionsQuerry = "SELECT QUESTION_TEXT FROM QUESTIONS LIMIT ?1;";
+	std::string getQuestionsQuerry = "SELECT ID, QUESTION_TEXT FROM QUESTIONS LIMIT ?1;";
 	sqlite3_stmt* stmt = nullptr;
 
 	if (sqlite3_prepare_v2(db, getQuestionsQuerry.c_str(), -1, &stmt, nullptr) != SQLITE_OK)
@@ -208,22 +208,24 @@ std::list<Question> SqliteDatabase::getQuestions(int questionNum) const
 	// Execute the statement
 	while ((res = sqlite3_step(stmt)) == SQLITE_ROW)
 	{
-		const unsigned char* rawColumn = sqlite3_column_text(stmt, 0);
+		// Get id, and question text
+		int questionId = sqlite3_column_int(stmt, 0);
+
+		const unsigned char* rawColumn = sqlite3_column_text(stmt, 1);
 
 		if (rawColumn != nullptr)
 		{
 			int answerRes = 0;
 
 			std::string questionStr = reinterpret_cast<const char*>(rawColumn);			
-
-			int questionId = getQuestionId(questionStr);
-
+			
 			// Querry to get the answers
 			std::string getAnswersQuerry = "SELECT ANSWER_TEXT FROM ANSWERS WHERE QUESTION_ID = ?1;";
 			sqlite3_stmt* getAnswersStmt = nullptr;
 
-			if (sqlite3_prepare_v2(db, getQuestionsQuerry.c_str(), -1, &getAnswersStmt, nullptr) != SQLITE_OK)
-			{
+			if (sqlite3_prepare_v2(db, getAnswersQuerry.c_str(), -1, &getAnswersStmt, nullptr) != SQLITE_OK)
+			{				
+				sqlite3_finalize(stmt);
 				throw std::runtime_error("Error while preparing the statement!");
 			}
 
@@ -244,19 +246,27 @@ std::list<Question> SqliteDatabase::getQuestions(int questionNum) const
 
 			if (answerRes != SQLITE_DONE)
 			{
+				sqlite3_finalize(getAnswersStmt);
+				sqlite3_finalize(stmt);
 				throw std::runtime_error("Error executing!");
 			}
 
 			Question currQuestion = Question(questionStr, answers);
+			qList.emplace_back(currQuestion);
+
+			sqlite3_finalize(getAnswersStmt);
 		}
 	}
 
 	if (res != SQLITE_DONE)
 	{
+		sqlite3_finalize(stmt);
 		throw std::runtime_error("Error executing!");
 	}
 
 	sqlite3_finalize(stmt);
+
+	return qList;
 }
 
 void SqliteDatabase::addQuestionsAndAnswersToTable() const
@@ -264,36 +274,4 @@ void SqliteDatabase::addQuestionsAndAnswersToTable() const
 	std::string command = "python.exe " + std::string(PYTHON_SCRIPT_PATH);
 
 	system(command.c_str());
-}
-
-int SqliteDatabase::getQuestionId(const std::string& questionStr) const
-{
-	int res = 0;
-	int questionId = -1;
-	std::string getQuestionIdQuerry = "SELECT ID FROM QUESTIONS WHERE QUESTION_TEXT = ?1;";
-	sqlite3_stmt* stmtGetId = nullptr;
-
-	if (sqlite3_prepare_v2(db, getQuestionIdQuerry.c_str(), -1, &stmtGetId, nullptr) != SQLITE_OK)
-	{
-		throw std::runtime_error("Error while preparing the statement!");
-	}
-
-	sqlite3_bind_text(stmtGetId, 1, questionStr.c_str(), questionStr.length(), SQLITE_STATIC);
-
-	res = sqlite3_step(stmtGetId);
-
-	if (res == SQLITE_ROW)
-	{
-		questionId = sqlite3_column_int(stmtGetId, 0);
-	}
-
-	else if (res != SQLITE_DONE)
-	{
-		sqlite3_finalize(stmtGetId);
-		throw std::runtime_error("Faile to execute statement!");
-	}
-
-	sqlite3_finalize(stmtGetId);
-
-	return questionId;
 }
