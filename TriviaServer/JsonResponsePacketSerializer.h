@@ -28,53 +28,6 @@ typedef struct RoomData
 	unsigned int isActive;
 } RoomData;
 
-typedef struct ErrorResponse
-{
-	std::string message;
-} ErrorResponse;
-
-typedef struct LoginResponse
-{
-	unsigned int status;
-} LoginResponse;
-
-typedef struct SignupResponse
-{
-	unsigned int status;
-} SignupResponse;
-
-typedef struct LogoutResponse
-{
-	unsigned int status;
-} LogoutResponse;
-
-typedef struct GetRoomsResponse
-{
-	unsigned int status;
-	std::vector<RoomData> rooms;
-} GetRoomsResponse;
-
-typedef struct GetPlayersInRoomResponse
-{
-	std::vector<std::string> room;
-} GetPlayersInRoomResponse;
-
-typedef struct JoinRoomResponse
-{
-	unsigned int status;
-} JoinRoomResponse;
-
-typedef struct CreateRoomResponse
-{
-	unsigned int status;
-} CreateRoomResponse;
-
-typedef struct getHighScoreResponse
-{
-	unsigned int status;
-	std::vector<std::string> statistics;
-} getHighScoreResponse;
-
 class JsonResponsePacketSerializer
 {
 public:
@@ -97,6 +50,34 @@ public:
 	{
 		unsigned int status;
 	} LogoutResponse;
+
+	typedef struct GetRoomsResponse
+	{
+		unsigned int status;
+		std::vector<RoomData> rooms;
+	} GetRoomsResponse;
+
+	typedef struct GetPlayersInRoomResponse
+	{
+		std::vector<std::string> room;
+	} GetPlayersInRoomResponse;
+
+	typedef struct JoinRoomResponse
+	{
+		unsigned int status;
+	} JoinRoomResponse;
+
+	typedef struct CreateRoomResponse
+	{
+		unsigned int status;
+	} CreateRoomResponse;
+
+	typedef struct getHighScoreResponse
+	{
+		unsigned int status;
+		std::vector<std::string> statistics;
+	} getHighScoreResponse;
+
 
 	static Buffer serializeResponse(ErrorResponse response);
 	static Buffer serializeResponse(LoginResponse response);
