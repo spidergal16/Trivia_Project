@@ -7,7 +7,7 @@ RequestHandlerFactory::RequestHandlerFactory() : m_loginManager(LoginManager(nul
 
 RequestHandlerFactory::RequestHandlerFactory(IDatabase* database) : m_loginManager(LoginManager(database))
 {
-    m_database = database;    
+    m_database = database;
 }
 
 LoginRequestHandler* RequestHandlerFactory::createLoginRequestHandler()
@@ -20,4 +20,14 @@ LoginRequestHandler* RequestHandlerFactory::createLoginRequestHandler()
 LoginManager& RequestHandlerFactory::getLoginManager()
 {
     return m_loginManager;
+}
+
+MenuRequestHandler* RequestHandlerFactory::createMenuRequestHandler(LoggedUser user)
+{
+    return new MenuRequestHandler(user, this);
+}
+
+RoomManager& RequestHandlerFactory::getRoomManager()
+{
+    return this->m_roomManager;
 }
