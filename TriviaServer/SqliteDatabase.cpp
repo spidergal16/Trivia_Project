@@ -407,6 +407,48 @@ int SqliteDatabase::getNumOfTotalAnswers(const std::string& username) const
 	return totalNum;
 }
 
+int SqliteDatabase::getNumOfPlayerGames(const std::string& username) const
+{
+	int gamesNum = 0;
+	int execRes = 0;
+
+	// Querry to get num of games
+	std::string getGamesNumQuery = "SELECT GAMES_NUM FROM STATISTICS WHERE USERNAME = ?1 LIMIT 1;";
+	sqlite3_stmt* getGamesNum;
+
+	// Prepare the statement
+	if (sqlite3_prepare_v2(db, getGamesNumQuery.c_str(), -1, &getGamesNum, nullptr) != SQLITE_OK)
+	{
+		throw std::runtime_error("Error preparing the statement!");
+	}
+
+	// Enter the argument into the statement
+	sqlite3_bind_text(getGamesNum, 1, username.c_str(), username.length(), SQLITE_STATIC);
+
+	execRes = sqlite3_step(getGamesNum);
+
+	if (execRes == SQLITE_ROW)
+	{
+		gamesNum = sqlite3_column_int(getGamesNum, 0);
+	}
+
+	else if (execRes == SQLITE_DONE)
+	{
+		sqlite3_finalize(getGamesNum);
+		throw std::runtime_error("Error: User not found!");
+	}
+
+	else
+	{
+		sqlite3_finalize(getGamesNum);
+		throw std::runtime_error("Failed to execute the statement!");
+	}
+
+	sqlite3_finalize(getGamesNum);
+
+	return gamesNum;
+}
+
 void SqliteDatabase::addQuestionsAndAnswersToTable() const
 {
 	std::string command = "python.exe " + std::string(PYTHON_SCRIPT_PATH);
