@@ -188,6 +188,87 @@ int SqliteDatabase::addNewUser(const std::string& username, const std::string& p
 	return newId;
 }
 
+std::list<Question> SqliteDatabase::getQuestions(int questionNum) const
+{
+	int res = 0;
+	std::list<Question> qList;		
+
+	// Querry to get the questions
+	std::string getQuestionsQuerry = "SELECT ID, QUESTION_TEXT FROM QUESTIONS LIMIT ?1;";
+	sqlite3_stmt* stmt = nullptr;
+
+	if (sqlite3_prepare_v2(db, getQuestionsQuerry.c_str(), -1, &stmt, nullptr) != SQLITE_OK)
+	{		
+		throw std::runtime_error("Error while preparing the statement!");
+	}
+	
+	// Bind the statement
+	sqlite3_bind_int(stmt, 1, questionNum);
+
+	// Execute the statement
+	while ((res = sqlite3_step(stmt)) == SQLITE_ROW)
+	{
+		// Get id, and question text
+		int questionId = sqlite3_column_int(stmt, 0);
+
+		const unsigned char* rawColumn = sqlite3_column_text(stmt, 1);
+
+		if (rawColumn != nullptr)
+		{
+			int answerRes = 0;
+
+			std::string questionStr = reinterpret_cast<const char*>(rawColumn);			
+			
+			// Querry to get the answers
+			std::string getAnswersQuerry = "SELECT ANSWER_TEXT FROM ANSWERS WHERE QUESTION_ID = ?1;";
+			sqlite3_stmt* getAnswersStmt = nullptr;
+
+			if (sqlite3_prepare_v2(db, getAnswersQuerry.c_str(), -1, &getAnswersStmt, nullptr) != SQLITE_OK)
+			{				
+				sqlite3_finalize(stmt);
+				throw std::runtime_error("Error while preparing the statement!");
+			}
+
+			sqlite3_bind_int(getAnswersStmt, 1, questionId);
+
+			std::vector<std::string> answers;
+
+			while ((answerRes = sqlite3_step(getAnswersStmt)) == SQLITE_ROW)
+			{
+				const unsigned char* rawAnswerColumn = sqlite3_column_text(getAnswersStmt, 0);
+
+				if (rawAnswerColumn != nullptr)
+				{
+					std::string answerStr = reinterpret_cast<const char*>(rawAnswerColumn);
+					answers.emplace_back(answerStr);
+				}
+			}
+
+			if (answerRes != SQLITE_DONE)
+			{
+				sqlite3_finalize(getAnswersStmt);
+				sqlite3_finalize(stmt);
+				throw std::runtime_error("Error executing!");
+			}
+
+			Question currQuestion = Question(questionStr, answers);
+			qList.emplace_back(currQuestion);
+
+			sqlite3_finalize(getAnswersStmt);
+		}
+	}
+
+	if (res != SQLITE_DONE)
+	{
+		sqlite3_finalize(stmt);
+		throw std::runtime_error("Error executing!");
+	}
+
+	sqlite3_finalize(stmt);
+
+	return qList;
+}
+
 void SqliteDatabase::addQuestionsAndAnswersToTable() const
 {
 	std::string command = "python.exe " + std::string(PYTHON_SCRIPT_PATH);
