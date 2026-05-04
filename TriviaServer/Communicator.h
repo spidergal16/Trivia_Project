@@ -14,8 +14,7 @@
 #include <iostream>
 #include <thread>
 #include <ctime>
-
-#define PORT 8826
+#include "Structs.h"
 
 class Communicator
 {

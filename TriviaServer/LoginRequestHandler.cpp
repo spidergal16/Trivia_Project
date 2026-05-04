@@ -25,7 +25,7 @@ bool LoginRequestHandler::isRequestRelevant(const RequestInfo& reqInfo) const
     return true;
 }
 
-IRequestHandler::RequestResult LoginRequestHandler::handleRequest(const RequestInfo& reqInfo)
+RequestResult LoginRequestHandler::handleRequest(RequestInfo& reqInfo)
 {
     if (reqInfo.buffer.empty())
     {
@@ -50,18 +50,18 @@ IRequestHandler::RequestResult LoginRequestHandler::handleRequest(const RequestI
     }
 }
 
-IRequestHandler::RequestResult LoginRequestHandler::login(const RequestInfo& reqInfo)
+RequestResult LoginRequestHandler::login(RequestInfo& reqInfo)
 {
-    JsonRequestPacketDeserializer::LoginRequest logRequest = JsonRequestPacketDeserializer::deserializeLoginRequest(reqInfo.buffer);
+    LoginRequest logRequest = JsonRequestPacketDeserializer::deserializeLoginRequest(reqInfo.buffer);
 
     unsigned int status = m_loginManager.login(logRequest.username, logRequest.password);
 
-    JsonResponsePacketSerializer::LoginResponse logResponse;
+    LoginResponse logResponse;
     logResponse.status = status;
 
     Buffer responseBuffer = JsonResponsePacketSerializer::serializeResponse(logResponse);
 
-    IRequestHandler::RequestResult reqResult;
+    RequestResult reqResult;
     reqResult.response = responseBuffer;
     reqResult.newHandler = nullptr;
 
@@ -70,16 +70,16 @@ IRequestHandler::RequestResult LoginRequestHandler::login(const RequestInfo& req
 
 IRequestHandler::RequestResult LoginRequestHandler::signup(const RequestInfo& reqInfo)
 {
-    JsonRequestPacketDeserializer::SignUpRequest signUpRequest = JsonRequestPacketDeserializer::deserializeSignUpRequest(reqInfo.buffer);
+    SignUpRequest signUpRequest = JsonRequestPacketDeserializer::deserializeSignUpRequest(reqInfo.buffer);
 
     unsigned int status = m_loginManager.signup(signUpRequest.username, signUpRequest.password, signUpRequest.email);
 
-    JsonResponsePacketSerializer::SignupResponse signUpResponse;
+    SignupResponse signUpResponse;
     signUpResponse.status = status;
 
     Buffer responseBuffer = JsonResponsePacketSerializer::serializeResponse(signUpResponse);
 
-    IRequestHandler::RequestResult reqResult;
+    RequestResult reqResult;
     reqResult.response = responseBuffer;
     reqResult.newHandler = nullptr;
 
