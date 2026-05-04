@@ -1,12 +1,8 @@
 #pragma once
 #include "IRequestHandler.h"
 #include "LoginManager.h"
-
-class RequestHandlerFactory;
-
-#define LOGIN_CODE 102
-#define SIGNUP_CODE 103
-
+#include "Structs.h"
+#include "RequestHandlerFactory.h"
 
 class LoginRequestHandler : public IRequestHandler
 {
