@@ -2,7 +2,7 @@
 
 #include "nlohmann/json.hpp"
 
-LoginRequest JsonRequestPacketDeserializer::deserializeLoginRequest(std::vector<unsigned char> buffer)
+JsonRequestPacketDeserializer::LoginRequest JsonRequestPacketDeserializer::deserializeLoginRequest(const std::vector<unsigned char>& buffer)
 {    
     nlohmann::json jsonInfo;
     to_json(jsonInfo, buffer);
