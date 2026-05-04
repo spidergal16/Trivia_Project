@@ -16,7 +16,7 @@ LoginRequestHandler::LoginRequestHandler(LoginManager& loginManager, RequestHand
 {    
 }
 
-bool LoginRequestHandler::isRequestRelevant(RequestInfo& reqInfo)
+bool LoginRequestHandler::isRequestRelevant(const RequestInfo& reqInfo) const
 {
     if (reqInfo.buffer.size() <= 5)
     {
@@ -27,6 +27,11 @@ bool LoginRequestHandler::isRequestRelevant(RequestInfo& reqInfo)
 
 RequestResult LoginRequestHandler::handleRequest(RequestInfo& reqInfo)
 {
+    if (reqInfo.buffer.empty())
+    {
+        throw std::runtime_error("Buffer is empty!");
+    }
+
     int codeInt = static_cast<int>(static_cast<unsigned char>(reqInfo.buffer[0]));
 
     if (codeInt == LOGIN_CODE)
@@ -63,7 +68,7 @@ RequestResult LoginRequestHandler::login(RequestInfo& reqInfo)
     return reqResult;
 }
 
-RequestResult LoginRequestHandler::signup(RequestInfo& reqInfo)
+IRequestHandler::RequestResult LoginRequestHandler::signup(const RequestInfo& reqInfo)
 {
     SignUpRequest signUpRequest = JsonRequestPacketDeserializer::deserializeSignUpRequest(reqInfo.buffer);
 
