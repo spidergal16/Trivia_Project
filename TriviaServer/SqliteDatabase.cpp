@@ -83,6 +83,7 @@ bool SqliteDatabase::doesUserExist(const std::string& username) const
 {
 	sqlite3_stmt* findUser;
 	int execRes = 0;
+	int bindRes = 0;
 	bool found = false;
 
 	std::string findUserStr = "SELECT 1 FROM USERS WHERE USERNAME = ?1 LIMIT 1;";
@@ -95,7 +96,13 @@ bool SqliteDatabase::doesUserExist(const std::string& username) const
 	}
 
 	// Enter the argument into the statement
-	sqlite3_bind_text(findUser, 1, username.c_str(), username.length(), SQLITE_STATIC);
+	bindRes = sqlite3_bind_text(findUser, 1, username.c_str(), username.length(), SQLITE_STATIC);
+
+	if (bindRes != SQLITE_OK)
+	{
+		std::cerr << "Failed to bind!" << std::endl;
+		return false;
+	}
 
 	execRes = sqlite3_step(findUser);
 
@@ -106,7 +113,8 @@ bool SqliteDatabase::doesUserExist(const std::string& username) const
 
 	else if (execRes != SQLITE_DONE)
 	{
-		throw std::runtime_error("Failed to execute the statement!");
+		std::cerr << "Failed to execute!" << std::endl;
+		return false;
 	}
 
 	sqlite3_finalize(findUser);
@@ -118,7 +126,8 @@ bool SqliteDatabase::doesPasswordMatch(const std::string& username, const std::s
 {
 	sqlite3_stmt* getPassword;
 	int execRes = 0;
-	bool matches = false;
+	int bindRes = 0;
+	bool matches = false;	
 	std::string tablePasswordStr = "";
 
 	std::string getPasswordStr = "SELECT PASSWORD FROM USERS WHERE USERNAME = ?1 LIMIT 1;";
@@ -131,7 +140,12 @@ bool SqliteDatabase::doesPasswordMatch(const std::string& username, const std::s
 	}
 
 	// Enter the argument into the statement
-	sqlite3_bind_text(getPassword, 1, username.c_str(), username.length(), SQLITE_STATIC);
+	bindRes = sqlite3_bind_text(getPassword, 1, username.c_str(), username.length(), SQLITE_STATIC);
+	if (bindRes != SQLITE_OK)
+	{
+		std::cerr << "Failed to bind!" << std::endl;
+		return false;
+	}
 
 	execRes = sqlite3_step(getPassword);
 
@@ -146,13 +160,15 @@ bool SqliteDatabase::doesPasswordMatch(const std::string& username, const std::s
 
 		else
 		{
-			throw std::runtime_error("An error occured while executing the statement!");
+			std::cerr << "Failed to execute!" << std::endl;
+			return false;
 		}
 	}
 
 	else
 	{
-		throw std::runtime_error("Failed to execute the statement!");
+		std::cerr << "Failed to execute!" << std::endl;
+		return false;
 	}
 
 	if (tablePasswordStr == passwrod)
@@ -168,7 +184,8 @@ bool SqliteDatabase::doesPasswordMatch(const std::string& username, const std::s
 int SqliteDatabase::addNewUser(const std::string& username, const std::string& password, const std::string& email) const
 {
 	sqlite3_stmt* insertUser;
-	int execRes = 0;
+	int execRes = 0;	
+	int bindRes = 0;
 	int newId = -1;
 
 	std::string insertUserStr = "INSERT INTO USERS (USERNAME, PASSWORD, EMAIL) VALUES (?1, ?2, ?3);";
@@ -181,9 +198,26 @@ int SqliteDatabase::addNewUser(const std::string& username, const std::string& p
 	}
 
 	// Enter the argument into the statement
-	sqlite3_bind_text(insertUser, 1, username.c_str(), username.length(), SQLITE_STATIC);
-	sqlite3_bind_text(insertUser, 2, password.c_str(), password.length(), SQLITE_STATIC);
-	sqlite3_bind_text(insertUser, 3, email.c_str(), email.length(), SQLITE_STATIC);
+	bindRes = sqlite3_bind_text(insertUser, 1, username.c_str(), username.length(), SQLITE_STATIC);
+	if (bindRes != SQLITE_OK)
+	{
+		std::cerr << "Failed to bind!" << std::endl;
+		return false;
+	}
+
+	bindRes = sqlite3_bind_text(insertUser, 2, password.c_str(), password.length(), SQLITE_STATIC);
+	if (bindRes != SQLITE_OK)
+	{
+		std::cerr << "Failed to bind!" << std::endl;
+		return false;
+	}
+
+	bindRes = sqlite3_bind_text(insertUser, 3, email.c_str(), email.length(), SQLITE_STATIC);
+	if (bindRes != SQLITE_OK)
+	{
+		std::cerr << "Failed to bind!" << std::endl;
+		return false;
+	}
 
 	execRes = sqlite3_step(insertUser);
 
@@ -194,7 +228,8 @@ int SqliteDatabase::addNewUser(const std::string& username, const std::string& p
 
 	else
 	{
-		throw std::runtime_error("Failed to execute the statement!");
+		std::cerr << "Failed to execute!" << std::endl;
+		return false;
 	}
 
 	sqlite3_finalize(insertUser);
