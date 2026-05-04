@@ -1,11 +1,11 @@
 #include "RequestHandlerFactory.h"
 #include "LoginRequestHandler.h"
 
-RequestHandlerFactory::RequestHandlerFactory() : m_loginManager(LoginManager(nullptr)), m_database(nullptr)
+RequestHandlerFactory::RequestHandlerFactory() : m_loginManager(LoginManager(nullptr)), m_database(nullptr), m_StatisticsManager(StatisticsManager(nullptr))
 {
 }
 
-RequestHandlerFactory::RequestHandlerFactory(IDatabase* database) : m_loginManager(LoginManager(database))
+RequestHandlerFactory::RequestHandlerFactory(IDatabase* database) : m_loginManager(LoginManager(database)), m_StatisticsManager(StatisticsManager(database))
 {
     m_database = database;
 }

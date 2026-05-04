@@ -5,13 +5,13 @@
 #include "JsonResponsePacketSerializer.h"
 #include "JsonRequestPacketDeserializer.h"
 
-#define SIGNOUT_REQ 110
-#define GET_ROOMS_REQ 111
-#define GET_PLAYERS_IN_ROOM_REQ 112
-#define GET_PERSONAL_STATS_REQ 113
-#define GET_HIGHSCORE_REQ 114
-#define JOIN_ROOM_REQ 115
-#define CREATE_ROOM_REQ 116
+#define SIGNOUT_REQ 120
+#define GET_ROOMS_REQ 121
+#define GET_PLAYERS_IN_ROOM_REQ 122
+#define GET_PERSONAL_STATS_REQ 123
+#define GET_HIGHSCORE_REQ 124
+#define JOIN_ROOM_REQ 125
+#define CREATE_ROOM_REQ 126
 
 class MenuRequestHandler : public IRequestHandler
 {

@@ -43,7 +43,16 @@ IRequestHandler::RequestResult MenuRequestHandler::handleRequest(RequestInfo& in
 
 IRequestHandler::RequestResult MenuRequestHandler::signout(RequestInfo& reqInfo)
 {
-    //?????????????????????????????
+    JsonResponsePacketSerializer::LeaveRoomResponse response;
+    response.status = 1;
+
+    Buffer responseBuffer = JsonResponsePacketSerializer::serializeResponse(response);
+
+    IRequestHandler::RequestResult reqResult;
+    reqResult.response = responseBuffer;
+    reqResult.newHandler = nullptr;
+
+    return reqResult;
 }
 
 IRequestHandler::RequestResult MenuRequestHandler::getRooms(RequestInfo& info)
@@ -83,7 +92,18 @@ IRequestHandler::RequestResult MenuRequestHandler::getPlayersInRoom(RequestInfo&
 
 IRequestHandler::RequestResult MenuRequestHandler::getPersonalStats(RequestInfo& info)
 {
-    //????????????????
+    auto stats = nullptr;//get personal score from statistics manager
+    JsonResponsePacketSerializer::getPersonalStatsResponse response;
+    response.statistics = stats;
+    response.status = 1;
+
+    Buffer responseBuffer = JsonResponsePacketSerializer::serializeResponse(response);
+
+    IRequestHandler::RequestResult reqResult;
+    reqResult.response = responseBuffer;
+    reqResult.newHandler = nullptr;
+
+    return reqResult;
 }
 
 IRequestHandler::RequestResult MenuRequestHandler::getHighScore(RequestInfo& info)

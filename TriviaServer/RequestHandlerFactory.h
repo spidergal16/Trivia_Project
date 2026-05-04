@@ -4,7 +4,7 @@
 #include "LoginRequestHandler.h"
 #include "RoomManager.h"
 #include "MenuRequestHandler.h"
-//#include "StatisticsManager.h"
+#include "StatisticsManager.h"
 
 class RequestHandlerFactory
 {
@@ -12,7 +12,7 @@ private:
 	LoginManager m_loginManager;
 	IDatabase* m_database;
 	RoomManager m_roomManager;
-	//StatisticsManager m_StatisticsManager;
+	StatisticsManager m_StatisticsManager;
 
 
 public:
@@ -21,7 +21,7 @@ public:
 	LoginRequestHandler* createLoginRequestHandler();
 	LoginManager& getLoginManager();
 	MenuRequestHandler* createMenuRequestHandler(LoggedUser user);
-	//StatisticsManager& getStatisticsManager();
+	StatisticsManager& getStatisticsManager();
 	RoomManager& getRoomManager();
 
 };
