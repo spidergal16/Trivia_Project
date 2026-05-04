@@ -73,7 +73,8 @@ bool SqliteDatabase::doesUserExist(const std::string& username) const
 
 	else if (execRes != SQLITE_DONE)
 	{
-		throw std::runtime_error("Failed to execute the statement!");
+		std::cerr << "Failed to execute!" << std::endl;
+		return false;
 	}
 
 	sqlite3_finalize(findUser);
@@ -113,13 +114,15 @@ bool SqliteDatabase::doesPasswordMatch(const std::string& username, const std::s
 
 		else
 		{
-			throw std::runtime_error("An error occured while executing the statement!");
+			std::cerr << "Failed to execute!" << std::endl;
+			return false;
 		}
 	}
 	
 	else
 	{
-		throw std::runtime_error("Failed to execute the statement!");
+		std::cerr << "Failed to execute!" << std::endl;
+		return false;
 	}
 
 	if (tablePasswordStr == passwrod)
@@ -161,7 +164,8 @@ int SqliteDatabase::addNewUser(const std::string& username, const std::string& p
 
 	else
 	{
-		throw std::runtime_error("Failed to execute the statement!");
+		std::cerr << "Failed to execute!" << std::endl;
+		return false;
 	}
 
 	sqlite3_finalize(insertUser);
