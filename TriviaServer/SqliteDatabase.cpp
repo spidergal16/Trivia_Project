@@ -4,6 +4,7 @@
 #include <io.h>
 #include <cmath>
 #include <algorithm>
+#include <map>
 
 #include "pch.h"
 
@@ -491,6 +492,74 @@ int SqliteDatabase::getPlayerScore(const std::string& username) const
 	}
 
 	return playerScore;
+}
+
+std::vector<std::string> SqliteDatabase::getHighScores() const
+{
+	std::vector<std::pair<std::string, int>> usernameScores;
+
+	int res = 0;	
+
+	// Querry to get the usernames
+	std::string getUsernamesQuerry = "SELECT USERNAME FROM USERS;";
+	sqlite3_stmt* getUsers = nullptr;
+
+	if (sqlite3_prepare_v2(db, getUsernamesQuerry.c_str(), -1, &getUsers, nullptr) != SQLITE_OK)
+	{
+		throw std::runtime_error("Error while preparing the statement!");
+	}
+
+	// Execute the statement
+	while ((res = sqlite3_step(getUsers)) == SQLITE_ROW)
+	{
+		const unsigned char* rawUsername = sqlite3_column_text(getUsers, 0);
+
+		if (rawUsername != nullptr)
+		{
+			// Get username
+			std::string username = reinterpret_cast<const char*>(rawUsername);
+
+			// Get the score
+			int score = getPlayerScore(username);
+
+			if (usernameScores.size() < 5)
+			{
+				usernameScores.emplace_back(username, score);
+			}
+
+			else
+			{
+				// Check if the score is higher than the minimum score
+				auto minIt = std::min_element(usernameScores.begin(), usernameScores.end(), [](const auto& first, const auto& second) {return first.second < second.second; });
+				if (score > minIt->second)
+				{
+					usernameScores.erase(minIt);
+					usernameScores.emplace_back(username, score);
+				}
+			}
+		}
+	}	
+
+	if (res != SQLITE_DONE)
+	{
+		sqlite3_finalize(getUsers);
+		throw std::runtime_error("Error executing!");
+	}
+
+	sqlite3_finalize(getUsers);
+
+	// Sort the vector
+	std::sort(usernameScores.begin(), usernameScores.end(), [](const auto& first, const auto& second) {return first.second > second.second; });
+
+	// Return a vector of only the usernames
+	std::vector<std::string> usernames;
+
+	for (auto it = usernameScores.begin(); it != usernameScores.end(); ++it)
+	{
+		usernames.emplace_back(it->first);
+	}	
+
+	return usernames;
 }
 
 void SqliteDatabase::addQuestionsAndAnswersToTable() const
