@@ -43,14 +43,14 @@ public:
 		unsigned int answerId;
 	} SubmitAnswerRequest;
 
-	static LoginRequest deserializeLoginRequest(std::vector<unsigned char> buffer);
-	static SignUpRequest deserializeSignUpRequest(std::vector<unsigned char> buffer);
+	static LoginRequest deserializeLoginRequest(const std::vector<unsigned char>& buffer);
+	static SignUpRequest deserializeSignUpRequest(const std::vector<unsigned char>& buffer);
 
-	static GetPlayersInRoomRequest deserializeGetPlayersRequest(std::vector<unsigned char> buffer);
-	static JoinRoomRequest deserializeJoinRoomRequest(std::vector<unsigned char> buffer);
-	static CreateRoomRequest deserializeCreateRoomRequest(std::vector<unsigned char> buffer);
+	static GetPlayersInRoomRequest deserializeGetPlayersRequest(const std::vector<unsigned char>& buffer);
+	static JoinRoomRequest deserializeJoinRoomRequest(const std::vector<unsigned char>& buffer);
+	static CreateRoomRequest deserializeCreateRoomRequest(const std::vector<unsigned char>& buffer);
 
-	static SubmitAnswerRequest deserializeSubmitAnswerRequest(std::vector<unsigned char> buffer);
+	static SubmitAnswerRequest deserializeSubmitAnswerRequest(const std::vector<unsigned char>& buffer);
 
 	static void to_json(nlohmann::json& j, const std::vector<unsigned char>& buffer);	
 };
