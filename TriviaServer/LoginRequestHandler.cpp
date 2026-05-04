@@ -16,7 +16,7 @@ LoginRequestHandler::LoginRequestHandler(LoginManager& loginManager, RequestHand
 {    
 }
 
-bool LoginRequestHandler::isRequestRelevant(RequestInfo& reqInfo)
+bool LoginRequestHandler::isRequestRelevant(RequestInfo& reqInfo) const
 {
     if (reqInfo.buffer.size() <= 5)
     {

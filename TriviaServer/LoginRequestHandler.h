@@ -13,7 +13,7 @@ class LoginRequestHandler : public IRequestHandler
 public:
 	virtual ~LoginRequestHandler();
 	LoginRequestHandler(LoginManager& loginManager, RequestHandlerFactory& handlerFactory);
-	bool isRequestRelevant(RequestInfo& reqInfo) override;
+	bool isRequestRelevant(RequestInfo& reqInfo) const override;
 	RequestResult handleRequest(RequestInfo& reqInfo) override;
 
 private:
