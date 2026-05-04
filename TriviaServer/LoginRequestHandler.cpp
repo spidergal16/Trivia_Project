@@ -27,6 +27,11 @@ bool LoginRequestHandler::isRequestRelevant(const RequestInfo& reqInfo) const
 
 IRequestHandler::RequestResult LoginRequestHandler::handleRequest(const RequestInfo& reqInfo)
 {
+    if (reqInfo.buffer.empty())
+    {
+        throw std::runtime_error("Buffer is empty!");
+    }
+
     int codeInt = static_cast<int>(static_cast<unsigned char>(reqInfo.buffer[0]));
 
     if (codeInt == LOGIN_CODE)
