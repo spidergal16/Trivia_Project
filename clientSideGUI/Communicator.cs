@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Net.Sockets;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json;
 using System.Threading;
@@ -31,7 +32,7 @@ namespace clientSideGUI
             Thread sendDataT = new Thread(() => SendData(dataToSend, code));
             sendDataT.Start();
         }
-        public void SendData(String dataToSend, int code)
+        private void SendData(String dataToSend, int code)
         {
             byte[] dataBytes = Encoding.ASCII.GetBytes(dataToSend);
 
@@ -59,6 +60,5 @@ namespace clientSideGUI
             int bytesReadCode = clientStream.Read(responseCode, 0, 4);
             int bytesReadLen = clientStream.Read(responseLen, 0, 4);
         }
-
     }
 }

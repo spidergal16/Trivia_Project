@@ -47,30 +47,36 @@ def showMenu():
     else:
         return None
 
-def recvFromCs():
-    sock = None
 
+def communicateWithCs():
+    server_sock = None
+
+    # Set up server socket
     try:
-        sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        server_sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     except Exception as e:
         print("Error while trying to create the socket: ", e)
 
-    # Connect to the server
+    # Bind the server sock to the address
     server_address = (SERVER_IP, CS_PORT)
-    try:
-        sock.connect(server_address)
-    except Exception as e:
-        print("Error while trying to connect to the server: ", e)
+    server_sock.bind(server_address)
+    server_sock.listen(1)
 
-    data_code_bytes = sock.recv(4)
-    data_len_bytes = sock.recv(4)
+    while True:
+        # Accept a client
+        client_sock, client_addr = server_sock.accept()
 
-    data_code = int.from_bytes(data_code_bytes, byteorder='big')
-    data_len = int.from_bytes(data_len_bytes, byteorder='big')
+        # Receive the data from the client, and parse it
+        data_code_bytes = client_sock.recv(4)
+        data_len_bytes = client_sock.recv(4)
 
-    data_content = sock.recv(data_len).decode()
+        data_code = int.from_bytes(data_code_bytes, byteorder='big')
+        data_len = int.from_bytes(data_len_bytes, byteorder='big')
 
-    print("Code:", data_code, "\nContent:", data_content)
+        data_content = client_sock.recv(data_len).decode()
+
+        print("Code:", data_code, "\nLength:", data_len, "\nContent:", data_content)
+
 
 def main():
     username = ""
