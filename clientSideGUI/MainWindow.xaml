@@ -3,13 +3,17 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:triviaGUI"
+        xmlns:local="clr-namespace:clientSideGUI"
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
     <Grid>
-        <Button Name="createRoomButton" Content="create room" Click="CreateRoomButton_Click" HorizontalAlignment="Left" Margin="115,60,0,0" VerticalAlignment="Top" Width="191" Height="76"/>
-        <Button Name="joinRoomButton" Content="join room" Click="JoinRoomButton_Click" HorizontalAlignment="Left" Margin="115,238,0,0" VerticalAlignment="Top" Width="191" Height="76"/>
-        <Button Name="statisticsButton" Content="statistics" Click="StatisticsButton_Click" HorizontalAlignment="Left" Margin="492,60,0,0" VerticalAlignment="Top" Width="191" Height="76"/>
-        <Button Name="exitButton" Content="exit" Click="ExitButton_Click" HorizontalAlignment="Left" Margin="492,238,0,0" VerticalAlignment="Top" Width="191" Height="76"/>
+        <Button Name="LoginSubmitButton" Content="send" Click="LoginButton_Click" HorizontalAlignment="Left" Margin="115,260,0,0" VerticalAlignment="Top" Width="191" Height="44"/>
+        <TextBox Name="loginUsernameInput" Text="enter username..." Height="30" Margin="115,143,494,261" Background="White" Foreground="Black"/>
+        <TextBox Name="loginPasswordInput" Text="enter password..." Height="30" Margin="115,202,494,202" Background="White" Foreground="Black"/>
+
+        <Button Name="signupSubmitButton" Content="send" Click="SignupButton_Click" HorizontalAlignment="Left" Margin="477,260,0,0" VerticalAlignment="Top" Width="191" Height="44"/>
+        <TextBox Name="signupUsernameInput" Text="enter username..." Height="30" Margin="477,83,132,321" Background="White" Foreground="Black"/>
+        <TextBox Name="signupPasswordInput" Text="enter password..." Height="30" Margin="477,143,132,261" Background="White" Foreground="Black"/>
+        <TextBox Name="signupEmailInput" Text="enter email..." Height="30" Margin="477,202,132,202" Background="White" Foreground="Black"/>
     </Grid>
 </Window>

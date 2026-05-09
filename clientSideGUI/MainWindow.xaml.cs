@@ -1,4 +1,5 @@
 ﻿using System.Text;
+using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -21,24 +22,45 @@ namespace clientSideGUI
             InitializeComponent();
         }
 
-        private void CreateRoomButton_Click(object sender, RoutedEventArgs e)
-{
+        private void LoginButton_Click(object sender, RoutedEventArgs e)
+        {
+            var data = new LoginData
+            {
+                Username = this.loginUsernameInput.Text,
+                Password = this.loginPasswordInput.Text
+            };
 
-}
+            string json = JsonSerializer.Serialize(data);
+            MessageBox.Show(json);
+        }
 
-private void JoinRoomButton_Click(object sender, RoutedEventArgs e)
-{
+        private void SignupButton_Click(object sender, RoutedEventArgs e)
+        {
+            var data = new SignupData
+            {
+                Username = this.signupUsernameInput.Text,
+                Password = this.signupPasswordInput.Text,
+                Email = this.signupEmailInput.Text
+            };
 
-}
+            string json = JsonSerializer.Serialize(data);
+            MessageBox.Show(json);
+        }
+    }
 
-private void StatisticsButton_Click(object sender, RoutedEventArgs e)
-{
+    public class LoginData
+    {
+        public string Username { get; set; }
+        public string Password { get; set; }
+    }
 
-}
-
-private void ExitButton_Click(object sender, RoutedEventArgs e)
-{
-    Application.Current.Shutdown(); // closes the app
-}
+    public class SignupData
+    {
+        public string Username { get; set; }
+        public string Password { get; set; }
+        public string Email { get; set; }
     }
 }
+
+
+
