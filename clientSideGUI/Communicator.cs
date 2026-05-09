@@ -43,6 +43,7 @@ namespace clientSideGUI
             if(BitConverter.IsLittleEndian)
             {
                 Array.Reverse(dataLenByte);
+                Array.Reverse(codeBytes);
             }
 
             byte[] formattedBytes = new byte[8 + dataBytes.Length];

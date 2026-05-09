@@ -3,6 +3,7 @@ import json
 
 SERVER_IP = "127.0.0.1"
 SERVER_PORT = 8826
+CS_PORT = 8827
 
 LOGIN_CODE = 102
 SIGN_UP_CODE = 103
@@ -45,6 +46,31 @@ def showMenu():
         return buildLoginMsg()
     else:
         return None
+
+def recvFromCs():
+    sock = None
+
+    try:
+        sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    except Exception as e:
+        print("Error while trying to create the socket: ", e)
+
+    # Connect to the server
+    server_address = (SERVER_IP, CS_PORT)
+    try:
+        sock.connect(server_address)
+    except Exception as e:
+        print("Error while trying to connect to the server: ", e)
+
+    data_code_bytes = sock.recv(4)
+    data_len_bytes = sock.recv(4)
+
+    data_code = int.from_bytes(data_code_bytes, byteorder='big')
+    data_len = int.from_bytes(data_len_bytes, byteorder='big')
+
+    data_content = sock.recv(data_len).decode()
+
+    print("Code:", data_code, "\nContent:", data_content)
 
 def main():
     username = ""
