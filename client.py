@@ -10,6 +10,7 @@ LOGIN_CODE = 102
 SIGN_UP_CODE = 103
 
 cs_sock = None
+sock = None
 
 def buildMsg(msg, code):
     buffer = turnIntToBytes(code, 1) + turnIntToBytes(len(msg), 4) + msg.encode()
@@ -76,13 +77,16 @@ def communicateWithCs():
         data_code = int.from_bytes(data_code_bytes, byteorder='big')
         data_len = int.from_bytes(data_len_bytes, byteorder='big')
 
-        data_content = cs_sock.recv(data_len).decode()
+        data_content_bytes = cs_sock.recv(data_len)
+        data_content = data_content_bytes.decode()
 
         print("Code:", data_code, "\nLength:", data_len, "\nContent:", data_content)
-
-
+        sendBuffer = data_code_bytes + data_len_bytes + data_content_bytes
+        sock.sendall(sendBuffer)
 
 def main():
+    global sock
+
     username = ""
     password = ""
     msgToSend = ""
