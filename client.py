@@ -52,20 +52,7 @@ def showMenu():
         return None
 
 
-def communicateWithCs():
-    server_sock = None
-
-    # Set up server socket
-    try:
-        server_sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-    except Exception as e:
-        print("Error while trying to create the socket: ", e)
-
-    # Bind the server sock to the address
-    server_address = (SERVER_IP, CS_PORT)
-    server_sock.bind(server_address)
-    server_sock.listen(1)
-
+def communicateWithCs(server_sock):
     while True:
         # Accept a client
         cs_sock, client_addr = server_sock.accept()
@@ -84,6 +71,24 @@ def communicateWithCs():
         sendBuffer = data_code_bytes + data_len_bytes + data_content_bytes
         sock.sendall(sendBuffer)
 
+        msgCodeBytes = sock.recv(1)
+        msgCode = int.from_bytes(msgCodeBytes, byteorder='big')
+
+        msgLengthBytes = sock.recv(4)
+        msgLength = int.from_bytes(msgLengthBytes, byteorder='big')
+
+        serverMsgBytes = sock.recv(msgLength)
+        serverMsg = serverMsgBytes.decode()
+        print(msgCode)
+        print(msgLength)
+        print(serverMsg)
+
+        if cs_sock is not None:
+            msgToCs = msgCodeBytes + msgLengthBytes + serverMsgBytes
+            cs_sock.sendall(msgToCs)
+            cs_sock.close()
+            cs_sock = None
+
 def main():
     global sock
 
@@ -92,11 +97,7 @@ def main():
     msgToSend = ""
     serverMsg = ""
     sock = None
-
-    cs_thread = threading.Thread(target=communicateWithCs)
-
-    cs_thread.daemon = True
-    cs_thread.start()
+    server_sock = None
 
     # Create a TCP/IP socket
     try:
@@ -111,31 +112,26 @@ def main():
     except Exception as e:
         print("Error while trying to connect to the server: ", e)
 
-    while msgToSend != None:
-        msgToSend = showMenu()
-        try:
-            sock.sendall(msgToSend)
-            msgCodeBytes = sock.recv(1)
-            msgCode = int.from_bytes(msgCodeBytes, byteorder='big')
+    # Set up server socket
+    try:
+        server_sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    except Exception as e:
+        print("Error while trying to create the socket: ", e)
 
-            msgLengthBytes = sock.recv(4)
-            msgLength = int.from_bytes(msgLengthBytes, byteorder='big')
+    # Bind the server sock to the address
+    server_address = (SERVER_IP, CS_PORT)
+    server_sock.bind(server_address)
+    server_sock.listen(1)
 
-            serverMsgBytes = sock.recv(msgLength)
-            serverMsg = serverMsgBytes.decode()
-            print(msgCode)
-            print(msgLength)
-            print(serverMsg)
+    cs_thread = threading.Thread(target=communicateWithCs, args=(server_sock))
 
-            if cs_sock is not None:
-                msgToCs = msgCodeBytes + msgLengthBytes + serverMsgBytes
-                cs_sock.sendall(msgToCs)
-                cs_sock.close()
-                cs_sock = None
+    cs_thread.daemon = True
+    cs_thread.start()
 
-        except Exception as e:
-            print("Error server disconnected or other error: ", e)
+    cs_thread.join()
 
     sock.close()
+
+    
 if __name__ == "__main__":
     main()
