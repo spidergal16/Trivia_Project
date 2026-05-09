@@ -1,4 +1,5 @@
 import socket
+import threading
 import json
 
 SERVER_IP = "127.0.0.1"
@@ -77,6 +78,7 @@ def communicateWithCs():
 
         print("Code:", data_code, "\nLength:", data_len, "\nContent:", data_content)
 
+        client_sock.close()
 
 def main():
     username = ""
@@ -84,6 +86,11 @@ def main():
     msgToSend = ""
     serverMsg = ""
     sock = None
+
+    cs_thread = threading.Thread(target=communicateWithCs)
+
+    cs_thread.daemon = True
+    cs_thread.start()
 
     # Create a TCP/IP socket
     try:
