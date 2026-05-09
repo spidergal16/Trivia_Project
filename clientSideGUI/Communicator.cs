@@ -22,8 +22,6 @@ namespace clientSideGUI
             IPEndPoint serverEndPoint = new IPEndPoint(IPAddress.Parse("127.0.0.1"), 8827);
             client.Connect(serverEndPoint);
             this.clientStream = client.GetStream();
-            
-            
         }
 
         public void CreateThreadForSend(String dataToSend, int code)
@@ -43,6 +41,7 @@ namespace clientSideGUI
             if(BitConverter.IsLittleEndian)
             {
                 Array.Reverse(dataLenByte);
+                Array.Reverse(codeBytes);
             }
 
             byte[] formattedBytes = new byte[8 + dataBytes.Length];

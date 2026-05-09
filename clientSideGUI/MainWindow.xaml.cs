@@ -15,11 +15,17 @@ namespace clientSideGUI
     /// <summary>
     /// Interaction logic for MainWindow.xaml
     /// </summary>
+    /// 
     public partial class MainWindow : Window
     {
+        const int LOGIN_ID = 1;
+        const int SIGNUP_ID = 2;
+        private Communicator communicator;
+
         public MainWindow()
         {
             InitializeComponent();
+            this.communicator = new Communicator();
         }
 
         private void LoginButton_Click(object sender, RoutedEventArgs e)
@@ -31,6 +37,7 @@ namespace clientSideGUI
             };
 
             string json = JsonSerializer.Serialize(data);
+            communicator.CreateThreadForSend(json, LOGIN_ID);
             MessageBox.Show(json);
         }
 
@@ -44,6 +51,7 @@ namespace clientSideGUI
             };
 
             string json = JsonSerializer.Serialize(data);
+            communicator.CreateThreadForSend(json, SIGNUP_ID);
             MessageBox.Show(json);
         }
     }
