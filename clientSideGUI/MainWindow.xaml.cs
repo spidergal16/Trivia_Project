@@ -20,5 +20,25 @@ namespace clientSideGUI
         {
             InitializeComponent();
         }
+
+        private void CreateRoomButton_Click(object sender, RoutedEventArgs e)
+{
+
+}
+
+private void JoinRoomButton_Click(object sender, RoutedEventArgs e)
+{
+
+}
+
+private void StatisticsButton_Click(object sender, RoutedEventArgs e)
+{
+
+}
+
+private void ExitButton_Click(object sender, RoutedEventArgs e)
+{
+    Application.Current.Shutdown(); // closes the app
+}
     }
 }

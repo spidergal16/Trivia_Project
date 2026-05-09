@@ -3,14 +3,13 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:clientSideGUI"
+        xmlns:local="clr-namespace:triviaGUI"
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
-
     <Grid>
-        <Frame x:Name="MainFrame" 
-               Source="JoinRoom.xaml" 
-               NavigationUIVisibility="Hidden" />
+        <Button Name="createRoomButton" Content="create room" Click="CreateRoomButton_Click" HorizontalAlignment="Left" Margin="115,60,0,0" VerticalAlignment="Top" Width="191" Height="76"/>
+        <Button Name="joinRoomButton" Content="join room" Click="JoinRoomButton_Click" HorizontalAlignment="Left" Margin="115,238,0,0" VerticalAlignment="Top" Width="191" Height="76"/>
+        <Button Name="statisticsButton" Content="statistics" Click="StatisticsButton_Click" HorizontalAlignment="Left" Margin="492,60,0,0" VerticalAlignment="Top" Width="191" Height="76"/>
+        <Button Name="exitButton" Content="exit" Click="ExitButton_Click" HorizontalAlignment="Left" Margin="492,238,0,0" VerticalAlignment="Top" Width="191" Height="76"/>
     </Grid>
-
 </Window>
