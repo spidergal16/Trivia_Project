@@ -55,8 +55,25 @@ namespace clientSideGUI
             clientStream.Flush();
             byte[] responseCode = new byte[4];
             byte[] responseLen = new byte[4];
+            
             int bytesReadCode = clientStream.Read(responseCode, 0, 4);
             int bytesReadLen = clientStream.Read(responseLen, 0, 4);
+
+            if(BitConverter.IsLittleEndian)
+            {
+                Array.Reverse(responseCode);
+                Array.Reverse(responseLen);
+            }
+
+            int responseLenInteger = BitConverter.ToInt32(responseLen, 0);
+
+            byte[] responseData = new byte[responseLenInteger];
+
+            int bytesReadMessage = clientStream.Read(responseData, 0, responseLenInteger);
+
+            string responseContentStr = Encoding.ASCII.GetString(responseData);
+
+            Console.WriteLine(responseContentStr);
         }
     }
 }
