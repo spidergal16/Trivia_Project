@@ -126,6 +126,8 @@ def main():
             if cs_sock is not None:
                 msgToCs = msgCodeBytes + msgLengthBytes + serverMsgBytes
                 cs_sock.sendall(msgToCs)
+                cs_sock.close()
+                cs_sock = None
 
         except Exception as e:
             print("Error server disconnected or other error: ", e)
