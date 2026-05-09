@@ -1,8 +1,10 @@
 import socket
+import threading
 import json
 
 SERVER_IP = "127.0.0.1"
 SERVER_PORT = 8826
+CS_PORT = 8827
 
 LOGIN_CODE = 102
 SIGN_UP_CODE = 103
@@ -46,12 +48,49 @@ def showMenu():
     else:
         return None
 
+
+def communicateWithCs():
+    server_sock = None
+
+    # Set up server socket
+    try:
+        server_sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    except Exception as e:
+        print("Error while trying to create the socket: ", e)
+
+    # Bind the server sock to the address
+    server_address = (SERVER_IP, CS_PORT)
+    server_sock.bind(server_address)
+    server_sock.listen(1)
+
+    while True:
+        # Accept a client
+        client_sock, client_addr = server_sock.accept()
+
+        # Receive the data from the client, and parse it
+        data_code_bytes = client_sock.recv(4)
+        data_len_bytes = client_sock.recv(4)
+
+        data_code = int.from_bytes(data_code_bytes, byteorder='big')
+        data_len = int.from_bytes(data_len_bytes, byteorder='big')
+
+        data_content = client_sock.recv(data_len).decode()
+
+        print("Code:", data_code, "\nLength:", data_len, "\nContent:", data_content)
+
+        client_sock.close()
+
 def main():
     username = ""
     password = ""
     msgToSend = ""
     serverMsg = ""
     sock = None
+
+    cs_thread = threading.Thread(target=communicateWithCs)
+
+    cs_thread.daemon = True
+    cs_thread.start()
 
     # Create a TCP/IP socket
     try:
