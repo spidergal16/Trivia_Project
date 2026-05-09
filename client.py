@@ -9,6 +9,8 @@ CS_PORT = 8827
 LOGIN_CODE = 102
 SIGN_UP_CODE = 103
 
+cs_sock = None
+
 def buildMsg(msg, code):
     buffer = turnIntToBytes(code, 1) + turnIntToBytes(len(msg), 4) + msg.encode()
     return buffer
@@ -65,20 +67,20 @@ def communicateWithCs():
 
     while True:
         # Accept a client
-        client_sock, client_addr = server_sock.accept()
+        cs_sock, client_addr = server_sock.accept()
 
         # Receive the data from the client, and parse it
-        data_code_bytes = client_sock.recv(4)
-        data_len_bytes = client_sock.recv(4)
+        data_code_bytes = cs_sock.recv(4)
+        data_len_bytes = cs_sock.recv(4)
 
         data_code = int.from_bytes(data_code_bytes, byteorder='big')
         data_len = int.from_bytes(data_len_bytes, byteorder='big')
 
-        data_content = client_sock.recv(data_len).decode()
+        data_content = cs_sock.recv(data_len).decode()
 
         print("Code:", data_code, "\nLength:", data_len, "\nContent:", data_content)
 
-        client_sock.close()
+
 
 def main():
     username = ""
@@ -115,10 +117,18 @@ def main():
             msgLengthBytes = sock.recv(4)
             msgLength = int.from_bytes(msgLengthBytes, byteorder='big')
 
-            serverMsg = sock.recv(msgLength).decode()
+            serverMsgBytes = sock.recv(msgLength)
+            serverMsg = serverMsgBytes.decode()
             print(msgCode)
             print(msgLength)
             print(serverMsg)
+
+            if cs_sock is not None:
+                msgToCs = msgCodeBytes + msgLengthBytes + serverMsgBytes
+                cs_sock.sendall(msgToCs)
+                cs_sock.close()
+                cs_sock = None
+
         except Exception as e:
             print("Error server disconnected or other error: ", e)
 
