@@ -53,6 +53,10 @@ namespace clientSideGUI
 
             clientStream.Write(formattedBytes, 0, formattedBytes.Length);
             clientStream.Flush();
+            byte[] responseCode = new byte[4];
+            byte[] responseLen = new byte[4];
+            int bytesReadCode = clientStream.Read(responseCode, 0, 4);
+            int bytesReadLen = clientStream.Read(responseLen, 0, 4);
         }
 
     }
