@@ -12,45 +12,6 @@ SIGN_UP_CODE = 103
 cs_sock = None
 sock = None
 
-def buildMsg(msg, code):
-    buffer = turnIntToBytes(code, 1) + turnIntToBytes(len(msg), 4) + msg.encode()
-    return buffer
-
-def turnIntToBytes(num, bytes):
-    return num.to_bytes(bytes, byteorder='big')
-
-def buildSignUpMsg():
-    username = input("enter username: ")
-    password = input("enter password: ")
-    mail = input("enter your gmail: ")
-
-    template = '{"username": "' + username + '", "password": "' + password + '", "email": "' + mail + '"}'
-    return buildMsg(template, SIGN_UP_CODE)
-
-def buildLoginMsg():
-    username = input("enter username: ")
-    password = input("enter password: ")
-
-    template = '{"username": "' + username + '", "password": "' + password + '"}'
-    return buildMsg(template, LOGIN_CODE)
-
-def showMenu():
-    print("1 - signup")
-    print("2 - login")
-    choice = 0
-
-    try:
-        choice = int(input("enter your choice: "))
-    except Exception as e:
-        print("invalid choice: ", e)
-
-    if choice == 1:
-        return buildSignUpMsg()
-    elif choice == 2:
-        return buildLoginMsg()
-    else:
-        return None
-
 
 def communicateWithCs(server_sock):
     while True:
@@ -92,10 +53,6 @@ def communicateWithCs(server_sock):
 def main():
     global sock
 
-    username = ""
-    password = ""
-    msgToSend = ""
-    serverMsg = ""
     sock = None
     server_sock = None
 
@@ -132,6 +89,6 @@ def main():
 
     sock.close()
 
-    
+
 if __name__ == "__main__":
     main()
