@@ -15,7 +15,7 @@
             <Button Content="High Scores" FontSize="30" Foreground="Navy" Background="CadetBlue" Width="272" Height="140" Canvas.Left="78" Canvas.Top="161" HorizontalAlignment="Center" VerticalAlignment="Center"/>
         </Canvas>
 
-        <StackPanel x:Name="PersonalStatistics" Visibility="Visible" HorizontalAlignment="Center" Margin="50">
+        <StackPanel x:Name="PersonalStatistics" Visibility="Collapsed" HorizontalAlignment="Center" Margin="50">
             <TextBlock Text="Your stats:" Background="Coral" Foreground="Navy" FontSize="30" FontWeight="Bold" TextWrapping="Wrap" Width="338" Canvas.Left="181" Canvas.Top="31" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10"/>
 
             <TextBlock FontSize="25" Foreground="Navy" Margin="10">
@@ -43,12 +43,9 @@
 
         </StackPanel>
 
-        <StackPanel x:Name="HighScores" Visibility="Collapsed" HorizontalAlignment="Center" Margin="50">
-            <TextBlock Text="You joined a room!" FontSize="20" FontWeight="Bold" TextWrapping="Wrap" Width="50" Margin="10" HorizontalAlignment="Center"/>
-            <ScrollViewer VerticalScrollBarVisibility="Auto" Height="200" Width="50">
-                <ItemsControl x:Name="ConnectedPlayersList"/>
-            </ScrollViewer>
-
+        <StackPanel x:Name="HighScores" Visibility="Visible" HorizontalAlignment="Center" Margin="50">
+            <TextBlock Text="Best Scores:" FontSize="20" FontWeight="Bold" TextWrapping="Wrap" Margin="10" Background="Coral" Foreground="Navy"/>
+            <ListBox x:Name="BestScores" Height="200" IsHitTestVisible="False"/>
         </StackPanel>
 
 
