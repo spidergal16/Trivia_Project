@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Net.Sockets;
+using System.Numerics;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json;
@@ -34,6 +35,7 @@ namespace clientSideGUI
         }
         private void SendData(String dataToSend, int code)
         {
+            // Convert data to bytes
             byte[] dataBytes = Encoding.ASCII.GetBytes(dataToSend);
 
             int dataLen = dataBytes.Length;
@@ -47,14 +49,18 @@ namespace clientSideGUI
                 Array.Reverse(codeBytes);
             }
 
+            // Compose final message in bytes
             byte[] formattedBytes = new byte[8 + dataBytes.Length];
 
             Buffer.BlockCopy(codeBytes, 0, formattedBytes, 0, 4);
             Buffer.BlockCopy(dataLenByte, 0, formattedBytes, 4, 4);
             Buffer.BlockCopy(dataBytes, 0, formattedBytes, 8, dataBytes.Length);                        
 
+            // Send the message
             clientStream.Write(formattedBytes, 0, formattedBytes.Length);
             clientStream.Flush();
+
+            // Receive the message code and len
             byte[] responseCode = new byte[4];
             byte[] responseLen = new byte[4];
             
@@ -68,14 +74,22 @@ namespace clientSideGUI
             }
 
             int responseLenInteger = BitConverter.ToInt32(responseLen, 0);
+            int responseCodeInteger = BitConverter.ToInt32(responseCode, 0);
 
+            // Receive the content of the message
             byte[] responseData = new byte[responseLenInteger];
 
             int bytesReadMessage = clientStream.Read(responseData, 0, responseLenInteger);
 
             string responseContentStr = Encoding.ASCII.GetString(responseData);
 
-            Console.WriteLine(responseContentStr);
+            switch (responseCodeInteger)
+            {
+                case Constants.LOGIN_CODE:
+
+                    break;
+
+            }
         }
     }
 }
