@@ -12,7 +12,7 @@ using System.Threading.Tasks;
 
 namespace clientSideGUI
 {
-    class Communicator
+    public class Communicator
     {
         private Socket m_socket;
         private TcpClient client;
@@ -24,8 +24,6 @@ namespace clientSideGUI
             IPEndPoint serverEndPoint = new IPEndPoint(IPAddress.Parse("127.0.0.1"), 8826);
             client.Connect(serverEndPoint);
             this.clientStream = client.GetStream();
-            
-            
         }
 
         public void CreateThreadForSend(String dataToSend, int code)
