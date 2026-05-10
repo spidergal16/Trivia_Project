@@ -1,4 +1,5 @@
 ﻿using System.Text;
+using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -14,31 +15,20 @@ namespace clientSideGUI
     /// <summary>
     /// Interaction logic for MainWindow.xaml
     /// </summary>
+    /// 
     public partial class MainWindow : Window
     {
+        public Communicator Communicator { get; private set; }
+
         public MainWindow()
         {
             InitializeComponent();
+
+            this.Communicator = new Communicator();
+            MainFrame.Navigate(new LoginAndSignup());
         }
-
-        private void CreateRoomButton_Click(object sender, RoutedEventArgs e)
-{
-
-}
-
-private void JoinRoomButton_Click(object sender, RoutedEventArgs e)
-{
-
-}
-
-private void StatisticsButton_Click(object sender, RoutedEventArgs e)
-{
-
-}
-
-private void ExitButton_Click(object sender, RoutedEventArgs e)
-{
-    Application.Current.Shutdown(); // closes the app
-}
     }
 }
+
+
+
