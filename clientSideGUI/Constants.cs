@@ -8,6 +8,7 @@ namespace clientSideGUI
 {
     internal class Constants
     {
+        public const int ERROR_CODE = 200;
         public const int LOGIN_CODE = 102;
         public const int SIGNUP_CODE = 103;
         public const int LOGOUT_CODE = 104;
