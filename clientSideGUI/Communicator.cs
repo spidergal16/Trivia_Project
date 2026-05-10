@@ -81,12 +81,28 @@ namespace clientSideGUI
 
             string responseContentStr = Encoding.ASCII.GetString(responseData);
 
+            // Handle each response code
             switch (responseCodeInteger)
             {
                 case Constants.LOGIN_CODE:
+                    LoginAndSignup loginHandler = new LoginAndSignup();
 
+                    loginHandler.handleLoginResponse(responseContentStr);
                     break;
 
+                case Constants.SIGNUP_CODE:
+                    LoginAndSignup signupHandler = new LoginAndSignup();
+
+                    signupHandler.handleSignupResponse(responseContentStr);
+                    break;
+
+                case Constants.LOGOUT_CODE:
+                    
+                    break;
+
+                case Constants.GET_ROOMS_CODE:
+                    
+                    break;
             }
         }
     }
