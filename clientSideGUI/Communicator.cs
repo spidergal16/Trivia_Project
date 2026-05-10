@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 
 namespace clientSideGUI
 {
-    class Communicator
+    public class Communicator
     {
         private Socket m_socket;
         private TcpClient client;

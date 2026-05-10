@@ -50,6 +50,52 @@ def showMenu():
     else:
         return None
 
+def sendMsgToServer():
+    serverMsg = ""
+    sock = None
+
+    cs_thread = threading.Thread(target=communicateWithCs)
+
+    cs_thread.daemon = True
+    cs_thread.start()
+
+    # Create a TCP/IP socket
+    try:
+        sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    except Exception as e:
+        print("Error while trying to create the socket: ", e)
+
+    # Connect to the server
+    server_address = (SERVER_IP, SERVER_PORT)
+    try:
+        sock.connect(server_address)
+    except Exception as e:
+        print("Error while trying to connect to the server: ", e)
+
+    while msgToSend != None:
+        msgToSend = showMenu()
+        try:
+            sock.sendall(msgToSend)
+            msgCodeBytes = sock.recv(1)
+            msgCode = int.from_bytes(msgCodeBytes, byteorder='big')
+
+            msgLengthBytes = sock.recv(4)
+            msgLength = int.from_bytes(msgLengthBytes, byteorder='big')
+
+            serverMsgBytes = sock.recv(msgLength)
+            serverMsg = serverMsgBytes.decode()
+            print(msgCode)
+            print(msgLength)
+            print(serverMsg)
+
+            if cs_sock is not None:
+                msgToCs = msgCodeBytes + msgLengthBytes + serverMsgBytes
+                cs_sock.sendall(msgToCs)
+                cs_sock.close()
+                cs_sock = None
+
+        except Exception as e:
+            print("Error server disconnected or other error: ", e)
 
 def communicateWithCs():
     server_sock = None
@@ -76,16 +122,13 @@ def communicateWithCs():
         data_code = int.from_bytes(data_code_bytes, byteorder='big')
         data_len = int.from_bytes(data_len_bytes, byteorder='big')
 
-        data_content = cs_sock.recv(data_len).decode()
+        data_content_bytes = cs_sock.recv(data_len)
+        data_content = data_content_bytes.decode()
 
         print("Code:", data_code, "\nLength:", data_len, "\nContent:", data_content)
-
-
+        buffer = data_code_bytes + data_len_bytes + data_content_bytes
 
 def main():
-    username = ""
-    password = ""
-    msgToSend = ""
     serverMsg = ""
     sock = None
 
