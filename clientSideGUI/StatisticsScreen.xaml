@@ -9,7 +9,7 @@
       Title="JoinRoom">
 
     <Grid>
-        <Canvas x:Name="StatisticsOptions" Visibility="Collapsed" HorizontalAlignment="Center" Margin="50" Width="700" Height="400">
+        <Canvas x:Name="StatisticsOptions" Visibility="Visible" HorizontalAlignment="Center" Margin="50" Width="700" Height="400">
             <TextBlock Text="Select option:" Foreground="Navy" FontSize="50" FontWeight="Bold" TextWrapping="Wrap" Width="338" Canvas.Left="181" Canvas.Top="31" HorizontalAlignment="Left" VerticalAlignment="Center"/>
             <Button Content="Personal Statistics" FontSize="30" Foreground="Navy" Background="CadetBlue" Width="272" Height="140" Canvas.Left="400" Canvas.Top="161"/>
             <Button Content="High Scores" FontSize="30" Foreground="Navy" Background="CadetBlue" Width="272" Height="140" Canvas.Left="78" Canvas.Top="161" HorizontalAlignment="Center" VerticalAlignment="Center"/>
@@ -43,7 +43,7 @@
 
         </StackPanel>
 
-        <StackPanel x:Name="HighScores" Visibility="Visible" HorizontalAlignment="Center" Margin="50">
+        <StackPanel x:Name="HighScores" Visibility="Collapsed" HorizontalAlignment="Center" Margin="50">
             <TextBlock Text="Best Scores:" FontSize="20" FontWeight="Bold" TextWrapping="Wrap" Margin="10" Background="Coral" Foreground="Navy"/>
             <ListBox x:Name="BestScores" Height="200" IsHitTestVisible="False"/>
         </StackPanel>
