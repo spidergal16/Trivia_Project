@@ -20,7 +20,7 @@ namespace clientSideGUI
         public Communicator()
         {
             this.client = new TcpClient();
-            IPEndPoint serverEndPoint = new IPEndPoint(IPAddress.Parse("127.0.0.1"), 8827);
+            IPEndPoint serverEndPoint = new IPEndPoint(IPAddress.Parse("127.0.0.1"), 8826);
             client.Connect(serverEndPoint);
             this.clientStream = client.GetStream();
             
