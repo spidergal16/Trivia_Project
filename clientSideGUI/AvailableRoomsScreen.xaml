@@ -20,7 +20,7 @@
                 </LinearGradientBrush>
             </Button.Background>
         </Button>
-        <StackPanel x:Name="AvailableRoomsView" Visibility="Collapsed" HorizontalAlignment="Left" Canvas.Left="309" Canvas.Top="72">
+        <StackPanel x:Name="AvailableRoomsView" Visibility="Visible" HorizontalAlignment="Left" Canvas.Left="309" Canvas.Top="72">
             <TextBlock Text="Available Rooms:" FontSize="20" FontWeight="Bold" TextWrapping="Wrap" Margin="10" Background="#FFFF00FC" Foreground="White" TextDecorations="Underline"/>
             <ListBox x:Name="AvailableRoomsList" SelectionMode="Single" Height="200" Background="{x:Null}" BorderBrush="{x:Null}"/>
             <Button Content="Join Room" Margin="20" Width="131" Foreground="White" Height="38" FontSize="20">
@@ -32,14 +32,6 @@
                     </LinearGradientBrush>
                 </Button.Background>
             </Button>
-        </StackPanel>
-
-        <StackPanel x:Name="InsideRoomView" Visibility="Visible" HorizontalAlignment="Center" Canvas.Left="301" Canvas.Top="102" VerticalAlignment="Center">
-            <TextBlock Text="You joined a room!" FontSize="20" FontWeight="Bold" TextWrapping="Wrap" Margin="10" Background="#FFFF00FC" Foreground="White" TextDecorations="Underline"/>
-            <ScrollViewer VerticalScrollBarVisibility="Auto" Height="200" Width="50">
-                <ItemsControl x:Name="ConnectedPlayersList"/>
-            </ScrollViewer>
-
         </StackPanel>
     </Canvas>
 </Page>
