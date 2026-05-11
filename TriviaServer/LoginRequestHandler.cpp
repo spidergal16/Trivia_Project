@@ -25,7 +25,7 @@ bool LoginRequestHandler::isRequestRelevant(const RequestInfo& reqInfo) const
     return true;
 }
 
-RequestResult LoginRequestHandler::handleRequest(RequestInfo& reqInfo)
+RequestResult LoginRequestHandler::handleRequest(const RequestInfo& reqInfo)
 {
     if (reqInfo.buffer.empty())
     {
@@ -50,7 +50,7 @@ RequestResult LoginRequestHandler::handleRequest(RequestInfo& reqInfo)
     }
 }
 
-RequestResult LoginRequestHandler::login(RequestInfo& reqInfo)
+RequestResult LoginRequestHandler::login(const RequestInfo& reqInfo)
 {
     LoginRequest logRequest = JsonRequestPacketDeserializer::deserializeLoginRequest(reqInfo.buffer);
 
@@ -68,7 +68,7 @@ RequestResult LoginRequestHandler::login(RequestInfo& reqInfo)
     return reqResult;
 }
 
-IRequestHandler::RequestResult LoginRequestHandler::signup(const RequestInfo& reqInfo)
+RequestResult LoginRequestHandler::signup(const RequestInfo& reqInfo)
 {
     SignUpRequest signUpRequest = JsonRequestPacketDeserializer::deserializeSignUpRequest(reqInfo.buffer);
 

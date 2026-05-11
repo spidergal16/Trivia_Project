@@ -97,7 +97,7 @@ void Communicator::handleNewClient(SOCKET soc)
 		if (code == LOGIN_CODE)
 		{
 			// Send the result to the user
-			RequestResult result = (m_clients.at(soc))->handleRequest(reqInfo);
+			IRequestHandler::RequestResult result = (m_clients.at(soc))->handleRequest(reqInfo);
 
 			std::string responseStr((result.response).begin(), (result.response).end());
 
