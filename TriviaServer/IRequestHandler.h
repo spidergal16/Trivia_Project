@@ -1,6 +1,7 @@
 #pragma once
 
 #include <vector>
+#include "Structs.h"
 
 class IRequestHandler
 {
