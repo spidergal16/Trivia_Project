@@ -8,22 +8,38 @@
       d:DesignHeight="450" d:DesignWidth="800"
       Title="JoinRoom">
 
-    <Grid>
-        <StackPanel x:Name="AvailableRoomsView" Visibility="Visible" HorizontalAlignment="Center" Margin="50">
-            <TextBlock Text="Available Rooms:" FontSize="20" FontWeight="Bold" TextWrapping="Wrap" Margin="10"/>
-            <ListBox x:Name="AvailableRoomsList" SelectionMode="Single" Height="200"/>
-            <Button Content="Join Room" Background="Green" Margin="20" Width="80"/>
+    <Canvas>
+        <Canvas.Background>
+            <ImageBrush ImageSource="/LandscapePicture2.jpg"/>
+        </Canvas.Background>
+        <Button Content="Back" Width="115" Height="32" Canvas.Left="70" Canvas.Top="52" Click="BackButton_Click" FontWeight="Bold" Foreground="White" FontSize="20">
+            <Button.Background>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="#FFFF8C84" Offset="0.129"/>
+                    <GradientStop Color="#FFFF1000" Offset="1"/>
+                </LinearGradientBrush>
+            </Button.Background>
+        </Button>
+        <StackPanel x:Name="AvailableRoomsView" Visibility="Collapsed" HorizontalAlignment="Left" Canvas.Left="309" Canvas.Top="72">
+            <TextBlock Text="Available Rooms:" FontSize="20" FontWeight="Bold" TextWrapping="Wrap" Margin="10" Background="#FFFF00FC" Foreground="White" TextDecorations="Underline"/>
+            <ListBox x:Name="AvailableRoomsList" SelectionMode="Single" Height="200" Background="{x:Null}" BorderBrush="{x:Null}"/>
+            <Button Content="Join Room" Margin="20" Width="131" Foreground="White" Height="38" FontSize="20">
+                <Button.Background>
+                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                        <GradientStop Color="Black"/>
+                        <GradientStop Color="#FF076808" Offset="1"/>
+                        <GradientStop Color="#FE00FF03"/>
+                    </LinearGradientBrush>
+                </Button.Background>
+            </Button>
         </StackPanel>
 
-        <StackPanel x:Name="InsideRoomView" Visibility="Collapsed" HorizontalAlignment="Center" Margin="50">
-            <TextBlock Text="You joined a room!" FontSize="20" FontWeight="Bold" TextWrapping="Wrap" Margin="10"/>
+        <StackPanel x:Name="InsideRoomView" Visibility="Visible" HorizontalAlignment="Center" Canvas.Left="301" Canvas.Top="102" VerticalAlignment="Center">
+            <TextBlock Text="You joined a room!" FontSize="20" FontWeight="Bold" TextWrapping="Wrap" Margin="10" Background="#FFFF00FC" Foreground="White" TextDecorations="Underline"/>
             <ScrollViewer VerticalScrollBarVisibility="Auto" Height="200" Width="50">
                 <ItemsControl x:Name="ConnectedPlayersList"/>
             </ScrollViewer>
-            
+
         </StackPanel>
-            
-            
-            
-    </Grid>
+    </Canvas>
 </Page>
