@@ -1,6 +1,7 @@
 #pragma once
 #include <string>
 #include <vector>
+#include "IRequestHandler.h"
 
 #define PORT 8826
 #define DB_FILE_NAME "TriviaDB.sqlite"
