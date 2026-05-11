@@ -106,6 +106,22 @@ namespace clientSideGUI
                 case Constants.GET_ROOMS_CODE:
                     
                     break;
+
+                case Constants.GET_PLAYERS_IN_ROOM_CODE:
+
+                    break;
+
+                case Constants.JOIN_ROOM_CODE:
+                    break;
+
+                case Constants.CREATE_ROOM_CODE:
+                    break;
+
+                case Constants.GET_HIGH_SCORE_CODE:
+                    break;
+
+                default:
+                    break;
             }
         }
     }
