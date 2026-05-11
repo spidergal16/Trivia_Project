@@ -87,7 +87,7 @@ void Communicator::handleNewClient(SOCKET soc)
 		time(&receivalTime);
 
 		// Create the request's info
-		RequestInfo reqInfo;
+		IRequestHandler::RequestInfo reqInfo;
 		reqInfo.buffer = message;
 		reqInfo.receivalTime = receivalTime;
 		currentId++; // Increment the id
@@ -108,7 +108,7 @@ void Communicator::handleNewClient(SOCKET soc)
 		else if (code == SIGNUP_CODE)
 		{
 			// Send the result to the user
-			RequestResult result = (m_clients.at(soc))->handleRequest(reqInfo);
+			IRequestHandler::RequestResult result = (m_clients.at(soc))->handleRequest(reqInfo);
 
 			std::string responseStr((result.response).begin(), (result.response).end());
 
