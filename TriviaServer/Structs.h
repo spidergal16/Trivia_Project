@@ -2,6 +2,8 @@
 #include <string>
 #include <vector>
 
+#include "IRequestHandler.h"
+
 #define PORT 8826
 #define DB_FILE_NAME "TriviaDB.sqlite"
 
@@ -15,7 +17,9 @@
 #define CREATE_ROOM_CODE 108
 #define GET_HIGH_SCORE_CODE 109
 
-static enum MessageType : byte
+using Byte = unsigned char;
+
+enum MessageType
 {
 	MT_CLIENT_LOG_IN = 200,
 	MT_CLIENT_UPDATE = 204,

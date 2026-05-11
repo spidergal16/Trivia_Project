@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Structs.h"
 #include "IRequestHandler.h"
 #include "LoginRequestHandler.h"
 #include "Helper.h"
@@ -14,7 +15,6 @@
 #include <iostream>
 #include <thread>
 #include <ctime>
-#include "Structs.h"
 
 class Communicator
 {
