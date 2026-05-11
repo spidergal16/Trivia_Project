@@ -1,0 +1,21 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace clientSideGUI
+{
+    internal class Constants
+    {
+        public const int ERROR_CODE = 200;
+        public const int LOGIN_CODE = 102;
+        public const int SIGNUP_CODE = 103;
+        public const int LOGOUT_CODE = 104;
+        public const int GET_ROOMS_CODE = 105;
+        public const int GET_PLAYERS_IN_ROOM_CODE = 106;
+        public const int JOIN_ROOM_CODE = 107;
+        public const int CREATE_ROOM_CODE = 108;
+        public const int GET_HIGH_SCORE_CODE = 109;
+    }
+}
