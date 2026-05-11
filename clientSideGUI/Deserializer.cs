@@ -20,10 +20,11 @@ namespace clientSideGUI
             StatisticsResponse response = JsonSerializer.Deserialize<StatisticsResponse>(buffer);
             return response;
         }
-        
+
         public static HighScoreResponse HandleHighScoreResponse(string buffer)
         {
             HighScoreResponse response = JsonSerializer.Deserialize<HighScoreResponse>(buffer);
             return response;
         }
+    }
 }
