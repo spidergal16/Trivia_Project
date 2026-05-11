@@ -20,11 +20,11 @@ public:
 	static Buffer serializeResponse(JoinRoomResponse response);
 	static Buffer serializeResponse(CreateRoomResponse response);
 	static Buffer serializeResponse(getHighScoreResponse response);
-	Buffer serializeResponse(getPersonalStatsResponse response);
+	static Buffer serializeResponse(getPersonalStatsResponse response);
 	//Buffer serializeResponse(CloseRoomResponse response);
 	//Buffer serializeResponse(StartGameResponse response);
 	//Buffer serializeResponse(GetRoomStateResponse response);
-	Buffer serializeResponse(LeaveRoomResponse response);
+	static Buffer serializeResponse(LeaveRoomResponse response);
 	//Buffer serializeResponse(GetGameResultsResponse response);
 	//Buffer serializeResponse(SubmitAnswerResponse response);
 	//Buffer serializeResponse(GetQuestionResponse response);

@@ -1,7 +1,8 @@
 #pragma once
 #include <string>
 #include <vector>
-#include "IRequestHandler.h"
+
+class IRequestHandler;
 
 class IRequestHandler;
 
@@ -17,6 +18,8 @@ class IRequestHandler;
 #define JOIN_ROOM_CODE 107
 #define CREATE_ROOM_CODE 108
 #define GET_HIGH_SCORE_CODE 109
+#define LEAVE_ROOM_CODE 110
+#define GET_PERSONAL_STATS_CODE 111
 
 enum MessageType
 {
@@ -131,4 +134,15 @@ static struct RequestResult
 {
 	std::vector<unsigned char> response;
 	IRequestHandler* newHandler;
+};
+
+static struct getPersonalStatsResponse
+{
+	unsigned int status;
+	std::vector<std::string> statistics;
+};
+
+static struct LeaveRoomResponse
+{
+	unsigned int status;
 };

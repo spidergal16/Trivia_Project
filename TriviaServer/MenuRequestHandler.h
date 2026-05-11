@@ -1,4 +1,5 @@
 #pragma once
+#include "Structs.h"
 #include "RequestHandlerFactory.h"
 #include "LoggedUser.h"
 #include "IRequestHandler.h"
@@ -18,16 +19,16 @@ class MenuRequestHandler : public IRequestHandler
 public:
 	MenuRequestHandler(LoggedUser user, RequestHandlerFactory& handlerFactory);
 	bool isRequestRelevant(RequestInfo& info);
-    IRequestHandler::RequestResult handleRequest(RequestInfo& info);
+    RequestResult handleRequest(RequestInfo& info);
 
 private:
-    IRequestHandler::RequestResult signout(RequestInfo& info);
-    IRequestHandler::RequestResult getRooms(RequestInfo& info);
-    IRequestHandler::RequestResult getPlayersInRoom(RequestInfo& info);
-    IRequestHandler::RequestResult getPersonalStats(RequestInfo& info);
-    IRequestHandler::RequestResult getHighScore(RequestInfo& info);
-    IRequestHandler::RequestResult joinRoom(RequestInfo& info);
-    IRequestHandler::RequestResult createRoom(RequestInfo& info);
+    RequestResult signout(RequestInfo& info);
+    RequestResult getRooms(RequestInfo& info);
+    RequestResult getPlayersInRoom(RequestInfo& info);
+    RequestResult getPersonalStats(RequestInfo& info);
+    RequestResult getHighScore(RequestInfo& info);
+    RequestResult joinRoom(RequestInfo& info);
+    RequestResult createRoom(RequestInfo& info);
 
 	LoggedUser m_user;
 	RequestHandlerFactory& m_handlerFactory;
