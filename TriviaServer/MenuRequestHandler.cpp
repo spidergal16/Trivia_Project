@@ -1,17 +1,15 @@
 #include "MenuRequestHandler.h"
 
-MenuRequestHandler::MenuRequestHandler(LoggedUser user, RequestHandlerFactory& handlerFactory)
-{
-    this->m_user = user;
-    this->m_handlerFactory = handlerFactory;
+MenuRequestHandler::MenuRequestHandler(const LoggedUser& user, RequestHandlerFactory& handlerFactory) : m_user(user), m_handlerFactory(handlerFactory)
+{        
 }
 
-bool MenuRequestHandler::isRequestRelevant(RequestInfo& info)
+bool MenuRequestHandler::isRequestRelevant(const RequestInfo& info)
 {
 	return (info.id >= SIGNOUT_REQ && info.id <= CREATE_ROOM_REQ);
 }
 
-IRequestHandler::RequestResult MenuRequestHandler::handleRequest(RequestInfo& info)
+RequestResult MenuRequestHandler::handleRequest(RequestInfo& info)
 {
     switch (info.id)
     {
@@ -41,90 +39,90 @@ IRequestHandler::RequestResult MenuRequestHandler::handleRequest(RequestInfo& in
     }
 }
 
-IRequestHandler::RequestResult MenuRequestHandler::signout(RequestInfo& reqInfo)
+RequestResult MenuRequestHandler::signout(RequestInfo& reqInfo)
 {
-    JsonResponsePacketSerializer::LeaveRoomResponse response;
+    LeaveRoomResponse response;
     response.status = 1;
 
     Buffer responseBuffer = JsonResponsePacketSerializer::serializeResponse(response);
 
-    IRequestHandler::RequestResult reqResult;
+    RequestResult reqResult;
     reqResult.response = responseBuffer;
     reqResult.newHandler = nullptr;
 
     return reqResult;
 }
 
-IRequestHandler::RequestResult MenuRequestHandler::getRooms(RequestInfo& info)
+RequestResult MenuRequestHandler::getRooms(RequestInfo& info)
 {
     std::vector<RoomData> rooms = this->m_handlerFactory.m_roomManager.getRooms();
 
-    JsonResponsePacketSerializer::GetRoomsResponse response;
+    GetRoomsResponse response;
     response.rooms = rooms;
     response.status = 1;
 
     Buffer responseBuffer = JsonResponsePacketSerializer::serializeResponse(response);
 
-    IRequestHandler::RequestResult reqResult;
+    RequestResult reqResult;
     reqResult.response = responseBuffer;
     reqResult.newHandler = nullptr;
 
     return reqResult;
 }
 
-IRequestHandler::RequestResult MenuRequestHandler::getPlayersInRoom(RequestInfo& reqInfo)
+RequestResult MenuRequestHandler::getPlayersInRoom(RequestInfo& reqInfo)
 {
-    JsonRequestPacketDeserializer::GetPlayersInRoomRequest request = JsonRequestPacketDeserializer::deserializeLoginRequest(reqInfo.buffer);
+    GetPlayersInRoomRequest request = JsonRequestPacketDeserializer::deserializeLoginRequest(reqInfo.buffer);
 
 	std::vector<std::string> room = this->m_handlerFactory.m_roomManager.getRoom(request.roomId).getAllUsers();
 
-    JsonResponsePacketSerializer::GetPlayersInRoomResponse response;
+    GetPlayersInRoomResponse response;
 	response.room = room;
 
     Buffer responseBuffer = JsonResponsePacketSerializer::serializeResponse(response);
 
-    IRequestHandler::RequestResult reqResult;
+    RequestResult reqResult;
     reqResult.response = responseBuffer;
     reqResult.newHandler = nullptr;
 
     return reqResult;
 }
 
-IRequestHandler::RequestResult MenuRequestHandler::getPersonalStats(RequestInfo& info)
+RequestResult MenuRequestHandler::getPersonalStats(RequestInfo& info)
 {
-    auto stats = nullptr;//get personal score from statistics manager
-    JsonResponsePacketSerializer::getPersonalStatsResponse response;
+    vector<std::string> stats;//get personal score from statistics manager
+    getPersonalStatsResponse response;
     response.statistics = stats;
     response.status = 1;
 
     Buffer responseBuffer = JsonResponsePacketSerializer::serializeResponse(response);
 
-    IRequestHandler::RequestResult reqResult;
+    RequestResult reqResult;
     reqResult.response = responseBuffer;
     reqResult.newHandler = nullptr;
 
     return reqResult;
 }
 
-IRequestHandler::RequestResult MenuRequestHandler::getHighScore(RequestInfo& info)
+RequestResult MenuRequestHandler::getHighScore(RequestInfo& info)
 {
-	auto highScore = nullptr;//get high score from statistics manager
-    JsonResponsePacketSerializer::getHighScoreResponse response;
+	vector<std::string> highScore;//get high score from statistics manager
+    getHighScoreResponse response;
     response.statistics = highScore;
     response.status = 1;
 
     Buffer responseBuffer = JsonResponsePacketSerializer::serializeResponse(response);
 
-    IRequestHandler::RequestResult reqResult;
+    RequestResult reqResult;
     reqResult.response = responseBuffer;
     reqResult.newHandler = nullptr;
 
     return reqResult;
 }
 
-IRequestHandler::RequestResult MenuRequestHandler::joinRoom(RequestInfo& info)
+RequestResult MenuRequestHandler::joinRoom(RequestInfo& info)
 {
-    JsonRequestPacketDeserializer::JoinRoomRequest request = JsonRequestPacketDeserializer::deserializeLoginRequest(reqInfo.buffer);
+    JoinRoomRequest request = JsonRequestPacketDeserializer::deserializeJoinRoomRequest(info.buffer);
 
 	this->m_handlerFactory.m_roomManager.getRoom(request.roomId).addUser(this->m_user);
 
@@ -133,14 +131,14 @@ IRequestHandler::RequestResult MenuRequestHandler::joinRoom(RequestInfo& info)
 
     Buffer responseBuffer = JsonResponsePacketSerializer::serializeResponse(response);
 
-    IRequestHandler::RequestResult reqResult;
+    RequestResult reqResult;
     reqResult.response = responseBuffer;
     reqResult.newHandler = nullptr;
 
     return reqResult;
 }
 
-IRequestHandler::RequestResult MenuRequestHandler::createRoom(RequestInfo& info)
+RequestResult MenuRequestHandler::createRoom(RequestInfo& info)
 {
     JsonRequestPacketDeserializer::CreateRoomRequest request = JsonRequestPacketDeserializer::deserializeLoginRequest(reqInfo.buffer);
 
@@ -160,7 +158,7 @@ IRequestHandler::RequestResult MenuRequestHandler::createRoom(RequestInfo& info)
 
     Buffer responseBuffer = JsonResponsePacketSerializer::serializeResponse(response);
 
-    IRequestHandler::RequestResult reqResult;
+    RequestResult reqResult;
     reqResult.response = responseBuffer;
     reqResult.newHandler = nullptr;
 
