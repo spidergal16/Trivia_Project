@@ -12,18 +12,7 @@
         <StackPanel x:Name="AvailableRoomsView" Visibility="Visible" HorizontalAlignment="Center" Margin="50">
             <TextBlock Text="Available Rooms:" FontSize="20" FontWeight="Bold" TextWrapping="Wrap" Margin="10"/>
             <ListBox x:Name="AvailableRoomsList" SelectionMode="Single" Height="200"/>
-            <Button Content="Join Room" Background="Green" Margin="20" Width="80"/>
+            <Button x:Name="JoinButton" Click="JoinButton_Click" Content="Join Room" Background="Green" Margin="20" Width="80"/>
         </StackPanel>
-
-        <StackPanel x:Name="InsideRoomView" Visibility="Collapsed" HorizontalAlignment="Center" Margin="50">
-            <TextBlock Text="You joined a room!" FontSize="20" FontWeight="Bold" TextWrapping="Wrap" Margin="10"/>
-            <ScrollViewer VerticalScrollBarVisibility="Auto" Height="200" Width="50">
-                <ItemsControl x:Name="ConnectedPlayersList"/>
-            </ScrollViewer>
-            
-        </StackPanel>
-            
-            
-            
     </Grid>
 </Page>

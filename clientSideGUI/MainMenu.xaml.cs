@@ -20,7 +20,6 @@ namespace clientSideGUI
     /// </summary>
     public partial class MainMenu : Page
     {
-        const int STATISTICS_ID = 3;
         private Communicator Communicator
         {
             get
@@ -36,18 +35,22 @@ namespace clientSideGUI
 
         private void CreateRoomButton_Click(object sender, RoutedEventArgs e)
         {
-            //NavigationService.Navigate(new CreateRoomPage());
+            var mainWindow = (MainWindow)Application.Current.MainWindow;
+            var createRoomPage = mainWindow.MainFrame.Content as CreateRoomPage;
+            NavigationService.Navigate(createRoomPage);
         }
 
         private void JoinRoomButton_Click(object sender, RoutedEventArgs e)
         {
-            //NavigationService.Navigate(new JoinRoomPage());
+            var mainWindow = (MainWindow)Application.Current.MainWindow;
+            var joinRoomPage = mainWindow.MainFrame.Content as JoinRoom;
+            NavigationService.Navigate(joinRoomPage);
         }
 
         private void StatisticsButton_Click(object sender, RoutedEventArgs e)
         {
-            Communicator.CreateThreadForSend("", STATISTICS_ID);
-            MessageBox.Show("send statistics request");
+            Communicator.CreateThreadForSend("", Constants.GET_STATISTICS_CODE);
+            MessageBox.Show("sent statistics request");
         }
         private void ExitButton_Click(object sender, RoutedEventArgs e)
         {

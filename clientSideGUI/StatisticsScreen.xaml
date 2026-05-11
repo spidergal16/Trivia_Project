@@ -20,22 +20,22 @@
 
             <TextBlock FontSize="25" Foreground="Navy" Margin="10">
                 <Run Text="Number Of Games Played: "/>
-                <Run Name="GamesPlayed" Text="{Binding GamesPlayed}"/>
+                <Run Name="TotalGamesPlayedText" Text="{Binding GamesPlayed}"/>
             </TextBlock>
 
             <TextBlock FontSize="25" Foreground="Navy" Margin="10">
                 <Run Text="Number Of Correct Answers: "/>
-                <Run Name="CorrectAnswers" Text="{Binding CorrectAnswers}"/>    
+                <Run Name="CorrectAnswersText" Text="{Binding CorrectAnswers}"/>    
             </TextBlock>
 
             <TextBlock FontSize="25" Foreground="Navy" Margin="10">
                 <Run Text="Number Of Total Answers: "/>
-                <Run Name="TotalAnswers" Text="{Binding TotalAnswers}"/>    
+                <Run Name="TotalAnswersText" Text="{Binding TotalAnswers}"/>    
             </TextBlock>
 
             <TextBlock FontSize="25" Foreground="Navy" Margin="10">
                 <Run Text="Average Time To Answer: "/>
-                <Run Name="AvgAnswerTime" Text="{Binding AvgAnswerTime}"/>
+                <Run Name="AvgAnswerTimeText" Text="{Binding AvgAnswerTime}"/>
             </TextBlock>
 
 
