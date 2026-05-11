@@ -20,8 +20,22 @@ namespace clientSideGUI
         public JoinRoom()
         {
             InitializeComponent();
+        }
 
-            
+        private void JoinButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (AvailableRoomsList.SelectedItem != null)
+            {
+                RoomData selectedRoom = (RoomData)AvailableRoomsList.SelectedItem;
+                MessageBox.Show(selectedRoom.name);
+            }
+        }
+
+        private void BackButton_Click(object sender, RoutedEventArgs e)
+        {
+            var mainWindow = (MainWindow)Application.Current.MainWindow;
+            var mainMenuPage = mainWindow.MainFrame.Content as MainMenu;
+            NavigationService.Navigate(mainMenuPage);
         }
     }
 }
