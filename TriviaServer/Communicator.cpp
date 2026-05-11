@@ -2,14 +2,14 @@
 
 unsigned char currentId;
 
-Communicator::Communicator(RequestHandlerFactory factory) : m_handlerFactory(factory)
+Communicator::Communicator(RequestHandlerFactory& factory) : m_handlerFactory(factory)
 {
 	// this server use TCP. that why SOCK_STREAM & IPPROTO_TCP
 	// if the server use UDP we will use: SOCK_DGRAM & IPPROTO_UDP
 	m_serverSocket = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);		
 
 	if (m_serverSocket == INVALID_SOCKET)
-		throw std::exception(__FUNCTION__ " - socket");
+		throw std::runtime_error(__FUNCTION__ " - socket");
 }
 
 Communicator::~Communicator()
@@ -87,7 +87,7 @@ void Communicator::handleNewClient(SOCKET soc)
 		time(&receivalTime);
 
 		// Create the request's info
-		IRequestHandler::RequestInfo reqInfo;
+		RequestInfo reqInfo;
 		reqInfo.buffer = message;
 		reqInfo.receivalTime = receivalTime;
 		currentId++; // Increment the id
@@ -97,7 +97,7 @@ void Communicator::handleNewClient(SOCKET soc)
 		if (code == LOGIN_CODE)
 		{
 			// Send the result to the user
-			IRequestHandler::RequestResult result = (m_clients.at(soc))->handleRequest(reqInfo);
+			RequestResult result = (m_clients.at(soc))->handleRequest(reqInfo);
 
 			std::string responseStr((result.response).begin(), (result.response).end());
 
@@ -108,7 +108,7 @@ void Communicator::handleNewClient(SOCKET soc)
 		else if (code == SIGNUP_CODE)
 		{
 			// Send the result to the user
-			IRequestHandler::RequestResult result = (m_clients.at(soc))->handleRequest(reqInfo);
+			RequestResult result = (m_clients.at(soc))->handleRequest(reqInfo);
 
 			std::string responseStr((result.response).begin(), (result.response).end());
 
