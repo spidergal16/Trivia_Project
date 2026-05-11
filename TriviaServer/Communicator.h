@@ -14,19 +14,18 @@
 #include <iostream>
 #include <thread>
 #include <ctime>
-
-#define PORT 8826
+#include "Structs.h"
 
 class Communicator
 {
 public:
-	Communicator(RequestHandlerFactory factory);
+	Communicator(RequestHandlerFactory& factory);
 	~Communicator();
 	void startHandleRequests();
 
 private:
 	SOCKET m_serverSocket;
-	std::map<SOCKET, LoginRequestHandler*> m_clients;
+	std::map<SOCKET, IRequestHandler*> m_clients;
 
 	RequestHandlerFactory& m_handlerFactory;
 

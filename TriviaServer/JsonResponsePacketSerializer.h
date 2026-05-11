@@ -1,96 +1,16 @@
 #pragma once
 #include <vector>
 #include <string>
+#include "Structs.h"
 
 #include "nlohmann/json.hpp"
 using json = nlohmann::json;
-
-#define ERROR_CODE 200
-#define LOGIN_CODE 102
-#define SIGNUP_CODE 103
-#define LOGOUT_CODE 104
-#define GET_ROOMS_CODE 105
-#define GET_PLAYERS_IN_ROOM_CODE 106
-#define JOIN_ROOM_CODE 107
-#define CREATE_ROOM_CODE 108
-#define GET_HIGH_SCORE_CODE 109
-#define GET_PERSONAL_STATS_CODE 110
-#define LEAVE_ROOM_CODE 111
-
 using Byte = unsigned char;
 using Buffer = std::vector<Byte>;
-
-typedef struct RoomData
-{
-	unsigned int id;
-	std::string name;
-	unsigned int maxPlayers;
-	unsigned int numOfQuestionsInGame;
-	unsigned int timePerQuestion;
-	unsigned int isActive;
-} RoomData;
 
 class JsonResponsePacketSerializer
 {
 public:
-	typedef struct ErrorResponse
-	{
-		std::string message;
-	} ErrorResponse;
-
-	typedef struct LoginResponse
-	{
-		unsigned int status;
-	} LoginResponse;
-
-	typedef struct SignupResponse
-	{
-		unsigned int status;
-	} SignupResponse;
-
-	typedef struct LogoutResponse
-	{
-		unsigned int status;
-	} LogoutResponse;
-
-	typedef struct GetRoomsResponse
-	{
-		unsigned int status;
-		std::vector<RoomData> rooms;
-	} GetRoomsResponse;
-
-	typedef struct GetPlayersInRoomResponse
-	{
-		std::vector<std::string> room;
-	} GetPlayersInRoomResponse;
-
-	typedef struct JoinRoomResponse
-	{
-		unsigned int status;
-	} JoinRoomResponse;
-
-	typedef struct CreateRoomResponse
-	{
-		unsigned int status;
-	} CreateRoomResponse;
-
-	typedef struct getHighScoreResponse
-	{
-		unsigned int status;
-		std::vector<std::string> statistics;
-	} getHighScoreResponse;
-
-	typedef struct getPersonalStatsResponse
-	{
-		unsigned int status;
-		std::vector<std::string> statistics;
-	} getPersonalStatsResponse;
-
-	typedef struct LeaveRoomResponse
-	{
-		unsigned int status;
-	} LeaveRoomResponse;
-
 	static Buffer serializeResponse(ErrorResponse response);
 	static Buffer serializeResponse(LoginResponse response);
 	static Buffer serializeResponse(SignupResponse response);

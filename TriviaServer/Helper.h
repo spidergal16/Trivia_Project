@@ -4,22 +4,7 @@
 #include <string>
 #include <WinSock2.h>
 #include "JsonResponsePacketSerializer.h"
-
-#define ERROR_CODE 200
-#define LOGIN_CODE 102
-#define SIGNUP_CODE 103
-#define LOGOUT_CODE 104
-
-
-enum MessageType : byte
-{
-	MT_CLIENT_LOG_IN = 200,
-	MT_CLIENT_UPDATE = 204,
-	MT_CLIENT_FINISH = 207,
-	MT_CLIENT_EXIT = 208,
-	MT_SERVER_UPDATE = 101,
-};
-
+#include "Structs.h"
 
 class Helper
 {
