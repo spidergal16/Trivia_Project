@@ -9,6 +9,7 @@ using System.Text;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
+using System.Windows;
 
 namespace clientSideGUI
 {
@@ -81,19 +82,21 @@ namespace clientSideGUI
 
             string responseContentStr = Encoding.ASCII.GetString(responseData);
 
+            var mainWindow = (MainWindow)Application.Current.MainWindow;
+
             // Handle each response code
             switch (responseCodeInteger)
             {
                 case Constants.LOGIN_CODE:
-                    LoginAndSignup loginHandler = new LoginAndSignup();
+                    var loginPage = mainWindow.MainFrame.Content as LoginAndSignup;                    
 
-                    loginHandler.handleLoginResponse(responseContentStr);
+                    loginPage.handleLoginResponse(responseContentStr);
                     break;
 
                 case Constants.SIGNUP_CODE:
-                    LoginAndSignup signupHandler = new LoginAndSignup();
+                    var signupPage = mainWindow.MainFrame.Content as LoginAndSignup;
 
-                    signupHandler.handleSignupResponse(responseContentStr);
+                    signupPage.handleSignupResponse(responseContentStr);
                     break;
 
                 case Constants.LOGOUT_CODE:
