@@ -2,6 +2,8 @@
 #include <string>
 #include <vector>
 
+class IRequestHandler;
+
 #define PORT 8826
 #define DB_FILE_NAME "TriviaDB.sqlite"
 
