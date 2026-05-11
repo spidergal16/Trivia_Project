@@ -9,7 +9,25 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="landscapePicture1.jpeg" />
+    <None Remove="LandscapePicture2.jpg" />
+    <None Remove="LandscapePicture3.jpg" />
+    <None Remove="LandscapePicture4.jpg" />
+    <None Remove="LandscapePicture5.jpg" />
+    <None Remove="LandscapePicture6.jpg" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Folder Include="Images\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="landscapePicture1.jpeg" />
+    <Resource Include="LandscapePicture2.jpg" />
+    <Resource Include="LandscapePicture3.jpg" />
+    <Resource Include="LandscapePicture4.jpg" />
+    <Resource Include="LandscapePicture5.jpg" />
+    <Resource Include="LandscapePicture6.jpg" />
   </ItemGroup>
 
 </Project>

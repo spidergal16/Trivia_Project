@@ -9,10 +9,13 @@
       Title="CreateRoomPage">
 
     <Grid>
-        <Button Name="CreateRoomSubmitButton" Content="send" Click="CreateRoomButton_Click" HorizontalAlignment="Left" Margin="477,313,0,0" VerticalAlignment="Top" Width="191" Height="44"/>
-        <TextBox Name="RoomNameInput" Text="enter room name..." Height="30" Margin="477,43,132,377" Background="White" Foreground="Black"/>
-        <TextBox Name="MaxPLayersInput" Text="enter amount of max players..." Height="30" Margin="477,108,132,312" Background="White" Foreground="Black"/>
-        <TextBox Name="QuestionsAnswerTimeInput" Text="enter questions answer time..." Height="30" Margin="477,249,132,171" Background="White" Foreground="Black"/>
-        <TextBox Name="QuestionsAmountInput" Text="enter questions amount..." Height="30" Margin="477,175,132,245" Background="White" Foreground="Black"/>
+        <Grid.Background>
+            <ImageBrush ImageSource="/LandscapePicture7.jpg"/>
+        </Grid.Background>
+        <Button Name="CreateRoomSubmitButton" Content="send" Click="CreateRoomButton_Click" HorizontalAlignment="Center" Margin="0,342,0,0" VerticalAlignment="Top" Width="192" Height="44"/>
+        <TextBox Name="RoomNameInput" Text="enter room name..." Height="30" Margin="304,53,305,367" Background="White" Foreground="Black"/>
+        <TextBox Name="MaxPLayersInput" Text="enter amount of max players..." Height="30" Margin="304,106,305,314" Background="White" Foreground="Black"/>
+        <TextBox Name="QuestionsAnswerTimeInput" Text="enter questions answer time..." Height="30" Margin="304,225,305,195" Background="White" Foreground="Black"/>
+        <TextBox Name="QuestionsAmountInput" Text="enter questions amount..." Height="30" Margin="304,169,305,251" Background="White" Foreground="Black"/>
     </Grid>
 </Page>

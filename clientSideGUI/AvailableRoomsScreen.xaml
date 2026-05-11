@@ -21,7 +21,20 @@
             </Button.Background>
         </Button>
         <StackPanel x:Name="AvailableRoomsView" Visibility="Visible" HorizontalAlignment="Left" Canvas.Left="309" Canvas.Top="72">
-            <TextBlock Text="Available Rooms:" FontSize="20" FontWeight="Bold" TextWrapping="Wrap" Margin="10" Background="#FFFF00FC" Foreground="White" TextDecorations="Underline"/>
+            <TextBlock Text="Available Rooms:" FontSize="20" FontWeight="Bold" TextWrapping="Wrap" Margin="10" TextDecorations="Underline">
+                <TextBlock.Foreground>
+                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                        <GradientStop Color="#FFFF8D8D"/>
+                        <GradientStop Color="White" Offset="1"/>
+                    </LinearGradientBrush>
+                </TextBlock.Foreground>
+                <TextBlock.Background>
+                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                        <GradientStop Color="#FFFF6C33"/>
+                        <GradientStop Color="#FFF19D7D" Offset="1"/>
+                    </LinearGradientBrush>
+                </TextBlock.Background>
+            </TextBlock>
             <ListBox x:Name="AvailableRoomsList" SelectionMode="Single" Height="200" Background="{x:Null}" BorderBrush="{x:Null}"/>
             <Button Content="Join Room" Margin="20" Width="131" Foreground="White" Height="38" FontSize="20">
                 <Button.Background>
