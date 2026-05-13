@@ -39,7 +39,7 @@ namespace clientSideGUI
 
             int dataLen = dataBytes.Length;
             byte[] dataLenByte = BitConverter.GetBytes(dataLen);
-            byte[] codeBytes = BitConverter.GetBytes(code);
+            byte[] codeBytes = BitConverter.GetBytes(code)[0];
 
 
             if(BitConverter.IsLittleEndian)
@@ -60,10 +60,10 @@ namespace clientSideGUI
             clientStream.Flush();
 
             // Receive the message code and len
-            byte[] responseCode = new byte[4];
+            byte[] responseCode = new byte[1];
             byte[] responseLen = new byte[4];
             
-            int bytesReadCode = clientStream.Read(responseCode, 0, 4);
+            int bytesReadCode = clientStream.Read(responseCode, 0, 1);
             int bytesReadLen = clientStream.Read(responseLen, 0, 4);
 
             if(BitConverter.IsLittleEndian)
