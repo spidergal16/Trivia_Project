@@ -55,7 +55,7 @@ namespace clientSideGUI
         public void handleLoginResponse(string buffer)
         {
             var mainWindow = (MainWindow)Application.Current.MainWindow;
-            var roomPage = mainWindow.MainFrame.Content as Room;
+            var roomPage = mainWindow.MainFrame.Content as InRoomScreen;
             NavigationService.Navigate(roomPage);
         }
 
