@@ -81,47 +81,51 @@ namespace clientSideGUI
 
             string responseContentStr = Encoding.ASCII.GetString(responseData);
 
-            var mainWindow = (MainWindow)Application.Current.MainWindow;
-
-            // Handle each response code
-            switch (responseCodeInteger)
+            Application.Current.Dispatcher.Invoke(() =>
             {
-                case Constants.LOGIN_CODE:
-                    var loginPage = mainWindow.MainFrame.Content as LoginAndSignup;                    
 
-                    loginPage.handleLoginResponse(responseContentStr);
-                    break;
+                var mainWindow = (MainWindow)Application.Current.MainWindow;
 
-                case Constants.SIGNUP_CODE:
-                    var signupPage = mainWindow.MainFrame.Content as LoginAndSignup;
+                // Handle each response code
+                switch (responseCodeInteger)
+                {
+                    case Constants.LOGIN_CODE:
+                        var loginPage = mainWindow.MainFrame.Content as LoginAndSignup;
 
-                    signupPage.handleSignupResponse(responseContentStr);
-                    break;
+                        loginPage.handleLoginResponse(responseContentStr);
+                        break;
 
-                case Constants.LOGOUT_CODE:
-                    
-                    break;
+                    case Constants.SIGNUP_CODE:
+                        var signupPage = mainWindow.MainFrame.Content as LoginAndSignup;
 
-                case Constants.GET_ROOMS_CODE:
-                    
-                    break;
+                        signupPage.handleSignupResponse(responseContentStr);
+                        break;
 
-                case Constants.GET_PLAYERS_IN_ROOM_CODE:
+                    case Constants.LOGOUT_CODE:
 
-                    break;
+                        break;
 
-                case Constants.JOIN_ROOM_CODE:
-                    break;
+                    case Constants.GET_ROOMS_CODE:
 
-                case Constants.CREATE_ROOM_CODE:
-                    break;
+                        break;
 
-                case Constants.GET_HIGH_SCORE_CODE:
-                    break;
+                    case Constants.GET_PLAYERS_IN_ROOM_CODE:
 
-                default:
-                    break;
-            }
+                        break;
+
+                    case Constants.JOIN_ROOM_CODE:
+                        break;
+
+                    case Constants.CREATE_ROOM_CODE:
+                        break;
+
+                    case Constants.GET_HIGH_SCORE_CODE:
+                        break;
+
+                    default:
+                        break;
+                }
+            });
         }
     }
 }

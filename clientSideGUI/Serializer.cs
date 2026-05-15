@@ -16,8 +16,8 @@ namespace clientSideGUI
         {
             LoginData data = new LoginData
             {
-                Username = username,
-                Password = password
+                username = username,
+                password = password
             };
 
             return JsonSerializer.Serialize(data);
@@ -27,9 +27,9 @@ namespace clientSideGUI
         {
             SignupData data = new SignupData
             {
-                Username = username,
-                Password = password,
-                Email = email
+                username = username,
+                password = password,
+                email = email
             };
 
             return JsonSerializer.Serialize(data);
