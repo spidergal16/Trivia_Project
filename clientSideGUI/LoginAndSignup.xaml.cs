@@ -42,7 +42,7 @@ namespace clientSideGUI
 
         private void SignupButton_Click(object sender, RoutedEventArgs e)
         {
-            string json = Serializer.SerializeSignup(loginUsernameInput.Text, loginPasswordInput.Text, signupEmailInput.Text);
+            string json = Serializer.SerializeSignup(signupUsernameInput.Text, signupPasswordInput.Text, signupEmailInput.Text);
             Communicator.CreateThreadForSend(json, Constants.SIGNUP_CODE);
             MessageBox.Show(json);
         }
