@@ -39,19 +39,18 @@ namespace clientSideGUI
 
             int dataLen = dataBytes.Length;
             byte[] dataLenByte = BitConverter.GetBytes(dataLen);
-            byte[] codeBytes = BitConverter.GetBytes(code)[0];
+            byte codeBytes = BitConverter.GetBytes(code)[0];
 
 
             if(BitConverter.IsLittleEndian)
             {
-                Array.Reverse(dataLenByte);
-                Array.Reverse(codeBytes);
+                Array.Reverse(dataLenByte);                
             }
 
             // Compose final message in bytes
             byte[] formattedBytes = new byte[8 + dataBytes.Length];
 
-            Buffer.BlockCopy(codeBytes, 0, formattedBytes, 0, 4);
+            formattedBytes[0] = codeBytes;
             Buffer.BlockCopy(dataLenByte, 0, formattedBytes, 4, 4);
             Buffer.BlockCopy(dataBytes, 0, formattedBytes, 8, dataBytes.Length);                        
 
