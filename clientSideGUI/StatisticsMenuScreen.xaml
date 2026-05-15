@@ -12,7 +12,7 @@
         <Grid.Background>
             <ImageBrush ImageSource="/LandscapePicture3.jpg"/>
         </Grid.Background>
-        <Canvas x:Name="StatisticsOptions" Visibility="Collapsed" HorizontalAlignment="Center" Margin="50" Width="800" Height="450">
+        <Canvas x:Name="StatisticsOptions" Visibility="Visible" HorizontalAlignment="Center" Margin="50" Width="800" Height="450">
             <Button Content="Back" Width="115" Height="32" Canvas.Left="49" Canvas.Top="-1" Click="BackButton_Click" FontWeight="Bold" Foreground="White" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Top">
                 <Button.Background>
                     <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
