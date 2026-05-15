@@ -48,11 +48,5 @@ namespace clientSideGUI
             TotalAnswers.Text = $"Total Losses: {response.TotalAnswers}";
             AvgAnswerTime.Text = $"Total Draws: {response.AvgAnswerTime}";
         }
-
-        public void handleHighScoreResponse(string buffer)
-        {
-            HighScoreResponse response = Deserializer.HandleHighScoreResponse(buffer);
-            MessageBox.Show(string.Join(Environment.NewLine, response.Statistics));
-        }
     }
 }
