@@ -8,10 +8,58 @@
       d:DesignHeight="450" d:DesignWidth="800"
       Title="MainMenu">
 
+    <Page.Background>
+        <ImageBrush ImageSource="/Images/landscapePicture1.jpeg"/>
+    </Page.Background>
+
     <Grid>
-        <Button Name="createRoomButton" Content="create room" Click="CreateRoomButton_Click" HorizontalAlignment="Left" Margin="115,60,0,0" VerticalAlignment="Top" Width="191" Height="76"/>
-        <Button Name="joinRoomButton" Content="join room" Click="JoinRoomButton_Click" HorizontalAlignment="Left" Margin="115,238,0,0" VerticalAlignment="Top" Width="191" Height="76"/>
-        <Button Name="statisticsButton" Content="statistics" Click="StatisticsButton_Click" HorizontalAlignment="Left" Margin="492,60,0,0" VerticalAlignment="Top" Width="191" Height="76"/>
-        <Button Name="exitButton" Content="exit" Click="ExitButton_Click" HorizontalAlignment="Left" Margin="492,238,0,0" VerticalAlignment="Top" Width="191" Height="76"/>
+        <Button Name="createRoomButton" Content="create room" Click="CreateRoomButton_Click" HorizontalAlignment="Left" FontWeight="Bold" FontSize="30" Margin="115,60,0,0" VerticalAlignment="Top" Width="191" Height="76" Foreground="#FFFFD883">
+            <Button.Background>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="#FFB47BB4" Offset="1"/>
+                    <GradientStop Color="#FF231023" Offset="1"/>
+                    <GradientStop Color="#FFFB73FA" Offset="1"/>
+                    <GradientStop Color="#FFFF75FE" Offset="1"/>
+                    <GradientStop Color="#FFFB73FA" Offset="0.109"/>
+                    <GradientStop Color="#FF7C7F40" Offset="1"/>
+                </LinearGradientBrush>
+            </Button.Background>
+        </Button>
+        <Button Name="joinRoomButton" Content="join room" Click="JoinRoomButton_Click" HorizontalAlignment="Left" Margin="115,238,0,0" VerticalAlignment="Top" FontWeight="Bold" Width="191" Height="76" FontSize="30" Foreground="#FFFFD883">
+            <Button.Background>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="#FFB47BB4" Offset="1"/>
+                    <GradientStop Color="#FF231023" Offset="1"/>
+                    <GradientStop Color="#FFFB73FA" Offset="1"/>
+                    <GradientStop Color="#FFFF75FE" Offset="1"/>
+                    <GradientStop Color="#FFFB73FA" Offset="0.109"/>
+                    <GradientStop Color="#FF7C7F40" Offset="1"/>
+                </LinearGradientBrush>
+            </Button.Background>
+        </Button>
+        <Button Name="statisticsButton" Content="statistics" Click="StatisticsButton_Click" HorizontalAlignment="Left" Margin="492,60,0,0" VerticalAlignment="Top" FontWeight="Bold" Width="191" Height="76" FontSize="30" Foreground="#FFFFD883">
+            <Button.Background>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="#FFB47BB4" Offset="1"/>
+                    <GradientStop Color="#FF231023" Offset="1"/>
+                    <GradientStop Color="#FFFB73FA" Offset="1"/>
+                    <GradientStop Color="#FFFF75FE" Offset="1"/>
+                    <GradientStop Color="#FFFB73FA" Offset="0.109"/>
+                    <GradientStop Color="#FF7C7F40" Offset="1"/>
+                </LinearGradientBrush>
+            </Button.Background>
+        </Button>
+        <Button Name="exitButton" Content="exit" Click="ExitButton_Click" HorizontalAlignment="Left" Margin="492,238,0,0" VerticalAlignment="Top" Width="191" Height="76" FontWeight="Bold" FontSize="30" Foreground="#FFFFD883">
+            <Button.Background>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="#FFB47BB4" Offset="1"/>
+                    <GradientStop Color="#FF231023" Offset="1"/>
+                    <GradientStop Color="#FFFB73FA" Offset="1"/>
+                    <GradientStop Color="#FFFF75FE" Offset="1"/>
+                    <GradientStop Color="#FFFB73FA" Offset="0.109"/>
+                    <GradientStop Color="#FF7C7F40" Offset="1"/>
+                </LinearGradientBrush>
+            </Button.Background>
+        </Button>
     </Grid>
 </Page>

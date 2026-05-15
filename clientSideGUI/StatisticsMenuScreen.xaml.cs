@@ -15,15 +15,14 @@ using System.Windows.Shapes;
 
 namespace clientSideGUI
 {
-    public partial class JoinRoom : Page
+    /// <summary>
+    /// Interaction logic for StatisticsScreen.xaml
+    /// </summary>
+    public partial class StatisticsScreen : Page
     {
-        public JoinRoom()
+        public StatisticsScreen()
         {
             InitializeComponent();
-
-            
         }
-
- 
     }
 }
