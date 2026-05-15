@@ -20,7 +20,7 @@ namespace clientSideGUI
     /// </summary>
     public partial class CreateRoomPage : Page
     {
-        const int CREATE_ROOM_ID = 4;
+        const int CREATE_ROOM_ID = Constants.CREATE_ROOM_CODE;
         private Communicator Communicator
         {
             get

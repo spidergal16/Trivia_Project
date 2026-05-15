@@ -36,7 +36,7 @@
                 </TextBlock.Background>
             </TextBlock>
             <ListBox x:Name="AvailableRoomsList" SelectionMode="Single" Height="200" Background="{x:Null}" BorderBrush="{x:Null}"/>
-            <Button Content="Join Room" Margin="20" Width="131" Foreground="White" Height="38" FontSize="20">
+            <Button Content="Join Room" Margin="20" Width="131" Foreground="White" Height="38" FontSize="20" Click="JoinButton_Click">
                 <Button.Background>
                     <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                         <GradientStop Color="Black"/>

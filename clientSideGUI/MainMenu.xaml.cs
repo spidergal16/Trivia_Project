@@ -20,7 +20,7 @@ namespace clientSideGUI
     /// </summary>
     public partial class MainMenu : Page
     {
-        const int STATISTICS_ID = 3;
+        const int STATISTICS_ID = Constants.GET_PERSONAL_STATS_CODE;
         private Communicator Communicator
         {
             get
