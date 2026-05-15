@@ -20,7 +20,6 @@ namespace clientSideGUI
     /// </summary>
     public partial class CreateRoomPage : Page
     {
-        const int CREATE_ROOM_ID = 4;
         private Communicator Communicator
         {
             get
@@ -49,13 +48,22 @@ namespace clientSideGUI
             }
 
             string json = Serializer.SerializeCreateRoom(RoomNameInput.Text, maxPlayersCount, maxAnswerTime, QuestionsCount);
-            Communicator.CreateThreadForSend(json, CREATE_ROOM_ID);
+            Communicator.CreateThreadForSend(json, Constants.CREATE_ROOM_CODE);
             MessageBox.Show(json);
         }
 
         public void handleLoginResponse(string buffer)
         {
-            //NavigationService.Navigate(new RoomPage());
+            var mainWindow = (MainWindow)Application.Current.MainWindow;
+            var roomPage = mainWindow.MainFrame.Content as Room;
+            NavigationService.Navigate(roomPage);
+        }
+
+        private void BackButton_Click(object sender, RoutedEventArgs e)
+        {
+            var mainWindow = (MainWindow)Application.Current.MainWindow;
+            var mainMenuPage = mainWindow.MainFrame.Content as MainMenu;
+            NavigationService.Navigate(mainMenuPage);
         }
     }
 }

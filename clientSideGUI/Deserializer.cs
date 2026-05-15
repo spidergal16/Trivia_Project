@@ -14,5 +14,17 @@ namespace clientSideGUI
             SignupResponse response = JsonSerializer.Deserialize<SignupResponse>(buffer);
             return response;
         }
+
+        public static StatisticsResponse HandleStatisticsResponse(string buffer)
+        {
+            StatisticsResponse response = JsonSerializer.Deserialize<StatisticsResponse>(buffer);
+            return response;
+        }
+
+        public static HighScoreResponse HandleHighScoreResponse(string buffer)
+        {
+            HighScoreResponse response = JsonSerializer.Deserialize<HighScoreResponse>(buffer);
+            return response;
+        }
     }
 }
