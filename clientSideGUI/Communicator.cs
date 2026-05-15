@@ -48,11 +48,11 @@ namespace clientSideGUI
             }
 
             // Compose final message in bytes
-            byte[] formattedBytes = new byte[8 + dataBytes.Length];
+            byte[] formattedBytes = new byte[5 + dataBytes.Length];
 
             formattedBytes[0] = codeBytes;
-            Buffer.BlockCopy(dataLenByte, 0, formattedBytes, 4, 4);
-            Buffer.BlockCopy(dataBytes, 0, formattedBytes, 8, dataBytes.Length);                        
+            Buffer.BlockCopy(dataLenByte, 0, formattedBytes, 1, 4);
+            Buffer.BlockCopy(dataBytes, 0, formattedBytes, 5, dataBytes.Length);                        
 
             // Send the message
             clientStream.Write(formattedBytes, 0, formattedBytes.Length);
@@ -72,7 +72,7 @@ namespace clientSideGUI
             }
 
             int responseLenInteger = BitConverter.ToInt32(responseLen, 0);
-            int responseCodeInteger = BitConverter.ToInt32(responseCode, 0);
+            int responseCodeInteger = (int)responseCode[0];
 
             // Receive the content of the message
             byte[] responseData = new byte[responseLenInteger];

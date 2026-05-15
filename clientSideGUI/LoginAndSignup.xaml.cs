@@ -20,8 +20,8 @@ namespace clientSideGUI
     /// </summary>
     public partial class LoginAndSignup : Page
     {
-        const int LOGIN_ID = 1;
-        const int SIGNUP_ID = 2;
+        const int LOGIN_ID = Constants.LOGIN_CODE;
+        const int SIGNUP_ID = Constants.SIGNUP_CODE;
 
         private Communicator Communicator
         {

@@ -68,7 +68,10 @@ void Communicator::bindAndListen()
 	LoginRequestHandler* loginHandler = this->m_handlerFactory.createLoginRequestHandler();
 
 	std::pair<SOCKET, LoginRequestHandler*> newClientHandler(client_socket, loginHandler);
-	m_clients.emplace(newClientHandler);
+	{
+		std::lock_guard<std::mutex> mapLock(m_clientsMapMutex);
+		m_clients.emplace(newClientHandler);
+	}	
 
 	std::cout << "Client accepted. Server and client can speak" << std::endl;
 	// the function that handle the conversation with the client
@@ -82,6 +85,8 @@ void Communicator::handleNewClient(SOCKET soc)
 	try
 	{
 		int code = 0;
+		std::unique_lock<std::mutex> mapLock(m_clientsMapMutex);
+		mapLock.unlock();
 		std::vector<unsigned char> message = Helper::getMessage(soc, &code);
 		time_t receivalTime;
 		time(&receivalTime);
@@ -95,9 +100,11 @@ void Communicator::handleNewClient(SOCKET soc)
 
 		// Handle login requests
 		if (code == LOGIN_CODE)
-		{
+		{						
+			mapLock.lock();
 			// Send the result to the user
 			RequestResult result = (m_clients.at(soc))->handleRequest(reqInfo);
+			mapLock.unlock();
 
 			std::string responseStr((result.response).begin(), (result.response).end());
 
@@ -107,8 +114,10 @@ void Communicator::handleNewClient(SOCKET soc)
 		// Handle sign up requests
 		else if (code == SIGNUP_CODE)
 		{
+			mapLock.lock();
 			// Send the result to the user
 			RequestResult result = (m_clients.at(soc))->handleRequest(reqInfo);
+			mapLock.unlock();
 
 			std::string responseStr((result.response).begin(), (result.response).end());
 
