@@ -48,7 +48,7 @@
                         </LinearGradientBrush>
                     </TextBlock.Background>
             <Run Text="Number Of Games Played: "/>
-            <Run Name="GamesPlayed" Text="{Binding GamesPlayed}"/>
+            <Run x:Name="TotalGamesPlayed"/>
                 </TextBlock>
 
                 <TextBlock FontSize="25" Foreground="White" Margin="10">
@@ -59,7 +59,7 @@
                         </LinearGradientBrush>
                     </TextBlock.Background>
             <Run Text="Number Of Correct Answers: "/>
-            <Run Name="CorrectAnswers" Text="{Binding CorrectAnswers}"/>
+            <Run x:Name="CorrectAnswers"/>
                 </TextBlock>
 
                 <TextBlock FontSize="25" Foreground="White" Margin="10">
@@ -70,7 +70,7 @@
                         </LinearGradientBrush>
                     </TextBlock.Background>
             <Run Text="Number Of Total Answers: "/>
-            <Run Name="TotalAnswers" Text="{Binding TotalAnswers}"/>
+            <Run x:Name="TotalAnswers"/>
                 </TextBlock>
 
                 <TextBlock FontSize="25" Foreground="White" Margin="10">
@@ -81,7 +81,7 @@
                         </LinearGradientBrush>
                     </TextBlock.Background>
             <Run Text="Average Time To Answer: "/>
-            <Run Name="AvgAnswerTime" Text="{Binding AvgAnswerTime}"/>
+            <Run x:Name="AvgAnswerTime"/>
                 </TextBlock>
 
 

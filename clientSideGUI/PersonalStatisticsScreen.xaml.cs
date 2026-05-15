@@ -16,13 +16,43 @@ using System.Windows.Shapes;
 namespace clientSideGUI
 {
     /// <summary>
-    /// Interaction logic for PersonalStatisticsScreen.xaml
+    /// Interaction logic for StatisticsScreen.xaml
     /// </summary>
     public partial class PersonalStatisticsScreen : Page
     {
+        private Communicator Communicator
+        {
+            get
+            {
+                return ((MainWindow)Application.Current.MainWindow).Communicator;
+            }
+        }
+
         public PersonalStatisticsScreen()
         {
             InitializeComponent();
+        }
+
+        private void BackButton_Click(object sender, RoutedEventArgs e)
+        {
+            var mainWindow = (MainWindow)Application.Current.MainWindow;
+            var mainMenuPage = mainWindow.MainFrame.Content as MainMenu;
+            NavigationService.Navigate(mainMenuPage);
+        }
+
+        public void handleStatisticsResponse(string buffer)
+        {
+            StatisticsResponse response = Deserializer.HandleStatisticsResponse(buffer);
+            TotalGamesPlayed.Text = $"Total Games Played: {response.TotalGamesPlayed}";
+            CorrectAnswers.Text = $"Total Wins: {response.CorrectAnswers}";
+            TotalAnswers.Text = $"Total Losses: {response.TotalAnswers}";
+            AvgAnswerTime.Text = $"Total Draws: {response.AvgAnswerTime}";
+        }
+
+        public void handleHighScoreResponse(string buffer)
+        {
+            HighScoreResponse response = Deserializer.HandleHighScoreResponse(buffer);
+            MessageBox.Show(string.Join(Environment.NewLine, response.Statistics));
         }
     }
 }

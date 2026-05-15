@@ -20,9 +20,39 @@ namespace clientSideGUI
     /// </summary>
     public partial class StatisticsScreen : Page
     {
+        private Communicator Communicator
+        {
+            get
+            {
+                return ((MainWindow)Application.Current.MainWindow).Communicator;
+            }
+        }
+
         public StatisticsScreen()
         {
             InitializeComponent();
+        }
+
+        private void BackButton_Click(object sender, RoutedEventArgs e)
+        {
+            var mainWindow = (MainWindow)Application.Current.MainWindow;
+            var mainMenuPage = mainWindow.MainFrame.Content as MainMenu;
+            NavigationService.Navigate(mainMenuPage);
+        }
+
+        public void handleStatisticsResponse(string buffer)
+        {
+            StatisticsResponse response = Deserializer.HandleStatisticsResponse(buffer);
+            TotalGamesPlayedText.Text = $"Total Games Played: {response.TotalGamesPlayed}";
+            CorrectAnswersText.Text = $"Total Wins: {response.CorrectAnswers}";
+            TotalAnswersText.Text = $"Total Losses: {response.TotalAnswers}";
+            AvgAnswerTimeText.Text = $"Total Draws: {response.AvgAnswerTime}";
+        }
+
+        public void handleHighScoreResponse(string buffer)
+        {
+            HighScoreResponse response = Deserializer.HandleHighScoreResponse(buffer);
+            MessageBox.Show(string.Join(Environment.NewLine, response.Statistics));
         }
     }
 }
