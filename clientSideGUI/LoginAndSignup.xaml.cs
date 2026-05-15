@@ -1,0 +1,63 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
+using System.Windows.Shapes;
+
+namespace clientSideGUI
+{
+    /// <summary>
+    /// Interaction logic for LoginAndSignup.xaml
+    /// </summary>
+    public partial class LoginAndSignup : Page
+    {
+        const int LOGIN_ID = 1;
+        const int SIGNUP_ID = 2;
+
+        private Communicator Communicator
+        {
+            get
+            {
+                return ((MainWindow)Application.Current.MainWindow).Communicator;
+            }
+        }
+
+        public LoginAndSignup()
+        {
+            InitializeComponent();
+        }
+
+        private void LoginButton_Click(object sender, RoutedEventArgs e)
+        {
+            string json = Serializer.SerializeLogin(loginUsernameInput.Text, loginPasswordInput.Text);
+            Communicator.CreateThreadForSend(json, LOGIN_ID);
+            MessageBox.Show(json);
+        }
+
+        private void SignupButton_Click(object sender, RoutedEventArgs e)
+        {
+            string json = Serializer.SerializeSignup(loginUsernameInput.Text, loginPasswordInput.Text, signupEmailInput.Text);
+            Communicator.CreateThreadForSend(json, SIGNUP_ID);
+            MessageBox.Show(json);
+        }
+        public void handleSignupResponse(string buffer)
+        {
+            SignupResponse response = Deserializer.HandleSignupResponse(buffer);
+            MessageBox.Show(response.Status);
+        }
+
+        public void handleLoginResponse(string buffer)
+        {
+            NavigationService.Navigate(new MainMenu());
+        }
+    }
+}
