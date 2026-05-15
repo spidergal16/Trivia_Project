@@ -20,10 +20,7 @@ class IRequestHandler;
 #define LEAVE_ROOM_CODE 110
 #define GET_PERSONAL_STATS_CODE 111
 
-using Byte = unsigned char;
-using Buffer = std::vector<Byte>;
-
-static enum MessageType
+enum MessageType
 {
 	MT_CLIENT_LOG_IN = 200,
 	MT_CLIENT_UPDATE = 204,

@@ -20,6 +20,7 @@ namespace clientSideGUI
     /// </summary>
     public partial class CreateRoomPage : Page
     {
+        const int CREATE_ROOM_ID = 4;
         private Communicator Communicator
         {
             get
@@ -48,7 +49,7 @@ namespace clientSideGUI
             }
 
             string json = Serializer.SerializeCreateRoom(RoomNameInput.Text, maxPlayersCount, maxAnswerTime, QuestionsCount);
-            Communicator.CreateThreadForSend(json, Constants.CREATE_ROOM_CODE);
+            Communicator.CreateThreadForSend(json, CREATE_ROOM_ID);
             MessageBox.Show(json);
         }
 

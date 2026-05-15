@@ -31,28 +31,4 @@ namespace clientSideGUI
         public int QuestionsAmount { get; set; }
         public int QuestionsAnswerTime { get; set; }
     }
-
-    public class StatisticsResponse
-    {
-        public int TotalGamesPlayed { get; set; }
-        public int CorrectAnswers { get; set; }
-        public int TotalAnswers { get; set; }
-        public int AvgAnswerTime { get; set; }
-    }
-
-    public class HighScoreResponse
-    {
-        public int Status { get; set; }
-        public List<string> Statistics { get; set; }
-    }
-
-    public class RoomData
-    {
-        public int id { get; set; }
-        public string name { get; set; }
-        public int maxPlayers { get; set; }
-        public int numOfQuestionsInGame { get; set; }
-        public int timePerQuestion { get; set; }
-        public int isActive { get; set; }
-    }
 }

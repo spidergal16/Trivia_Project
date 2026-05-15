@@ -20,6 +20,9 @@ namespace clientSideGUI
     /// </summary>
     public partial class LoginAndSignup : Page
     {
+        const int LOGIN_ID = 1;
+        const int SIGNUP_ID = 2;
+
         private Communicator Communicator
         {
             get
@@ -36,14 +39,14 @@ namespace clientSideGUI
         private void LoginButton_Click(object sender, RoutedEventArgs e)
         {
             string json = Serializer.SerializeLogin(loginUsernameInput.Text, loginPasswordInput.Text);
-            Communicator.CreateThreadForSend(json, Constants.LOGIN_CODE);
+            Communicator.CreateThreadForSend(json, LOGIN_ID);
             MessageBox.Show(json);
         }
 
         private void SignupButton_Click(object sender, RoutedEventArgs e)
         {
             string json = Serializer.SerializeSignup(loginUsernameInput.Text, loginPasswordInput.Text, signupEmailInput.Text);
-            Communicator.CreateThreadForSend(json, Constants.SIGNUP_CODE);
+            Communicator.CreateThreadForSend(json, SIGNUP_ID);
             MessageBox.Show(json);
         }
         public void handleSignupResponse(string buffer)
@@ -54,9 +57,7 @@ namespace clientSideGUI
 
         public void handleLoginResponse(string buffer)
         {
-            var mainWindow = (MainWindow)Application.Current.MainWindow;
-            var mainMenuPage = mainWindow.MainFrame.Content as MainMenu;
-            NavigationService.Navigate(mainMenuPage);
+            NavigationService.Navigate(new MainMenu());
         }
     }
 }
