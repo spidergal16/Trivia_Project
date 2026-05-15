@@ -40,15 +40,6 @@ namespace clientSideGUI
             NavigationService.Navigate(mainMenuPage);
         }
 
-        public void handleStatisticsResponse(string buffer)
-        {
-            StatisticsResponse response = Deserializer.HandleStatisticsResponse(buffer);
-            TotalGamesPlayedText.Text = $"Total Games Played: {response.TotalGamesPlayed}";
-            CorrectAnswersText.Text = $"Total Wins: {response.CorrectAnswers}";
-            TotalAnswersText.Text = $"Total Losses: {response.TotalAnswers}";
-            AvgAnswerTimeText.Text = $"Total Draws: {response.AvgAnswerTime}";
-        }
-
         public void handleHighScoreResponse(string buffer)
         {
             HighScoreResponse response = Deserializer.HandleHighScoreResponse(buffer);
