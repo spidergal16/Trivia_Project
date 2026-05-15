@@ -35,6 +35,18 @@ std::vector<Room> RoomManager::getRooms()
 	return rooms;
 }
 
+std::vector<RoomData> RoomManager::getRoomsData()
+{
+	std::vector<RoomData> roomsData;
+
+	for (auto it = this->m_rooms.begin(); it != this->m_rooms.end(); ++it)
+	{
+		roomsData.push_back(it->second.getMetadata());
+	}
+
+	return roomsData;
+}
+
 Room& RoomManager::getRoom(int ID)
 {
 	for (auto it = this->m_rooms.begin(); it != this->m_rooms.end(); ++it)
@@ -45,6 +57,5 @@ Room& RoomManager::getRoom(int ID)
 		}
 	}
 
-	Room room;
-	return room;
+	throw std::runtime_error("Room not found");
 }

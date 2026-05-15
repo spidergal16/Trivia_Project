@@ -13,6 +13,7 @@ public:
 	void removeUser(LoggedUser user);
 	std::vector<string> getAllUsers();
 	unsigned int isActive();
+	RoomData getMetadata();
 
 private:
 	RoomData m_metadata;

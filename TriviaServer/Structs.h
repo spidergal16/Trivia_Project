@@ -1,8 +1,7 @@
 #pragma once
 #include <string>
 #include <vector>
-
-class IRequestHandler;
+#include <ctime>
 
 class IRequestHandler;
 
@@ -30,7 +29,7 @@ enum MessageType
 	MT_SERVER_UPDATE = 101,
 };
 
-static struct RoomData
+struct RoomData
 {
 	unsigned int id;
 	std::string name;
@@ -40,77 +39,77 @@ static struct RoomData
 	unsigned int isActive;
 };
 
-static struct ErrorResponse
+struct ErrorResponse
 {
 	std::string message;
 };
 
-static struct LoginResponse
+struct LoginResponse
 {
 	unsigned int status;
 };
 
-static struct SignupResponse
+struct SignupResponse
 {
 	unsigned int status;
 };
 
-static struct LogoutResponse
+struct LogoutResponse
 {
 	unsigned int status;
 };
 
-static struct GetRoomsResponse
+struct GetRoomsResponse
 {
 	unsigned int status;
 	std::vector<RoomData> rooms;
 };
 
-static struct GetPlayersInRoomResponse
+struct GetPlayersInRoomResponse
 {
 	std::vector<std::string> room;
 };
 
-static struct JoinRoomResponse
+struct JoinRoomResponse
 {
 	unsigned int status;
 };
 
-static struct CreateRoomResponse
+struct CreateRoomResponse
 {
 	unsigned int status;
 };
 
-static struct getHighScoreResponse
+struct getHighScoreResponse
 {
 	unsigned int status;
 	std::vector<std::string> statistics;
 };
 
-static struct LoginRequest
+struct LoginRequest
 {
 	std::string username;
 	std::string password;
 };
 
-static struct SignUpRequest
+struct SignUpRequest
 {
 	std::string username;
 	std::string password;
 	std::string email;
 };
 
-static struct GetPlayersInRoomRequest
+struct GetPlayersInRoomRequest
 {
 	unsigned int roomId;
 };
 
-static struct JoinRoomRequest
+struct JoinRoomRequest
 {
 	unsigned int roomId;
 };
 
-static struct CreateRoomRequest
+struct CreateRoomRequest
 {
 	std::string roomName;
 	unsigned int maxUsers;
@@ -118,31 +117,31 @@ static struct CreateRoomRequest
 	unsigned int questionTimeout;
 };
 
-static struct SubmitAnswerRequest
+struct SubmitAnswerRequest
 {
 	unsigned int answerId;
 };
 
-static struct RequestInfo
+struct RequestInfo
 {
 	unsigned char id;
 	time_t receivalTime;
 	std::vector<unsigned char> buffer;
 };
 
-static struct RequestResult
+struct RequestResult
 {
 	std::vector<unsigned char> response;
 	IRequestHandler* newHandler;
 };
 
-static struct getPersonalStatsResponse
+struct getPersonalStatsResponse
 {
 	unsigned int status;
 	std::vector<std::string> statistics;
 };
 
-static struct LeaveRoomResponse
+struct LeaveRoomResponse
 {
 	unsigned int status;
 };

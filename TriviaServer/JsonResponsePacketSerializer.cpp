@@ -92,7 +92,7 @@ Buffer JsonResponsePacketSerializer::serializeResponse(GetRoomsResponse response
     return buffer;
 }
 
-Buffer JsonResponsePacketSerializer::serializerResponse(GetPlayersInRoomResponse response)
+Buffer JsonResponsePacketSerializer::serializeResponse(GetPlayersInRoomResponse response)
 {
     Buffer buffer;
     Byte msgCode = static_cast<Byte>(GET_PLAYERS_IN_ROOM_CODE);
