@@ -16,19 +16,19 @@ public:
 	static Buffer serializeResponse(SignupResponse response);
 	static Buffer serializeResponse(LogoutResponse response);
 	static Buffer serializeResponse(GetRoomsResponse response);
-	static Buffer serializerResponse(GetPlayersInRoomResponse response);
+	static Buffer serializeResponse(GetPlayersInRoomResponse response);
 	static Buffer serializeResponse(JoinRoomResponse response);
 	static Buffer serializeResponse(CreateRoomResponse response);
 	static Buffer serializeResponse(getHighScoreResponse response);
-	/*Buffer serializeResponse(getPersonalStatsResponse response);
-	Buffer serializeResponse(CloseRoomResponse response);
-	Buffer serializeResponse(StartGameResponse response);
-	Buffer serializeResponse(GetRoomStateResponse response);
-	Buffer serializeResponse(LeaveRoomResponse response);
-	Buffer serializeResponse(GetGameResultsResponse response);
-	Buffer serializeResponse(SubmitAnswerResponse response);
-	Buffer serializeResponse(GetQuestionResponse response);
-	Buffer serializeResponse(LeaveGameResponse response);*/
+	static Buffer serializeResponse(getPersonalStatsResponse response);
+	//Buffer serializeResponse(CloseRoomResponse response);
+	//Buffer serializeResponse(StartGameResponse response);
+	//Buffer serializeResponse(GetRoomStateResponse response);
+	static Buffer serializeResponse(LeaveRoomResponse response);
+	//Buffer serializeResponse(GetGameResultsResponse response);
+	//Buffer serializeResponse(SubmitAnswerResponse response);
+	//Buffer serializeResponse(GetQuestionResponse response);
+	//Buffer serializeResponse(LeaveGameResponse response);
 
 private:
 	static void buildBuffer(Buffer& buffer, const Byte& msgCode, const json& j);
