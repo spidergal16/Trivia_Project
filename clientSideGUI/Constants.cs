@@ -17,5 +17,6 @@ namespace clientSideGUI
         public const int JOIN_ROOM_CODE = 107;
         public const int CREATE_ROOM_CODE = 108;
         public const int GET_HIGH_SCORE_CODE = 109;
+        public const int GET_STATISTICS_CODE = 110;
     }
 }
