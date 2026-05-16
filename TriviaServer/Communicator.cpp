@@ -89,6 +89,8 @@ void Communicator::handleNewClient(SOCKET soc)
 		do
 		{
 			code = 0;
+			RequestResult result;
+			std::string responseStr;
 			std::unique_lock<std::mutex> mapLock(m_clientsMapMutex);
 			mapLock.unlock();
 			std::vector<unsigned char> message = Helper::getMessage(soc, &code);
@@ -102,31 +104,20 @@ void Communicator::handleNewClient(SOCKET soc)
 			currentId++; // Increment the id
 			reqInfo.id = currentId;
 
-			// Handle login requests
-			if (code == LOGIN_CODE)
+			if(code != ERROR_CODE && code != LOGOUT_CODE)
 			{
 				mapLock.lock();
 				// Send the result to the user
-				RequestResult result = (m_clients.at(soc))->handleRequest(reqInfo);
+				result = (m_clients.at(soc))->handleRequest(reqInfo);
 				mapLock.unlock();
 
-				std::string responseStr((result.response).begin(), (result.response).end());
+				responseStr = std::string((result.response).begin(), (result.response).end());
 
-				Helper::sendData(soc, responseStr);
+				Helper::sendData(soc, responseStr);	
+				break;			
 			}
 
-			// Handle sign up requests
-			else if (code == SIGNUP_CODE)
-			{
-				mapLock.lock();
-				// Send the result to the user
-				RequestResult result = (m_clients.at(soc))->handleRequest(reqInfo);
-				mapLock.unlock();
-
-				std::string responseStr((result.response).begin(), (result.response).end());
-
-				Helper::sendData(soc, responseStr);
-			}			
+						
 		} while (code != SIGNOUT_REQ);
 
 		this->m_clients.erase(soc);		
