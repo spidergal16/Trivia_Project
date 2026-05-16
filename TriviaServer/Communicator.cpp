@@ -83,46 +83,44 @@ void Communicator::bindAndListen()
 void Communicator::handleNewClient(SOCKET soc)
 {
 	try
-	{
+	{		
 		int code = 0;
-		std::unique_lock<std::mutex> mapLock(m_clientsMapMutex);
-		mapLock.unlock();
-		std::vector<unsigned char> message = Helper::getMessage(soc, &code);
-		time_t receivalTime;
-		time(&receivalTime);
 
-		// Create the request's info
-		RequestInfo reqInfo;
-		reqInfo.buffer = message;
-		reqInfo.receivalTime = receivalTime;
-		currentId++; // Increment the id
-		reqInfo.id = currentId;
-
-		// Handle login requests
-		if (code == LOGIN_CODE)
-		{						
-			mapLock.lock();
-			// Send the result to the user
-			RequestResult result = (m_clients.at(soc))->handleRequest(reqInfo);
-			mapLock.unlock();
-
-			std::string responseStr((result.response).begin(), (result.response).end());
-
-			Helper::sendData(soc, responseStr);
-		}
-
-		// Handle sign up requests
-		else if (code == SIGNUP_CODE)
+		do
 		{
-			mapLock.lock();
-			// Send the result to the user
-			RequestResult result = (m_clients.at(soc))->handleRequest(reqInfo);
+			code = 0;
+			RequestResult result;
+			std::string responseStr;
+			std::unique_lock<std::mutex> mapLock(m_clientsMapMutex);
 			mapLock.unlock();
+			std::vector<unsigned char> message = Helper::getMessage(soc, &code);
+			time_t receivalTime;
+			time(&receivalTime);
 
-			std::string responseStr((result.response).begin(), (result.response).end());
+			// Create the request's info
+			RequestInfo reqInfo;
+			reqInfo.buffer = message;
+			reqInfo.receivalTime = receivalTime;
+			currentId++; // Increment the id
+			reqInfo.id = currentId;
 
-			Helper::sendData(soc, responseStr);
-		}
+			if(code != ERROR_CODE && code != LOGOUT_CODE)
+			{
+				mapLock.lock();
+				// Send the result to the user
+				result = (m_clients.at(soc))->handleRequest(reqInfo);
+				mapLock.unlock();
+
+				responseStr = std::string((result.response).begin(), (result.response).end());
+
+				Helper::sendData(soc, responseStr);	
+				break;			
+			}
+
+						
+		} while (code != SIGNOUT_REQ);
+
+		this->m_clients.erase(soc);		
 	}
 	
 	catch (const std::exception& e)

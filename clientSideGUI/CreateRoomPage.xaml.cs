@@ -53,7 +53,7 @@ namespace clientSideGUI
             MessageBox.Show(json);
         }
 
-        public void handleLoginResponse(string buffer)
+        public void handleCreateRoomRequest(string buffer)
         {
             var mainWindow = (MainWindow)Application.Current.MainWindow;
             var roomPage = mainWindow.MainFrame.Content as InRoomScreen;
