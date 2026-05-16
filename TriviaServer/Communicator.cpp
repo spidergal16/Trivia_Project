@@ -113,8 +113,7 @@ void Communicator::handleNewClient(SOCKET soc)
 
 				responseStr = std::string((result.response).begin(), (result.response).end());
 
-				Helper::sendData(soc, responseStr);	
-				break;			
+				Helper::sendData(soc, responseStr);					
 			}
 
 						
