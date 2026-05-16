@@ -51,6 +51,9 @@ namespace clientSideGUI
         {
             Communicator.CreateThreadForSend("", Constants.GET_PERSONAL_STATS_CODE);
             MessageBox.Show("sent statistics request");
+            var mainWindow = (MainWindow)Application.Current.MainWindow;
+            var personalStatsPage = mainWindow.MainFrame.Content as PersonalStatisticsScreen;
+            NavigationService.Navigate(personalStatsPage);
         }
         private void ExitButton_Click(object sender, RoutedEventArgs e)
         {

@@ -20,7 +20,11 @@ namespace clientSideGUI
     {
         public Communicator Communicator { get; private set; }
         public LoginAndSignup LoginAndSignupPage { get; private set; }
-        public MainMenu MainMenuPage { get; private set; }
+        public MainMenu MainMenuPage { get; private set; }        
+        public PersonalStatisticsScreen PersonalStatisticsPage { get; private set; }
+        public CreateRoomPage CreateRoomPage { get; private set; }
+        public StatisticsScreen StatisticsPage { get; private set; }
+
 
         public MainWindow()
         {

@@ -97,12 +97,16 @@ namespace clientSideGUI
                         mainWindow.LoginAndSignupPage.handleSignupResponse(responseContentStr);
                         break;
 
+                    case Constants.GET_PERSONAL_STATS_CODE:
+                        mainWindow.PersonalStatisticsPage.handleStatisticsResponse(responseContentStr); 
+                        break;
+
                     case Constants.LOGOUT_CODE:
 
                         break;
 
                     case Constants.GET_ROOMS_CODE:
-
+                        
                         break;
 
                     case Constants.GET_PLAYERS_IN_ROOM_CODE:
@@ -110,12 +114,15 @@ namespace clientSideGUI
                         break;
 
                     case Constants.JOIN_ROOM_CODE:
+                        
                         break;
 
                     case Constants.CREATE_ROOM_CODE:
+                        mainWindow.CreateRoomPage.handleCreateRoomRequest(responseContentStr);
                         break;
 
                     case Constants.GET_HIGH_SCORE_CODE:
+                        mainWindow.StatisticsPage.handleHighScoreResponse(responseContentStr);
                         break;
 
                     default:
