@@ -52,7 +52,7 @@ bool SqliteDatabase::open()
 		addQuestionsAndAnswersToTable();
 
 		// Create statistics table
-		const char* createStatisticsTable = "CREATE TABLE STATISTICS (ID INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, ANSWERS_NUM INTEGER, CORRECT_ANSWERS_NUM INTEGER, AVERAGE_TIME FLOAT, GAMES_NUM INTEGER);";
+		const char* createStatisticsTable = "CREATE TABLE STATISTICS (ID INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, USER_ID INTEGER NOT NULL, ANSWERS_NUM INTEGER, CORRECT_ANSWERS_NUM INTEGER, AVERAGE_TIME FLOAT, GAMES_NUM INTEGER, FOREIGN KEY(USER_ID) REFERENCES USERS(ID));";
 		errMessage = nullptr;
 		res = sqlite3_exec(db, createStatisticsTable, nullptr, nullptr, errMessage);
 		if (res != SQLITE_OK)
