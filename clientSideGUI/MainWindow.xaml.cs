@@ -26,7 +26,7 @@ namespace clientSideGUI
         public StatisticsScreen StatisticsPage { get; private set; }
         public JoinRoom JoinRoomPage { get; private set; }     
         public HighScoresScreen HighScoresPage { get; private set; }
-
+        public InRoomScreen InRoomPage { get; private set; }
 
         public MainWindow()
         {
@@ -41,6 +41,7 @@ namespace clientSideGUI
             StatisticsPage = new StatisticsScreen();
             JoinRoomPage = new JoinRoom();
             HighScoresPage = new HighScoresScreen();
+            InRoomPage = new InRoomScreen();
 
             MainFrame.Navigate(LoginAndSignupPage);
         }

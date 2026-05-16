@@ -10,7 +10,7 @@
 
     <Grid>
         <Grid.Background>
-            <ImageBrush ImageSource="/landscapePicture8.jpeg" Stretch="Fill"/>
+            <ImageBrush ImageSource="/Images/landscapePicture8.jpeg" Stretch="Fill"/>
         </Grid.Background>
 
         <Grid.ColumnDefinitions>
