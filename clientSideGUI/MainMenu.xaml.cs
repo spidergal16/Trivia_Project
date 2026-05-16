@@ -35,25 +35,22 @@ namespace clientSideGUI
 
         private void CreateRoomButton_Click(object sender, RoutedEventArgs e)
         {
-            var mainWindow = (MainWindow)Application.Current.MainWindow;
-            var createRoomPage = mainWindow.MainFrame.Content as CreateRoomPage;
-            NavigationService.Navigate(createRoomPage);
+            var mainWindow = (MainWindow)Application.Current.MainWindow;            
+            NavigationService.Navigate(mainWindow.CreateRoomPage);
         }
 
         private void JoinRoomButton_Click(object sender, RoutedEventArgs e)
         {
             var mainWindow = (MainWindow)Application.Current.MainWindow;
-            var joinRoomPage = mainWindow.MainFrame.Content as JoinRoom;
-            NavigationService.Navigate(joinRoomPage);
+            
+            NavigationService.Navigate(mainWindow.JoinRoomPage);
         }
 
         private void StatisticsButton_Click(object sender, RoutedEventArgs e)
         {
-            Communicator.CreateThreadForSend("", Constants.GET_PERSONAL_STATS_CODE);
-            MessageBox.Show("sent statistics request");
             var mainWindow = (MainWindow)Application.Current.MainWindow;
-            var personalStatsPage = mainWindow.MainFrame.Content as PersonalStatisticsScreen;
-            NavigationService.Navigate(personalStatsPage);
+            
+            NavigationService.Navigate(mainWindow.StatisticsPage);
         }
         private void ExitButton_Click(object sender, RoutedEventArgs e)
         {

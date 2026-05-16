@@ -104,8 +104,7 @@ void Communicator::handleNewClient(SOCKET soc)
 
 			if(code != ERROR_CODE && code != LOGOUT_CODE)
 			{
-				std::unique_lock<std::mutex> mapLock(m_clientsMapMutex);
-				mapLock.lock();
+				std::unique_lock<std::mutex> mapLock(m_clientsMapMutex);				
 				// Send the result to the user
 				result = (m_clients.at(soc))->handleRequest(reqInfo);
 				mapLock.unlock();

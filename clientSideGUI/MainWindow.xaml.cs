@@ -24,6 +24,8 @@ namespace clientSideGUI
         public PersonalStatisticsScreen PersonalStatisticsPage { get; private set; }
         public CreateRoomPage CreateRoomPage { get; private set; }
         public StatisticsScreen StatisticsPage { get; private set; }
+        public JoinRoom JoinRoomPage { get; private set; }     
+        public HighScoresScreen HighScoresPage { get; private set; }
 
 
         public MainWindow()
@@ -31,8 +33,14 @@ namespace clientSideGUI
             InitializeComponent();
 
             this.Communicator = new Communicator();
+
             LoginAndSignupPage = new LoginAndSignup();
             MainMenuPage = new MainMenu();
+            PersonalStatisticsPage = new PersonalStatisticsScreen();
+            CreateRoomPage = new CreateRoomPage();
+            StatisticsPage = new StatisticsScreen();
+            JoinRoomPage = new JoinRoom();
+            HighScoresPage = new HighScoresScreen();
 
             MainFrame.Navigate(LoginAndSignupPage);
         }
