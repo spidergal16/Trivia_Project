@@ -36,8 +36,22 @@ namespace clientSideGUI
         private void BackButton_Click(object sender, RoutedEventArgs e)
         {
             var mainWindow = (MainWindow)Application.Current.MainWindow;
-            var mainMenuPage = mainWindow.MainFrame.Content as MainMenu;
-            NavigationService.Navigate(mainMenuPage);
+
+            NavigationService.Navigate(mainWindow.MainMenuPage);
+        }
+
+        private void PersonalStats_Click(object sender, RoutedEventArgs e)
+        {
+            Communicator.CreateThreadForSend("", Constants.GET_PERSONAL_STATS_CODE);            
+            var mainWindow = (MainWindow)Application.Current.MainWindow;
+            
+            NavigationService.Navigate(mainWindow.PersonalStatisticsPage);
+        }
+        private void HighScores_Click(object sender, RoutedEventArgs e)
+        {
+            Communicator.CreateThreadForSend("", Constants.GET_HIGH_SCORE_CODE);            
+            var mainWindow = (MainWindow)Application.Current.MainWindow;            
+            NavigationService.Navigate(mainWindow.HighScoresPage);
         }
 
         public void handleHighScoreResponse(string buffer)

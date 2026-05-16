@@ -34,52 +34,58 @@ namespace clientSideGUI
         }
         private void SendData(String dataToSend, int code)
         {
-            // Convert data to bytes
-            byte[] dataBytes = Encoding.ASCII.GetBytes(dataToSend);
+            int responseCodeInteger = 0;
+            string responseContentStr = "";
 
-            int dataLen = dataBytes.Length;
-            byte[] dataLenByte = BitConverter.GetBytes(dataLen);
-            byte codeBytes = BitConverter.GetBytes(code)[0];
-
-
-            if(BitConverter.IsLittleEndian)
+            lock (this.clientStream)
             {
-                Array.Reverse(dataLenByte);                
-            }
+                // Convert data to bytes
+                byte[] dataBytes = Encoding.ASCII.GetBytes(dataToSend);
 
-            // Compose final message in bytes
-            byte[] formattedBytes = new byte[5 + dataBytes.Length];
+                int dataLen = dataBytes.Length;
+                byte[] dataLenByte = BitConverter.GetBytes(dataLen);
+                byte codeBytes = BitConverter.GetBytes(code)[0];
 
-            formattedBytes[0] = codeBytes;
-            Buffer.BlockCopy(dataLenByte, 0, formattedBytes, 1, 4);
-            Buffer.BlockCopy(dataBytes, 0, formattedBytes, 5, dataBytes.Length);                        
 
-            // Send the message
-            clientStream.Write(formattedBytes, 0, formattedBytes.Length);
-            clientStream.Flush();
+                if (BitConverter.IsLittleEndian)
+                {
+                    Array.Reverse(dataLenByte);
+                }
 
-            // Receive the message code and len
-            byte[] responseCode = new byte[1];
-            byte[] responseLen = new byte[4];
-            
-            int bytesReadCode = clientStream.Read(responseCode, 0, 1);
-            int bytesReadLen = clientStream.Read(responseLen, 0, 4);
+                // Compose final message in bytes
+                byte[] formattedBytes = new byte[5 + dataBytes.Length];
 
-            if(BitConverter.IsLittleEndian)
-            {
-                Array.Reverse(responseCode);
-                Array.Reverse(responseLen);
-            }
+                formattedBytes[0] = codeBytes;
+                Buffer.BlockCopy(dataLenByte, 0, formattedBytes, 1, 4);
+                Buffer.BlockCopy(dataBytes, 0, formattedBytes, 5, dataBytes.Length);
 
-            int responseLenInteger = BitConverter.ToInt32(responseLen, 0);
-            int responseCodeInteger = (int)responseCode[0];
+                // Send the message
+                clientStream.Write(formattedBytes, 0, formattedBytes.Length);
+                clientStream.Flush();
 
-            // Receive the content of the message
-            byte[] responseData = new byte[responseLenInteger];
+                // Receive the message code and len
+                byte[] responseCode = new byte[1];
+                byte[] responseLen = new byte[4];
 
-            int bytesReadMessage = clientStream.Read(responseData, 0, responseLenInteger);
+                int bytesReadCode = clientStream.Read(responseCode, 0, 1);
+                int bytesReadLen = clientStream.Read(responseLen, 0, 4);
 
-            string responseContentStr = Encoding.ASCII.GetString(responseData);
+                if (BitConverter.IsLittleEndian)
+                {
+                    Array.Reverse(responseCode);
+                    Array.Reverse(responseLen);
+                }
+
+                int responseLenInteger = BitConverter.ToInt32(responseLen, 0);
+                responseCodeInteger = (int)responseCode[0];
+
+                // Receive the content of the message
+                byte[] responseData = new byte[responseLenInteger];
+
+                int bytesReadMessage = clientStream.Read(responseData, 0, responseLenInteger);
+
+                responseContentStr = Encoding.ASCII.GetString(responseData);
+            }            
 
             Application.Current.Dispatcher.Invoke(() =>
             {

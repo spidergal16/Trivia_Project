@@ -24,11 +24,11 @@ namespace clientSideGUI
         {
             InitializeComponent();
         }
-        private void BackButton_Click(object sender, RoutedEventArgs e)
-        {
-            var mainWindow = (MainWindow)Application.Current.MainWindow;
-            var mainMenuPage = mainWindow.MainFrame.Content as MainMenu;
-            NavigationService.Navigate(mainMenuPage);
-        }
-    }
+		private void BackButton_Click(object sender, RoutedEventArgs e)
+		{
+			var mainWindow = (MainWindow)Application.Current.MainWindow;
+
+			NavigationService.Navigate(mainWindow.MainMenuPage);
+		}
+	}
 }

@@ -8,14 +8,27 @@
       d:DesignHeight="450" d:DesignWidth="800"
       Title="CreateRoomPage">
 
-    <Grid>
-        <Grid.Background>
-            <ImageBrush ImageSource="/LandscapePicture7.jpg"/>
-        </Grid.Background>
-        <Button Name="CreateRoomSubmitButton" Content="send" Click="CreateRoomButton_Click" HorizontalAlignment="Center" Margin="0,342,0,0" VerticalAlignment="Top" Width="192" Height="44"/>
-        <TextBox Name="RoomNameInput" Text="enter room name..." Height="30" Margin="304,53,305,367" Background="White" Foreground="Black"/>
-        <TextBox Name="MaxPLayersInput" Text="enter amount of max players..." Height="30" Margin="304,106,305,314" Background="White" Foreground="Black"/>
-        <TextBox Name="QuestionsAnswerTimeInput" Text="enter questions answer time..." Height="30" Margin="304,225,305,195" Background="White" Foreground="Black"/>
-        <TextBox Name="QuestionsAmountInput" Text="enter questions amount..." Height="30" Margin="304,169,305,251" Background="White" Foreground="Black"/>
-    </Grid>
+    <Canvas>
+        <Canvas.Background>
+            <ImageBrush ImageSource="/Images/LandscapePicture7.jpg"/>
+        </Canvas.Background>
+
+        <Button Content="Back" Width="115" Height="32" Canvas.Left="70" Canvas.Top="52" Click="BackButton_Click" FontWeight="Bold" Foreground="White" FontSize="20">
+            <Button.Background>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="#FFFF8C84" Offset="0.129"/>
+                    <GradientStop Color="#FFFF1000" Offset="1"/>
+                </LinearGradientBrush>
+            </Button.Background>
+        </Button>
+
+        <StackPanel HorizontalAlignment="Left" VerticalAlignment="Top" Canvas.Left="289" Canvas.Top="68">
+            <TextBox x:Name="RoomNameInput" Margin="15" Text="enter room name..." Height="30" Background="White" Foreground="Black"/>
+            <TextBox x:Name="MaxPLayersInput" Margin="15" Text="enter amount of max players..." Height="30" Background="White" Foreground="Black"/>
+            <TextBox x:Name="QuestionsAnswerTimeInput" Margin="15" Text="enter questions answer time..." Height="30" Background="White" Foreground="Black"/>
+            <TextBox x:Name="QuestionsAmountInput" Margin="15" Text="enter questions amount..." Height="30" Background="White" Foreground="Black"/>
+            <Button x:Name="CreateRoomSubmitButton" Margin="15" Content="send" Click="CreateRoomButton_Click" Width="192" Height="44"/>
+        </StackPanel>
+
+    </Canvas>
 </Page>
