@@ -1,4 +1,5 @@
 #include "JsonResponsePacketSerializer.h"
+#include <iostream>
 
 void to_json(json& j, const RoomData& room)
 {
@@ -19,6 +20,7 @@ void JsonResponsePacketSerializer::buildBuffer(Buffer& buffer, const Byte& msgCo
     int length = 0;
 
     std::string jsonStr = j.dump();//convert the json object to string
+	std::cout << "json string: " << jsonStr << std::endl;
     length = jsonStr.size();//get the length of the msg
 
     //we need to insert length to the buffer but length is an int and not unsigned char so we need to seperate that int into

@@ -49,14 +49,22 @@ namespace clientSideGUI
         public void handleSignupResponse(string buffer)
         {
             SignupResponse response = Deserializer.HandleSignupResponse(buffer);
-            MessageBox.Show(response.Status);
+            //MessageBox.Show(response.status);
         }
 
         public void handleLoginResponse(string buffer)
         {
-            var mainWindow = (MainWindow)Application.Current.MainWindow;
-            var mainMenuPage = mainWindow.MainFrame.Content as MainMenu;
-            NavigationService.Navigate(mainMenuPage);
+            LoginResponse response = Deserializer.HandleLoginResponse(buffer);
+            if(response.status == 1)
+            {
+                MessageBox.Show("success");
+                var mainWindow = (MainWindow)Application.Current.MainWindow;
+                NavigationService.Navigate(mainWindow.MainMenuPage);
+            }
+            else if(response.status == 0)
+            {
+                MessageBox.Show("invalid user");
+            }
         }
     }
 }

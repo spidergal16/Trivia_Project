@@ -90,15 +90,11 @@ namespace clientSideGUI
                 switch (responseCodeInteger)
                 {
                     case Constants.LOGIN_CODE:
-                        var loginPage = mainWindow.MainFrame.Content as LoginAndSignup;
-
-                        loginPage.handleLoginResponse(responseContentStr);
+                        mainWindow.LoginAndSignupPage.handleLoginResponse(responseContentStr);
                         break;
 
                     case Constants.SIGNUP_CODE:
-                        var signupPage = mainWindow.MainFrame.Content as LoginAndSignup;
-
-                        signupPage.handleSignupResponse(responseContentStr);
+                        mainWindow.LoginAndSignupPage.handleSignupResponse(responseContentStr);
                         break;
 
                     case Constants.LOGOUT_CODE:

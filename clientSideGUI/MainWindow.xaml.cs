@@ -19,13 +19,18 @@ namespace clientSideGUI
     public partial class MainWindow : Window
     {
         public Communicator Communicator { get; private set; }
+        public LoginAndSignup LoginAndSignupPage { get; private set; }
+        public MainMenu MainMenuPage { get; private set; }
 
         public MainWindow()
         {
             InitializeComponent();
 
             this.Communicator = new Communicator();
-            MainFrame.Navigate(new LoginAndSignup());
+            LoginAndSignupPage = new LoginAndSignup();
+            MainMenuPage = new MainMenu();
+
+            MainFrame.Navigate(LoginAndSignupPage);
         }
     }
 }

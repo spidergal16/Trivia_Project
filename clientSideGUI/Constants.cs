@@ -19,5 +19,10 @@ namespace clientSideGUI
         public const int GET_HIGH_SCORE_CODE = 109;
         public const int LEAVE_ROOM_CODE = 110;
         public const int GET_PERSONAL_STATS_CODE = 111;
+        public const int CLOSE_ROOM_REQUEST = 112;
+        public const int START_GAME_REQUEST = 113;
+        public const int GET_ROOM_STATE_REQUEST = 114;
+        public const int LEAVE_ROOM_REQUEST = 115;
+
     }
 }

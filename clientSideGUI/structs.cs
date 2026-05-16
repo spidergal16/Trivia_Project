@@ -21,8 +21,13 @@ namespace clientSideGUI
 
     public class SignupResponse
     {
-        public string Status { get; set; }
+        public int status { get; set; }
     }
+
+    public class LoginResponse
+    {
+        public int status { get; set; }
+    };
 
     public class CreateRoomData
     {
@@ -42,7 +47,7 @@ namespace clientSideGUI
 
     public class HighScoreResponse
     {
-        public int Status { get; set; }
+        public int status { get; set; }
         public List<string> Statistics { get; set; }
     }
 
