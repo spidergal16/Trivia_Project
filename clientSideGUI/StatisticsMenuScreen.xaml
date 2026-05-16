@@ -30,8 +30,8 @@
                     </LinearGradientBrush>
                 </TextBlock.Foreground>
             </TextBlock>
-            <Button Content="Personal Statistics" FontSize="30" Foreground="Navy" Background="CadetBlue" Width="272" Height="140" Canvas.Left="400" Canvas.Top="161" FontWeight="Bold"/>
-            <Button Content="High Scores" FontSize="30" Foreground="Navy" Background="CadetBlue" Width="272" Height="140" Canvas.Left="78" Canvas.Top="161" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="Bold"/>
+            <Button Content="Personal Statistics" Click="PersonalStats_Click" FontSize="30" Foreground="Navy" Background="CadetBlue" Width="272" Height="140" Canvas.Left="400" Canvas.Top="161" FontWeight="Bold"/>
+            <Button Content="High Scores" Click="HighScores_Click" FontSize="30" Foreground="Navy" Background="CadetBlue" Width="272" Height="140" Canvas.Left="78" Canvas.Top="161" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="Bold"/>
         </Canvas>
 
     </Grid>

@@ -7,7 +7,7 @@ MenuRequestHandler::MenuRequestHandler(const LoggedUser& user, RequestHandlerFac
 
 bool MenuRequestHandler::isRequestRelevant(const RequestInfo& info) const
 {
-	return (info.id >= SIGNOUT_REQ && info.id <= CREATE_ROOM_REQ);
+	return (info.id >= SIGNOUT_REQ && info.id <= CREATE_ROOM_CODE);
 }
 
 RequestResult MenuRequestHandler::handleRequest(const RequestInfo& info)
@@ -17,22 +17,22 @@ RequestResult MenuRequestHandler::handleRequest(const RequestInfo& info)
     case SIGNOUT_REQ:
         return signout(info);
 
-    case GET_ROOMS_REQ:
+    case GET_ROOMS_CODE:
         return getRooms(info);
 
-    case GET_PLAYERS_IN_ROOM_REQ:
+    case GET_PLAYERS_IN_ROOM_CODE:
         return getPlayersInRoom(info);
 
-    case GET_PERSONAL_STATS_REQ:
+    case GET_PERSONAL_STATS_CODE:
         return getPersonalStats(info);
 
-    case GET_HIGHSCORE_REQ:
+    case GET_HIGH_SCORE_CODE:
         return getHighScore(info);
 
-    case JOIN_ROOM_REQ:
+    case JOIN_ROOM_CODE:
         return joinRoom(info);
 
-    case CREATE_ROOM_REQ:
+    case CREATE_ROOM_CODE:
         return createRoom(info);
 
     default:

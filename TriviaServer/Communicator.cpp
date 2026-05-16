@@ -90,9 +90,7 @@ void Communicator::handleNewClient(SOCKET soc)
 		{
 			code = 0;
 			RequestResult result;
-			std::string responseStr;
-			std::unique_lock<std::mutex> mapLock(m_clientsMapMutex);
-			mapLock.unlock();
+			std::string responseStr;						
 			std::vector<unsigned char> message = Helper::getMessage(soc, &code);
 			time_t receivalTime;
 			time(&receivalTime);
@@ -106,15 +104,14 @@ void Communicator::handleNewClient(SOCKET soc)
 
 			if(code != ERROR_CODE && code != LOGOUT_CODE)
 			{
-				mapLock.lock();
+				std::unique_lock<std::mutex> mapLock(m_clientsMapMutex);				
 				// Send the result to the user
 				result = (m_clients.at(soc))->handleRequest(reqInfo);
 				mapLock.unlock();
 
 				responseStr = std::string((result.response).begin(), (result.response).end());
 
-				Helper::sendData(soc, responseStr);	
-				break;			
+				Helper::sendData(soc, responseStr);					
 			}
 
 						
