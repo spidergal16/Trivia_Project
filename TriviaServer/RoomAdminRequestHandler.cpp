@@ -2,6 +2,11 @@
 #include "RequestHandlerFactory.h"
 #include <algorithm>
 
+bool RoomAdminRequestHandler::isRequestRelevant(const RequestInfo& reqInfo) const
+{
+    return (reqInfo.id == CLOSE_ROOM_CODE || reqInfo.id == GET_ROOM_STATE_CODE || reqInfo.id == START_GAME_CODE);
+}
+
 RequestResult RoomAdminRequestHandler::closeRoom(const RequestInfo& reqInfo)
 {
     CloseRoomResponse response;    

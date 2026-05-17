@@ -53,12 +53,7 @@ RequestResult RoomMemberRequestHandler::getRoomState(const RequestInfo& reqInfo)
 
 bool RoomMemberRequestHandler::isRequestRelevant(const RequestInfo& reqInfo) const
 {
-    if (reqInfo.buffer.size() <= 5)
-    {
-        return false;
-    }
-    
-    return true;
+    return reqInfo.id == LEAVE_ROOM_CODE || reqInfo.id == GET_ROOM_STATE_CODE;
 }
 
 RequestResult RoomMemberRequestHandler::handleRequest(const RequestInfo& reqInfo)
