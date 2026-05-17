@@ -63,12 +63,10 @@ RequestResult RoomMemberRequestHandler::handleRequest(const RequestInfo& reqInfo
     switch (reqInfo.id)
     {
     case LEAVE_ROOM_CODE:
-        return leaveRoom(reqInfo);
-        break;
+        return leaveRoom(reqInfo);        
 
     case GET_ROOM_STATE_CODE:
-        return getRoomState(reqInfo);
-        break;
+        return getRoomState(reqInfo);        
 
     default:
         throw std::runtime_error("Invalid Code!");
