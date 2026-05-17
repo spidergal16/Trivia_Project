@@ -1,4 +1,5 @@
 #include "RoomMemeberRequestHandler.h"
+#include "RequestHandlerFactory.h"
 #include <algorithm>
 
 RequestResult RoomMemberRequestHandler::leaveRoom(const RequestInfo& reqInfo)
@@ -7,6 +8,7 @@ RequestResult RoomMemberRequestHandler::leaveRoom(const RequestInfo& reqInfo)
     LeaveRoomResponse response;
     std::vector<std::string> players = this->m_room.getAllUsers();
 
+    // Check if player is in the room and remove him if that is the case
     if (std::find(players.begin(), players.end(), this->m_user.getUsername()) != players.end())
     {
         this->m_room.removeUser(this->m_user);
@@ -17,17 +19,22 @@ RequestResult RoomMemberRequestHandler::leaveRoom(const RequestInfo& reqInfo)
     else
     {
         response.status = 0;
+        result.newHandler = nullptr;
     }
     
+    // Return the result
     Buffer responseBuffer = JsonResponsePacketSerializer::serializeResponse(response);
     
     result.response = responseBuffer;
+
+    return result;
 }
 
 RequestResult RoomMemberRequestHandler::getRoomState(const RequestInfo& reqInfo)
 {
     unsigned int status = this->m_roomManager.getRoomState((this->m_room.getMetadata()).id);                
 
+    // Build the response
     GetRoomStateResponse responseInfo;
     responseInfo.status = status;   
     responseInfo.hasGameBegun = this->m_room.isActive();
@@ -35,6 +42,7 @@ RequestResult RoomMemberRequestHandler::getRoomState(const RequestInfo& reqInfo)
     responseInfo.questionsCount = this->m_room.getMetadata().numOfQuestionsInGame;
     responseInfo.answerTimeout = this->m_room.getMetadata().timePerQuestion;
 
+    // Build the result and return it
     Buffer responseBuffer = JsonResponsePacketSerializer::serializeResponse(responseInfo);
     RequestResult result;
     result.response = responseBuffer;
