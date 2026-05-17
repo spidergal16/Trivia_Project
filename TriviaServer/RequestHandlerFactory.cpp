@@ -36,3 +36,8 @@ RoomManager& RequestHandlerFactory::getRoomManager()
 {
     return this->m_roomManager;
 }
+
+RoomAdminRequestHandler* RequestHandlerFactory::createRoomAdminRequestHandler(LoggedUser user, Room room)
+{
+    return nullptr;
+}
