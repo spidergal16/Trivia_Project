@@ -1,8 +1,27 @@
 #include "RoomMemeberRequestHandler.h"
+#include <algorithm>
 
 RequestResult RoomMemberRequestHandler::leaveRoom(const RequestInfo& reqInfo)
 {
-    return RequestResult();
+    RequestResult result;
+    LeaveRoomResponse response;
+    std::vector<std::string> players = this->m_room.getAllUsers();
+
+    if (std::find(players.begin(), players.end(), this->m_user.getUsername()) != players.end())
+    {
+        this->m_room.removeUser(this->m_user);
+        response.status = 1;
+        result.newHandler = this->m_handleFactory.createMenuRequestHandler(this->m_user);
+    }
+        
+    else
+    {
+        response.status = 0;
+    }
+    
+    Buffer responseBuffer = JsonResponsePacketSerializer::serializeResponse(response);
+    
+    result.response = responseBuffer;
 }
 
 RequestResult RoomMemberRequestHandler::getRoomState(const RequestInfo& reqInfo)
@@ -30,6 +49,7 @@ bool RoomMemberRequestHandler::isRequestRelevant(const RequestInfo& reqInfo) con
     {
         return false;
     }
+    
     return true;
 }
 
@@ -49,9 +69,6 @@ RequestResult RoomMemberRequestHandler::handleRequest(const RequestInfo& reqInfo
     case GET_ROOM_STATE_CODE:
         return getRoomState(reqInfo);
         break;
-
-    case START_GAME_CODE:
-        
 
     default:
         throw std::runtime_error("Invalid Code!");
