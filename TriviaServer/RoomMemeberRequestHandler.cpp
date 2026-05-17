@@ -51,6 +51,11 @@ RequestResult RoomMemberRequestHandler::getRoomState(const RequestInfo& reqInfo)
     return result;
 }
 
+RoomMemberRequestHandler::RoomMemberRequestHandler(const Room& room, const LoggedUser& user, RoomManager& manager, RequestHandlerFactory& factory) : m_roomManager(manager), m_handleFactory(factory), m_user(user)
+{
+    this->m_room = room;
+}
+
 bool RoomMemberRequestHandler::isRequestRelevant(const RequestInfo& reqInfo) const
 {
     return reqInfo.id == LEAVE_ROOM_CODE || reqInfo.id == GET_ROOM_STATE_CODE;

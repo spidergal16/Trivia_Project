@@ -2,7 +2,7 @@
 #include "RequestHandlerFactory.h"
 #include <algorithm>
 
-RoomAdminRequestHandler::RoomAdminRequestHandler(Room room, LoggedUser user, RoomManager& manager, RequestHandlerFactory& factory) : m_roomManager(manager), m_handleFactory(factory), m_user(user)
+RoomAdminRequestHandler::RoomAdminRequestHandler(const Room& room, const LoggedUser& user, RoomManager& manager, RequestHandlerFactory& factory) : m_roomManager(manager), m_handleFactory(factory), m_user(user)
 {
     this->m_room = room;        
 }
