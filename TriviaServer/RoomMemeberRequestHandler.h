@@ -19,6 +19,7 @@ private:
 
 public:
 	virtual ~RoomMemberRequestHandler() = default;
+	RoomMemberRequestHandler(const Room& room, const LoggedUser& user, RoomManager& manager, RequestHandlerFactory& factory);
 
 	bool isRequestRelevant(const RequestInfo& reqInfo) const override;
 	RequestResult handleRequest(const RequestInfo& reqInfo) override;
