@@ -39,10 +39,10 @@ namespace clientSideGUI
         {
             CreateRoomData data = new CreateRoomData
             {
-                RoomName = roomName,
-                MaxPlayers = maxPlayers,
-                QuestionsAmount = questionsAmount,
-                QuestionsAnswerTime = questionsAnswerTime
+                roomName = roomName,
+                maxUsers = maxPlayers,
+                questionCount = questionsAmount,
+                questionTimeout = questionsAnswerTime
             };
 
             return JsonSerializer.Serialize(data);

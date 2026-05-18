@@ -65,6 +65,11 @@ RequestResult LoginRequestHandler::login(const RequestInfo& reqInfo)
     reqResult.response = responseBuffer;
     reqResult.newHandler = nullptr;
 
+    if (status == 1)
+    {
+        reqResult.newHandler = m_handlerFactory.createMenuRequestHandler(LoggedUser(logRequest.username));
+    }
+    
     return reqResult;
 }
 
