@@ -50,6 +50,10 @@ namespace clientSideGUI
             string json = Serializer.SerializeCreateRoom(RoomNameInput.Text, maxPlayersCount, maxAnswerTime, QuestionsCount);
             Communicator.CreateThreadForSend(json, Constants.CREATE_ROOM_CODE);
             MessageBox.Show(json);
+
+            var mainWindow = (MainWindow)Application.Current.MainWindow;
+            mainWindow.InRoomPage.setKeepRefresh(true);
+            mainWindow.InRoomPage.CreateRefreshingThread();
         }
 
         public void handleCreateRoomRequest(string buffer)
