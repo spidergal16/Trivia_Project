@@ -43,10 +43,10 @@ namespace clientSideGUI
         public void handleStatisticsResponse(string buffer)
         {
             StatisticsResponse response = Deserializer.HandleStatisticsResponse(buffer);
-            TotalGamesPlayed.Text = $"Total Games Played: {response.TotalGamesPlayed}";
-            CorrectAnswers.Text = $"Total Wins: {response.CorrectAnswers}";
-            TotalAnswers.Text = $"Total Losses: {response.TotalAnswers}";
-            AvgAnswerTime.Text = $"Total Draws: {response.AvgAnswerTime}";
+            TotalGamesPlayed.Text = $"Total Games Played: {response.totalGamesPlayed}";
+            CorrectAnswers.Text = $"Total Wins: {response.correctAnswers}";
+            TotalAnswers.Text = $"Total Losses: {response.totalAnswers}";
+            AvgAnswerTime.Text = $"Total Draws: {response.avgAnswerTime}";
         }
     }
 }
