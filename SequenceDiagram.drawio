@@ -1,0 +1,85 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="‫עמוד-1‬" id="92AdfffIX0d9d4kTUVrh">
+    <mxGraphModel dx="774" dy="451" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="1pwxeRT07SS3hVZtsmd_-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="הלקוח בוחר מה לעשות&amp;nbsp;&lt;br&gt;ומכניס נתונים" vertex="1">
+          <mxGeometry height="60" width="120" x="100" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="1pwxeRT07SS3hVZtsmd_-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="מרכיבים את הבאפר לשליחה לשרת" vertex="1">
+          <mxGeometry height="60" width="120" x="280" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="1pwxeRT07SS3hVZtsmd_-3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="שולחים לשרת" vertex="1">
+          <mxGeometry height="60" width="120" x="460" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="1pwxeRT07SS3hVZtsmd_-4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="מפרקים את ההודעה לנתונים" vertex="1">
+          <mxGeometry height="60" width="120" x="640" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="1pwxeRT07SS3hVZtsmd_-5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="מבצעים את הפעולה&lt;br&gt;למשל בודקים נתונים מה data base&lt;br&gt;או משנים אותו" vertex="1">
+          <mxGeometry height="60" width="120" x="640" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="1pwxeRT07SS3hVZtsmd_-6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="שומרים נתוני פעולה&lt;br&gt;למשל אם הפעולה הצליחה" vertex="1">
+          <mxGeometry height="60" width="120" x="460" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="1pwxeRT07SS3hVZtsmd_-7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="מרכיבים את הבאפר לשליחה ללקוח" vertex="1">
+          <mxGeometry height="60" width="120" x="280" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="1pwxeRT07SS3hVZtsmd_-8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="שולחים ללקוח" vertex="1">
+          <mxGeometry height="60" width="120" x="100" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="1pwxeRT07SS3hVZtsmd_-9" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="הלקוח מפרק את ההודעה לנתונים ומדפיס אותם" vertex="1">
+          <mxGeometry height="60" width="120" x="100" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="1pwxeRT07SS3hVZtsmd_-12" edge="1" parent="1" style="shape=flexArrow;endArrow=classic;html=1;rounded=0;width=9;endSize=11;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="400" y="149.5" as="sourcePoint" />
+            <mxPoint x="460" y="150" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="1pwxeRT07SS3hVZtsmd_-13" edge="1" parent="1" style="shape=flexArrow;endArrow=classic;html=1;rounded=0;width=9;endSize=11;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="580" y="149.5" as="sourcePoint" />
+            <mxPoint x="640" y="150" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="1pwxeRT07SS3hVZtsmd_-14" edge="1" parent="1" source="1pwxeRT07SS3hVZtsmd_-4" style="shape=flexArrow;endArrow=classic;html=1;rounded=0;width=9;endSize=11;entryX=0.5;entryY=0;entryDx=0;entryDy=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="1pwxeRT07SS3hVZtsmd_-5" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="680" y="190" as="sourcePoint" />
+            <mxPoint x="740" y="190.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="1pwxeRT07SS3hVZtsmd_-15" edge="1" parent="1" source="1pwxeRT07SS3hVZtsmd_-5" style="shape=flexArrow;endArrow=classic;html=1;rounded=0;width=9;endSize=11;entryX=1;entryY=0.5;entryDx=0;entryDy=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" target="1pwxeRT07SS3hVZtsmd_-6" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="590" y="350" as="sourcePoint" />
+            <mxPoint x="650" y="350.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="1pwxeRT07SS3hVZtsmd_-19" edge="1" parent="1" style="shape=flexArrow;endArrow=classic;html=1;rounded=0;width=9;endSize=11;entryX=1;entryY=0.5;entryDx=0;entryDy=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="460" y="269.5" as="sourcePoint" />
+            <mxPoint x="400" y="269.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="1pwxeRT07SS3hVZtsmd_-20" edge="1" parent="1" style="shape=flexArrow;endArrow=classic;html=1;rounded=0;width=9;endSize=11;entryX=1;entryY=0.5;entryDx=0;entryDy=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="280" y="269.5" as="sourcePoint" />
+            <mxPoint x="220" y="269.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="1pwxeRT07SS3hVZtsmd_-21" edge="1" parent="1" style="shape=flexArrow;endArrow=classic;html=1;rounded=0;width=9;endSize=11;entryX=0.5;entryY=0;entryDx=0;entryDy=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="159.5" y="300" as="sourcePoint" />
+            <mxPoint x="159.5" y="360" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="1pwxeRT07SS3hVZtsmd_-22" edge="1" parent="1" style="shape=flexArrow;endArrow=classic;html=1;rounded=0;width=9;endSize=11;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="220" y="149.5" as="sourcePoint" />
+            <mxPoint x="280" y="150" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,5 +1,6 @@
 #include "MenuRequestHandler.h"
 #include "RequestHandlerFactory.h"
+#include <iostream>
 
 MenuRequestHandler::MenuRequestHandler(const LoggedUser& user, RequestHandlerFactory& handlerFactory) : m_user(user), m_handlerFactory(handlerFactory)
 {        
@@ -12,7 +13,11 @@ bool MenuRequestHandler::isRequestRelevant(const RequestInfo& info) const
 
 RequestResult MenuRequestHandler::handleRequest(const RequestInfo& info)
 {
-    switch (info.id)
+    int codeInt = static_cast<int>(static_cast<unsigned char>(info.buffer[0]));
+
+    std::cout << "code" << codeInt << std::endl;
+
+    switch (codeInt)
     {
     case SIGNOUT_REQ:
         return signout(info);
@@ -36,7 +41,7 @@ RequestResult MenuRequestHandler::handleRequest(const RequestInfo& info)
         return createRoom(info);
 
     default:
-        return RequestResult{ std::vector<unsigned char>(), this };
+        return RequestResult{ std::vector<unsigned char>(), nullptr };
     }
 }
 
@@ -149,6 +154,8 @@ RequestResult MenuRequestHandler::createRoom(const RequestInfo& info)
     unsigned int numOfQuestionsInGame = request.questionCount;
     unsigned int timePerQuestion = request.questionTimeout;
     unsigned int isActive = 0;
+
+    std::cout << "1" << std::endl;
 
     RoomData roomData{roomId, roomName, maxPlayers, numOfQuestionsInGame, timePerQuestion, isActive};
 

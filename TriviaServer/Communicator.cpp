@@ -1,4 +1,5 @@
 #include "Communicator.h"
+#include <iostream>
 
 unsigned char currentId;
 
@@ -102,14 +103,25 @@ void Communicator::handleNewClient(SOCKET soc)
 			currentId++; // Increment the id
 			reqInfo.id = currentId;
 
+			std::cout << "request code: " << code << std::endl;
+
 			if(code != ERROR_CODE && code != LOGOUT_CODE)
 			{
 				std::unique_lock<std::mutex> mapLock(m_clientsMapMutex);				
 				// Send the result to the user
+				std::cout << "handling request" << std::endl;
 				result = (m_clients.at(soc))->handleRequest(reqInfo);
 				mapLock.unlock();
 
 				responseStr = std::string((result.response).begin(), (result.response).end());
+
+				if (result.newHandler != nullptr)
+				{
+					std::lock_guard<std::mutex> mapLock(m_clientsMapMutex);
+
+					delete m_clients[soc];
+					m_clients[soc] = result.newHandler;
+				}
 
 				Helper::sendData(soc, responseStr);					
 			}

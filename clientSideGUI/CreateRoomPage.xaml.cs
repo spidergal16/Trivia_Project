@@ -54,6 +54,7 @@ namespace clientSideGUI
 
         public void handleCreateRoomRequest(string buffer)
         {
+            MessageBox.Show(buffer);
             var mainWindow = (MainWindow)Application.Current.MainWindow;
             
             NavigationService.Navigate(mainWindow.InRoomPage);

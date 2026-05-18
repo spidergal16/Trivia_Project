@@ -31,24 +31,24 @@ namespace clientSideGUI
 
     public class CreateRoomData
     {
-        public string RoomName { get; set; }
-        public int MaxPlayers { get; set; }
-        public int QuestionsAmount { get; set; }
-        public int QuestionsAnswerTime { get; set; }
+        public string roomName { get; set; }
+        public int maxUsers { get; set; }
+        public int questionCount { get; set; }
+        public int questionTimeout { get; set; }
     }
 
     public class StatisticsResponse
     {
-        public int TotalGamesPlayed { get; set; }
-        public int CorrectAnswers { get; set; }
-        public int TotalAnswers { get; set; }
-        public int AvgAnswerTime { get; set; }
+        public int totalGamesPlayed { get; set; }
+        public int correctAnswers { get; set; }
+        public int totalAnswers { get; set; }
+        public int avgAnswerTime { get; set; }
     }
 
     public class HighScoreResponse
     {
         public int status { get; set; }
-        public List<string> Statistics { get; set; }
+        public List<string> statistics { get; set; }
     }
 
     public class RoomData
