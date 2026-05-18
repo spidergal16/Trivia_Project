@@ -17,9 +17,28 @@ namespace clientSideGUI
 {
     public partial class JoinRoom : Page
     {
+        private bool _keepRefresh;
+        private Communicator Communicator
+        {
+            get
+            {
+                return ((MainWindow)Application.Current.MainWindow).Communicator;
+            }
+        }
         public JoinRoom()
         {
             InitializeComponent();            
+        }
+
+        public void CreateRefreshingThread()
+        {
+            Thread refreshThread = new Thread(() => RefreshRoomsList());
+            refreshThread.Start();
+        }
+
+        public void setKeepRefresh(bool keepRefresh)
+        {
+            this._keepRefresh = keepRefresh;
         }
 
         private void JoinButton_Click(object sender, RoutedEventArgs e)
@@ -33,9 +52,19 @@ namespace clientSideGUI
 
         private void BackButton_Click(object sender, RoutedEventArgs e)
         {
+            this.setKeepRefresh(false);
             var mainWindow = (MainWindow)Application.Current.MainWindow;
 
             NavigationService.Navigate(mainWindow.MainMenuPage);
+        }
+
+        private void RefreshRoomsList()
+        {
+            while(_keepRefresh)
+            {
+                Communicator.CreateThreadForSend("", Constants.GET_ROOMS_CODE);
+                Thread.Sleep(3000);
+            }            
         }
     }
 }
