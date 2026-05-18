@@ -54,7 +54,7 @@ std::vector<unsigned char> Helper::getMessage(SOCKET sc, int* codeInput)
 	char* codeChar = getPartFromSocket(sc, 1);
 	int codeInt = static_cast<int>(static_cast<unsigned char>(codeChar[0]));
 
-	if (codeInt != LOGIN_CODE && codeInt != SIGNUP_CODE && codeInt != LOGOUT_CODE)
+	if ((codeInt < LOGIN_CODE || codeInt > LEAVE_ROOM_REQUEST) && codeInt != ERROR_CODE)
 	{
 		std::cout << codeInt << std::endl;
 		throw std::runtime_error("Invalid Code!");
