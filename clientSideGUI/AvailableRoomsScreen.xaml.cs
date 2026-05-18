@@ -51,7 +51,7 @@ namespace clientSideGUI
         public void CreateRefreshingThread()
         {
             Thread refreshThread = new Thread(() => RefreshRoomsList());
-            refreshThread.Start();
+            refreshThread.Start();            
         }
 
         public void setKeepRefresh(bool keepRefresh)
@@ -61,10 +61,15 @@ namespace clientSideGUI
 
         private void JoinButton_Click(object sender, RoutedEventArgs e)
         {
+            var mainWindow = (MainWindow)Application.Current.MainWindow;
+
             if (AvailableRoomsList.SelectedItem != null)
             {
+                this.setKeepRefresh(false);
+                mainWindow.InRoomPage.setKeepRefresh(true);
                 RoomData selectedRoom = (RoomData)AvailableRoomsList.SelectedItem;
                 MessageBox.Show(selectedRoom.name);
+                mainWindow.InRoomPage.CreateRefreshingThread();
             }
         }
 
