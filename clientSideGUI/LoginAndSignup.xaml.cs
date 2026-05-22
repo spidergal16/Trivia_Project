@@ -37,19 +37,16 @@ namespace clientSideGUI
         {
             string json = Serializer.SerializeLogin(loginUsernameInput.Text, loginPasswordInput.Text);
             Communicator.CreateThreadForSend(json, Constants.LOGIN_CODE);
-            MessageBox.Show(json);
         }
 
         private void SignupButton_Click(object sender, RoutedEventArgs e)
         {
             string json = Serializer.SerializeSignup(signupUsernameInput.Text, signupPasswordInput.Text, signupEmailInput.Text);
             Communicator.CreateThreadForSend(json, Constants.SIGNUP_CODE);
-            MessageBox.Show(json);
         }
         public void handleSignupResponse(string buffer)
         {
             SignupResponse response = Deserializer.HandleSignupResponse(buffer);
-            //MessageBox.Show(response.status);
         }
 
         public void handleLoginResponse(string buffer)
@@ -57,7 +54,6 @@ namespace clientSideGUI
             LoginResponse response = Deserializer.HandleLoginResponse(buffer);
             if(response.status == 1)
             {
-                MessageBox.Show("success");
                 var mainWindow = (MainWindow)Application.Current.MainWindow;
                 NavigationService.Navigate(mainWindow.MainMenuPage);
             }

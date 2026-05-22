@@ -15,9 +15,14 @@ namespace clientSideGUI
             SignupResponse response = JsonSerializer.Deserialize<SignupResponse>(buffer);
             return response;
         }
+        public static LogoutResponse HandleLogoutResponse(string buffer)
+        {
+            LogoutResponse response = JsonSerializer.Deserialize<LogoutResponse>(buffer);
+            return response;
+        }
+
         public static LoginResponse HandleLoginResponse(string buffer)
         {
-            MessageBox.Show(buffer);
             LoginResponse response = JsonSerializer.Deserialize<LoginResponse>(buffer);
             return response;
         }
@@ -31,6 +36,12 @@ namespace clientSideGUI
         public static HighScoreResponse HandleHighScoreResponse(string buffer)
         {
             HighScoreResponse response = JsonSerializer.Deserialize<HighScoreResponse>(buffer);
+            return response;
+        }
+
+        public static GetRoomsResponse HandleGetRoomsResponse(string buffer)
+        {
+            GetRoomsResponse response = JsonSerializer.Deserialize<GetRoomsResponse>(buffer);
             return response;
         }
     }

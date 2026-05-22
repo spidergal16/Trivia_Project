@@ -107,7 +107,7 @@ void Communicator::handleNewClient(SOCKET soc)
 
 			std::cout << "2" << std::endl;
 
-			if(code != ERROR_CODE && code != LOGOUT_CODE)
+			if(code != ERROR_CODE)
 			{
 				std::unique_lock<std::mutex> mapLock(m_clientsMapMutex);				
 				// Send the result to the user
@@ -123,6 +123,8 @@ void Communicator::handleNewClient(SOCKET soc)
 				mapLock.unlock();
 
 				responseStr = std::string((result.response).begin(), (result.response).end());
+
+				std::cout << "sending: " << responseStr << std::endl;
 
 				Helper::sendData(soc, responseStr);					
 			}

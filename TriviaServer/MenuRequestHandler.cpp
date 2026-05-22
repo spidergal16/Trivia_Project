@@ -18,7 +18,7 @@ RequestResult MenuRequestHandler::handleRequest(const RequestInfo& info)
     switch (codeInt)
     {
         case LOGOUT_CODE:
-            return signout(info);
+            return logout(info);
 
         case GET_ROOMS_CODE:
             return getRooms(info);
@@ -46,16 +46,16 @@ RequestResult MenuRequestHandler::handleRequest(const RequestInfo& info)
     }
 }
 
-RequestResult MenuRequestHandler::signout(const RequestInfo& reqInfo)
+RequestResult MenuRequestHandler::logout(const RequestInfo& reqInfo)
 {
-    LeaveRoomResponse response;
+    LogoutResponse response;
     response.status = 1;
 
     Buffer responseBuffer = JsonResponsePacketSerializer::serializeResponse(response);
 
     RequestResult reqResult;
     reqResult.response = responseBuffer;
-    reqResult.newHandler = nullptr;
+    reqResult.newHandler = m_handlerFactory.createLoginRequestHandler();
 
     return reqResult;
 }

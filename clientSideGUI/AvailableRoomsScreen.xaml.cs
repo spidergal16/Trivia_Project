@@ -22,6 +22,25 @@ namespace clientSideGUI
             InitializeComponent();            
         }
 
+        public void handleGetRoomsResponse(string buffer)
+        {
+            GetRoomsResponse response = Deserializer.HandleGetRoomsResponse(buffer);
+
+            Application.Current.Dispatcher.Invoke(() =>
+            {
+                AvailableRoomsList.Items.Clear();
+
+                foreach (RoomData room in response.rooms)
+                {
+                    if (room.isActive == 0)
+                    {
+                        AvailableRoomsList.Items.Add(room.name);
+                        MessageBox.Show(room.name);
+                    }
+                }
+            });
+        }
+
         private void JoinButton_Click(object sender, RoutedEventArgs e)
         {
             if (AvailableRoomsList.SelectedItem != null)

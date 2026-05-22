@@ -10,7 +10,6 @@ std::vector<std::string> StatisticsManager::getHighScore()
 {
 	std::vector<std::string> highScorePLayers;
 	highScorePLayers.push_back("spider gal");
-	highScorePLayers.push_back("eba2402");
 	return highScorePLayers;
 }
 
@@ -20,6 +19,8 @@ std::vector<std::string> StatisticsManager::getUserStatistics(std::string userna
 
 	std::cout << "Getting user statistics for user: " << username << std::endl;
 
+	int aver = this->m_database->getPlayerAverageAnswerTime(username);
+	std::cout << "average time: " << aver << std::endl;
 	std::string AverageTime = "average answer time:" + std::to_string(this->m_database->getPlayerAverageAnswerTime(username));
 	std::cout << "average time: " << AverageTime << std::endl;
 	std::string NumOfCorrectAnswers = "correct answers:" + std::to_string(this->m_database->getNumOfCorrectAnswers(username));

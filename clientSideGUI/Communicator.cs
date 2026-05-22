@@ -108,11 +108,11 @@ namespace clientSideGUI
                         break;
 
                     case Constants.LOGOUT_CODE:
-
+                        mainWindow.MainMenuPage.handleLogoutResponse(responseContentStr);
                         break;
 
                     case Constants.GET_ROOMS_CODE:
-                        
+                        mainWindow.JoinRoomPage.handleGetRoomsResponse(responseContentStr);
                         break;
 
                     case Constants.GET_PLAYERS_IN_ROOM_CODE:
@@ -132,6 +132,7 @@ namespace clientSideGUI
                         break;
 
                     default:
+                        MessageBox.Show("invalid code: " + responseCodeInteger);
                         break;
                 }
             });

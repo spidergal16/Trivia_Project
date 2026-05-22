@@ -6,6 +6,22 @@ using System.Threading.Tasks;
 
 namespace clientSideGUI
 {
+    public class RoomData
+    {
+        public uint id { get; set; }
+        public string name { get; set; }
+        public uint maxPlayers { get; set; }
+        public uint numOfQuestionsInGame { get; set; }
+        public uint timePerQuestion { get; set; }
+        public uint isActive { get; set; }
+    }
+
+    public class GetRoomsResponse
+    {
+        public uint status { get; set; }
+        public List<RoomData> rooms { get; set; }
+    }
+
     public class LoginData
     {
         public string username { get; set; }
@@ -20,6 +36,11 @@ namespace clientSideGUI
     }
 
     public class SignupResponse
+    {
+        public int status { get; set; }
+    }
+
+    public class LogoutResponse
     {
         public int status { get; set; }
     }
@@ -47,15 +68,5 @@ namespace clientSideGUI
     {
         public int status { get; set; }
         public List<string> Statistics { get; set; }
-    }
-
-    public class RoomData
-    {
-        public int id { get; set; }
-        public string name { get; set; }
-        public int maxPlayers { get; set; }
-        public int numOfQuestionsInGame { get; set; }
-        public int timePerQuestion { get; set; }
-        public int isActive { get; set; }
     }
 }

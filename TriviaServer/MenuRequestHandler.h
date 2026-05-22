@@ -17,7 +17,7 @@ public:
     RequestResult handleRequest(const RequestInfo& info) override;
 
 private:
-    RequestResult signout(const RequestInfo& info);
+    RequestResult logout(const RequestInfo& info);
     RequestResult getRooms(const RequestInfo& info);
     RequestResult getPlayersInRoom(const RequestInfo& info);
     RequestResult getPersonalStats(const RequestInfo& info);

@@ -41,6 +41,7 @@ namespace clientSideGUI
 
         private void JoinRoomButton_Click(object sender, RoutedEventArgs e)
         {
+            Communicator.CreateThreadForSend("", Constants.GET_ROOMS_CODE);
             var mainWindow = (MainWindow)Application.Current.MainWindow;
             
             NavigationService.Navigate(mainWindow.JoinRoomPage);
@@ -52,6 +53,26 @@ namespace clientSideGUI
             
             NavigationService.Navigate(mainWindow.StatisticsPage);
         }
+        private void LogoutButton_Click(object sender, RoutedEventArgs e)
+        {
+            Communicator.CreateThreadForSend("", Constants.LOGOUT_CODE);
+        }
+
+        public void handleLogoutResponse(string buffer)
+        {
+            LogoutResponse response = Deserializer.HandleLogoutResponse(buffer);
+
+            if (response.status == 1)
+            {
+                var mainWindow = (MainWindow)Application.Current.MainWindow;
+                NavigationService.Navigate(mainWindow.LoginAndSignupPage);
+            }
+            else
+            {
+                MessageBox.Show("failed");
+            }
+        }
+
         private void ExitButton_Click(object sender, RoutedEventArgs e)
         {
             Application.Current.Shutdown();
