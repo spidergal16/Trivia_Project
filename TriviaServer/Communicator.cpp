@@ -92,6 +92,9 @@ void Communicator::handleNewClient(SOCKET soc)
 			RequestResult result;
 			std::string responseStr;						
 			std::vector<unsigned char> message = Helper::getMessage(soc, &code);
+
+			std::cout << "1" << std::endl;
+
 			time_t receivalTime;
 			time(&receivalTime);
 
@@ -102,11 +105,21 @@ void Communicator::handleNewClient(SOCKET soc)
 			currentId++; // Increment the id
 			reqInfo.id = currentId;
 
+			std::cout << "2" << std::endl;
+
 			if(code != ERROR_CODE && code != LOGOUT_CODE)
 			{
 				std::unique_lock<std::mutex> mapLock(m_clientsMapMutex);				
 				// Send the result to the user
+				std::cout << "3" << std::endl;
 				result = (m_clients.at(soc))->handleRequest(reqInfo);
+				std::cout << "4" << std::endl;
+
+				if(result.newHandler != nullptr)
+				{
+					m_clients.at(soc) = result.newHandler;
+				}
+
 				mapLock.unlock();
 
 				responseStr = std::string((result.response).begin(), (result.response).end());
@@ -117,11 +130,11 @@ void Communicator::handleNewClient(SOCKET soc)
 						
 		} while (code != SIGNOUT_REQ);
 
-		this->m_clients.erase(soc);		
+		this->m_clients.erase(soc);	
 	}
 	
 	catch (const std::exception& e)
 	{
-		std::cerr << "An error occured: " << e.what() << std::endl;
+		std::cerr << "An error occurred: " << e.what() << std::endl;
 	}
 }

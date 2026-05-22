@@ -1,5 +1,6 @@
 #include "MenuRequestHandler.h"
 #include "RequestHandlerFactory.h"
+#include <iostream>
 
 MenuRequestHandler::MenuRequestHandler(const LoggedUser& user, RequestHandlerFactory& handlerFactory) : m_user(user), m_handlerFactory(handlerFactory)
 {        
@@ -7,36 +8,41 @@ MenuRequestHandler::MenuRequestHandler(const LoggedUser& user, RequestHandlerFac
 
 bool MenuRequestHandler::isRequestRelevant(const RequestInfo& info) const
 {
-	return (info.id >= SIGNOUT_REQ && info.id <= CREATE_ROOM_CODE);
+	return (info.id >= LOGOUT_CODE && info.id <= CREATE_ROOM_CODE);
 }
 
 RequestResult MenuRequestHandler::handleRequest(const RequestInfo& info)
 {
-    switch (info.id)
+    int codeInt = static_cast<int>(static_cast<unsigned char>(info.buffer[0]));
+    std::cout << "handling menu request with code: " << codeInt << std::endl;
+    switch (codeInt)
     {
-    case SIGNOUT_REQ:
-        return signout(info);
+        case LOGOUT_CODE:
+            return signout(info);
 
-    case GET_ROOMS_CODE:
-        return getRooms(info);
+        case GET_ROOMS_CODE:
+            return getRooms(info);
 
-    case GET_PLAYERS_IN_ROOM_CODE:
-        return getPlayersInRoom(info);
+        case GET_PLAYERS_IN_ROOM_CODE:
+            return getPlayersInRoom(info);
 
-    case GET_PERSONAL_STATS_CODE:
-        return getPersonalStats(info);
+        case GET_PERSONAL_STATS_CODE:
+            return getPersonalStats(info);
 
-    case GET_HIGH_SCORE_CODE:
-        return getHighScore(info);
+        case GET_HIGH_SCORE_CODE:
+            return getHighScore(info);
 
-    case JOIN_ROOM_CODE:
-        return joinRoom(info);
+        case JOIN_ROOM_CODE:
+            return joinRoom(info);
 
-    case CREATE_ROOM_CODE:
-        return createRoom(info);
+        case CREATE_ROOM_CODE:
+            return createRoom(info);
 
-    default:
-        return RequestResult{ std::vector<unsigned char>(), this };
+        default:
+        {
+            std::cout << "invalid code: " << info.id << std::endl;
+            return RequestResult{ std::vector<unsigned char>(), this };
+        }
     }
 }
 
@@ -91,16 +97,22 @@ RequestResult MenuRequestHandler::getPlayersInRoom(const RequestInfo& reqInfo)
 
 RequestResult MenuRequestHandler::getPersonalStats(const RequestInfo& info)
 {
-    vector<std::string> stats;//get personal score from statistics manager
+	std::cout << "3.1" << std::endl;
+    vector<std::string> stats = m_handlerFactory.getStatisticsManager().getUserStatistics(m_user.getUsername());//get personal score from statistics manager
+    std::cout << "3.2" << std::endl;
     getPersonalStatsResponse response;
     response.statistics = stats;
     response.status = 1;
+
+    std::cout << "build getPersonalStatsResponse" << std::endl;
 
     Buffer responseBuffer = JsonResponsePacketSerializer::serializeResponse(response);
 
     RequestResult reqResult;
     reqResult.response = responseBuffer;
     reqResult.newHandler = nullptr;
+
+	std::cout << "built getPersonalStatsResponse" << std::endl;
 
     return reqResult;
 }
@@ -141,6 +153,7 @@ RequestResult MenuRequestHandler::joinRoom(const RequestInfo& info)
 
 RequestResult MenuRequestHandler::createRoom(const RequestInfo& info)
 {
+	std::cout << "Creating room..." << std::endl;
     CreateRoomRequest request = JsonRequestPacketDeserializer::deserializeCreateRoomRequest(info.buffer);
 
 	unsigned int roomId = 0;//should get the next available room id from the database

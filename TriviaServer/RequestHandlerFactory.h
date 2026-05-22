@@ -5,6 +5,7 @@
 #include "RoomManager.h"
 #include "MenuRequestHandler.h"
 #include "StatisticsManager.h"
+#include "LoggedUser.h"
 
 class RequestHandlerFactory
 {
