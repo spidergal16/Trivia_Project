@@ -13,6 +13,16 @@ void to_json(json& j, const RoomData& room)
     };
 }
 
+void to_json(json& j, const PlayerResults& results)
+{
+    j = json{
+        {"username", results.username},
+        {"correctAnswerCount", results.correctAnswerCount},
+        {"wrongAnswerCount", results.wrongAnswerCount},
+        {"averageAnswerTime", results.averageAnswerTime},
+    };
+}
+
 void JsonResponsePacketSerializer::buildBuffer(Buffer& buffer, const Byte& msgCode, const json& j)
 {
     buffer.push_back(msgCode);
@@ -153,6 +163,50 @@ Buffer JsonResponsePacketSerializer::serializeResponse(LeaveRoomResponse respons
 {
     Buffer buffer;
     Byte msgCode = static_cast<Byte>(LEAVE_ROOM_CODE);
+    json j = json{ {"status", response.status} };
+
+    buildBuffer(buffer, msgCode, j);
+
+    return buffer;
+}
+
+Buffer JsonResponsePacketSerializer::serializeResponse(GetGameResultsResponse response)
+{
+    Buffer buffer;
+    Byte msgCode = static_cast<Byte>(GET_GAME_RESULTS_CODE);
+    json j = json{ {"status", response.status}, {"results", response.results}};
+
+    buildBuffer(buffer, msgCode, j);
+
+    return buffer;
+}
+
+Buffer JsonResponsePacketSerializer::serializeResponse(SubmitAnswerResponse response)
+{
+    Buffer buffer;
+    Byte msgCode = static_cast<Byte>(SUBMIT_ANSWER_CODE);
+    json j = json{ {"status", response.status}, {"correctAnswerId", response.correctAnswerId} };
+
+    buildBuffer(buffer, msgCode, j);
+
+    return buffer;
+}
+
+Buffer JsonResponsePacketSerializer::serializeResponse(GetQuestionResponse response)
+{
+    Buffer buffer;
+    Byte msgCode = static_cast<Byte>(GET_QUESTION_CODE);
+    json j = json{ {"status", response.status}, {"question", response.question}, {"answers", response.answers}};
+
+    buildBuffer(buffer, msgCode, j);
+
+    return buffer;
+}
+
+Buffer JsonResponsePacketSerializer::serializeResponse(LeaveGameResponse response)
+{
+    Buffer buffer;
+    Byte msgCode = static_cast<Byte>(LEAVE_GAME_CODE);
     json j = json{ {"status", response.status} };
 
     buildBuffer(buffer, msgCode, j);
