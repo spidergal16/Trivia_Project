@@ -1,0 +1,33 @@
+#include "RequestHandlerFactory.h"
+#include "LoginRequestHandler.h"
+
+RequestHandlerFactory::RequestHandlerFactory() : m_loginManager(LoginManager(nullptr)), m_database(nullptr), m_StatisticsManager(StatisticsManager(nullptr))
+{
+}
+
+RequestHandlerFactory::RequestHandlerFactory(IDatabase* database) : m_loginManager(LoginManager(database)), m_StatisticsManager(StatisticsManager(database))
+{
+    m_database = database;
+}
+
+LoginRequestHandler* RequestHandlerFactory::createLoginRequestHandler()
+{
+    LoginRequestHandler* loginHandler = new LoginRequestHandler(this->m_loginManager, *this);
+
+    return loginHandler;
+}
+
+LoginManager& RequestHandlerFactory::getLoginManager()
+{
+    return m_loginManager;
+}
+
+MenuRequestHandler* RequestHandlerFactory::createMenuRequestHandler(LoggedUser user)
+{
+    return new MenuRequestHandler(user, *this);
+}
+
+RoomManager& RequestHandlerFactory::getRoomManager()
+{
+    return this->m_roomManager;
+}
