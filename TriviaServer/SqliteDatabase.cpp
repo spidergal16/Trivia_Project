@@ -326,7 +326,7 @@ float SqliteDatabase::getPlayerAverageAnswerTime(const std::string& username) co
 	float averageTime = 0;
 	int execRes = 0;
 
-	int userId = this->getUserId(username);
+	int userId = this->getUserId(username);	
 
 	// Querry to get average time
 	std::string getAverageTimeQuery = "SELECT AVERAGE_TIME FROM STATISTICS WHERE USER_ID = ?1 LIMIT 1;";
@@ -353,7 +353,7 @@ float SqliteDatabase::getPlayerAverageAnswerTime(const std::string& username) co
 	else if (execRes == SQLITE_DONE)
 	{
 		sqlite3_finalize(getAvgTime);
-		throw std::runtime_error("Error: User not found!");
+		throw std::runtime_error("Error: User statistics not found!");
 	}
 
 	else
@@ -552,11 +552,7 @@ int SqliteDatabase::getUserId(const std::string& username) const
 {
 	int id = 0;
 
-	if (!this->doesUserExist(username))
-	{
-		throw std::runtime_error("User doesn't exist!");
-	}
-
+	std::cout << "Username to check: " << username << std::endl;
 	std::string getUserIdQuerry = "SELECT ID FROM USERS WHERE USERNAME = ?1 LIMIT 1;";
 	sqlite3_stmt* getIdStmt = nullptr;
 
