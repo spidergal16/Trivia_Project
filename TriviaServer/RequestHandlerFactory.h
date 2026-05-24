@@ -5,6 +5,7 @@
 #include "RoomManager.h"
 #include "MenuRequestHandler.h"
 #include "StatisticsManager.h"
+#include "LoggedUser.h"
 
 class RequestHandlerFactory
 {
@@ -23,5 +24,4 @@ public:
 	MenuRequestHandler* createMenuRequestHandler(LoggedUser user);
 	StatisticsManager& getStatisticsManager();
 	RoomManager& getRoomManager();
-
 };

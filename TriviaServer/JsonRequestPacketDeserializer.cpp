@@ -2,7 +2,7 @@
 
 #include "nlohmann/json.hpp"
 
-JsonRequestPacketDeserializer::LoginRequest JsonRequestPacketDeserializer::deserializeLoginRequest(const std::vector<unsigned char>& buffer)
+LoginRequest JsonRequestPacketDeserializer::deserializeLoginRequest(const std::vector<unsigned char>& buffer)
 {    
     nlohmann::json jsonInfo;
     to_json(jsonInfo, buffer);
@@ -15,7 +15,7 @@ JsonRequestPacketDeserializer::LoginRequest JsonRequestPacketDeserializer::deser
     return loginInfo;
 }
 
-SignUpRequest JsonRequestPacketDeserializer::deserializeSignUpRequest(std::vector<unsigned char> buffer)
+SignUpRequest JsonRequestPacketDeserializer::deserializeSignUpRequest(const std::vector<unsigned char>& buffer)
 {
     nlohmann::json jsonInfo;
     to_json(jsonInfo, buffer);
@@ -29,7 +29,7 @@ SignUpRequest JsonRequestPacketDeserializer::deserializeSignUpRequest(std::vecto
     return signUpInfo;
 }
 
-GetPlayersInRoomRequest JsonRequestPacketDeserializer::deserializeGetPlayersRequest(std::vector<unsigned char> buffer)
+GetPlayersInRoomRequest JsonRequestPacketDeserializer::deserializeGetPlayersRequest(const std::vector<unsigned char>& buffer)
 {
     nlohmann::json jsonInfo;
     to_json(jsonInfo, buffer);
@@ -41,7 +41,7 @@ GetPlayersInRoomRequest JsonRequestPacketDeserializer::deserializeGetPlayersRequ
     return getPlayersInfo;
 }
 
-JoinRoomRequest JsonRequestPacketDeserializer::deserializeJoinRoomRequest(std::vector<unsigned char> buffer)
+JoinRoomRequest JsonRequestPacketDeserializer::deserializeJoinRoomRequest(const std::vector<unsigned char>& buffer)
 {
     nlohmann::json jsonInfo;
     to_json(jsonInfo, buffer);
@@ -53,7 +53,7 @@ JoinRoomRequest JsonRequestPacketDeserializer::deserializeJoinRoomRequest(std::v
     return joinRoomInfo;
 }
 
-CreateRoomRequest JsonRequestPacketDeserializer::deserializeCreateRoomRequest(std::vector<unsigned char> buffer)
+CreateRoomRequest JsonRequestPacketDeserializer::deserializeCreateRoomRequest(const std::vector<unsigned char>& buffer)
 {
     nlohmann::json jsonInfo;
     to_json(jsonInfo, buffer);
@@ -68,7 +68,7 @@ CreateRoomRequest JsonRequestPacketDeserializer::deserializeCreateRoomRequest(st
     return createRoomInfo;
 }
 
-SubmitAnswerRequest JsonRequestPacketDeserializer::deserializeSubmitAnswerRequest(std::vector<unsigned char> buffer)
+SubmitAnswerRequest JsonRequestPacketDeserializer::deserializeSubmitAnswerRequest(const std::vector<unsigned char>& buffer)
 {
     nlohmann::json jsonInfo;
     to_json(jsonInfo, buffer);

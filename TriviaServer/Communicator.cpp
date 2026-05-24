@@ -68,7 +68,10 @@ void Communicator::bindAndListen()
 	LoginRequestHandler* loginHandler = this->m_handlerFactory.createLoginRequestHandler();
 
 	std::pair<SOCKET, LoginRequestHandler*> newClientHandler(client_socket, loginHandler);
-	m_clients.emplace(newClientHandler);
+	{
+		std::lock_guard<std::mutex> mapLock(m_clientsMapMutex);
+		m_clients.emplace(newClientHandler);
+	}	
 
 	std::cout << "Client accepted. Server and client can speak" << std::endl;
 	// the function that handle the conversation with the client
@@ -80,44 +83,60 @@ void Communicator::bindAndListen()
 void Communicator::handleNewClient(SOCKET soc)
 {
 	try
-	{
+	{		
 		int code = 0;
-		std::vector<unsigned char> message = Helper::getMessage(soc, &code);
-		time_t receivalTime;
-		time(&receivalTime);
 
-		// Create the request's info
-		RequestInfo reqInfo;
-		reqInfo.buffer = message;
-		reqInfo.receivalTime = receivalTime;
-		currentId++; // Increment the id
-		reqInfo.id = currentId;
-
-		// Handle login requests
-		if (code == LOGIN_CODE)
+		do
 		{
-			// Send the result to the user
-			RequestResult result = (m_clients.at(soc))->handleRequest(reqInfo);
+			code = 0;
+			RequestResult result;
+			std::string responseStr;						
+			std::vector<unsigned char> message = Helper::getMessage(soc, &code);
 
-			std::string responseStr((result.response).begin(), (result.response).end());
+			std::cout << "1" << std::endl;
 
-			Helper::sendData(soc, responseStr);
-		}
+			time_t receivalTime;
+			time(&receivalTime);
 
-		// Handle sign up requests
-		else if (code == SIGNUP_CODE)
-		{
-			// Send the result to the user
-			RequestResult result = (m_clients.at(soc))->handleRequest(reqInfo);
+			// Create the request's info
+			RequestInfo reqInfo;
+			reqInfo.buffer = message;
+			reqInfo.receivalTime = receivalTime;
+			currentId++; // Increment the id
+			reqInfo.id = currentId;
 
-			std::string responseStr((result.response).begin(), (result.response).end());
+			std::cout << "2" << std::endl;
 
-			Helper::sendData(soc, responseStr);
-		}
+			if(code != ERROR_CODE)
+			{
+				std::unique_lock<std::mutex> mapLock(m_clientsMapMutex);				
+				// Send the result to the user
+				std::cout << "3" << std::endl;
+				result = (m_clients.at(soc))->handleRequest(reqInfo);
+				std::cout << "4" << std::endl;
+
+				if(result.newHandler != nullptr)
+				{
+					m_clients.at(soc) = result.newHandler;
+				}
+
+				mapLock.unlock();
+
+				responseStr = std::string((result.response).begin(), (result.response).end());
+
+				std::cout << "sending: " << responseStr << std::endl;
+
+				Helper::sendData(soc, responseStr);					
+			}
+
+						
+		} while (code != SIGNOUT_REQ);
+
+		this->m_clients.erase(soc);	
 	}
 	
 	catch (const std::exception& e)
 	{
-		std::cerr << "An error occured: " << e.what() << std::endl;
+		std::cerr << "An error occurred: " << e.what() << std::endl;
 	}
 }

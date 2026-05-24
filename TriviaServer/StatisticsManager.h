@@ -2,6 +2,7 @@
 #include <string>
 #include <vector>
 #include "IDatabase.h"
+#include "SqliteDatabase.h"
 
 class StatisticsManager
 {

@@ -2,16 +2,7 @@
 #include <string>
 #include <vector>
 #include "LoggedUser.h"
-
-typedef struct RoomData
-{
-	unsigned int id;
-	std::string name;
-	unsigned int maxPlayers;
-	unsigned int numOfQuestionsInGame;
-	unsigned int timePerQuestion;
-	unsigned int isActive;
-} RoomData;
+#include "Structs.h"
 
 class Room
 {
@@ -22,6 +13,7 @@ public:
 	void removeUser(LoggedUser user);
 	std::vector<string> getAllUsers();
 	unsigned int isActive();
+	RoomData getMetadata();
 
 private:
 	RoomData m_metadata;

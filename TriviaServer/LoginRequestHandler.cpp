@@ -2,6 +2,7 @@
 #include "RequestHandlerFactory.h"
 #include "JsonRequestPacketDeserializer.h"
 #include "JsonResponsePacketSerializer.h"
+#include <iostream>
 
 LoginManager::LoginManager(IDatabase* database)
 {
@@ -25,14 +26,15 @@ bool LoginRequestHandler::isRequestRelevant(const RequestInfo& reqInfo) const
     return true;
 }
 
-RequestResult LoginRequestHandler::handleRequest(RequestInfo& reqInfo)
-{
+RequestResult LoginRequestHandler::handleRequest(const RequestInfo& reqInfo)
+{   
     if (reqInfo.buffer.empty())
     {
         throw std::runtime_error("Buffer is empty!");
     }
 
     int codeInt = static_cast<int>(static_cast<unsigned char>(reqInfo.buffer[0]));
+    std::cout << "handling login request with code: " << codeInt << std::endl;
 
     if (codeInt == LOGIN_CODE)
     {
@@ -50,7 +52,7 @@ RequestResult LoginRequestHandler::handleRequest(RequestInfo& reqInfo)
     }
 }
 
-RequestResult LoginRequestHandler::login(RequestInfo& reqInfo)
+RequestResult LoginRequestHandler::login(const RequestInfo& reqInfo)
 {
     LoginRequest logRequest = JsonRequestPacketDeserializer::deserializeLoginRequest(reqInfo.buffer);
 
@@ -63,12 +65,14 @@ RequestResult LoginRequestHandler::login(RequestInfo& reqInfo)
 
     RequestResult reqResult;
     reqResult.response = responseBuffer;
-    reqResult.newHandler = nullptr;
+    reqResult.newHandler = m_handlerFactory.createMenuRequestHandler(LoggedUser(logRequest.username));
+
+    std::cout << "switched to menuRequestHandler" << std::endl;
 
     return reqResult;
 }
 
-IRequestHandler::RequestResult LoginRequestHandler::signup(const RequestInfo& reqInfo)
+RequestResult LoginRequestHandler::signup(const RequestInfo& reqInfo)
 {
     SignUpRequest signUpRequest = JsonRequestPacketDeserializer::deserializeSignUpRequest(reqInfo.buffer);
 

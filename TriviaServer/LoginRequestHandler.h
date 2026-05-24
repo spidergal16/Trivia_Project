@@ -2,7 +2,8 @@
 #include "IRequestHandler.h"
 #include "LoginManager.h"
 #include "Structs.h"
-#include "RequestHandlerFactory.h"
+
+class RequestHandlerFactory;
 
 class LoginRequestHandler : public IRequestHandler
 {

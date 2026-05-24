@@ -1,0 +1,72 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace clientSideGUI
+{
+    public class RoomData
+    {
+        public uint id { get; set; }
+        public string name { get; set; }
+        public uint maxPlayers { get; set; }
+        public uint numOfQuestionsInGame { get; set; }
+        public uint timePerQuestion { get; set; }
+        public uint isActive { get; set; }
+    }
+
+    public class GetRoomsResponse
+    {
+        public uint status { get; set; }
+        public List<RoomData> rooms { get; set; }
+    }
+
+    public class LoginData
+    {
+        public string username { get; set; }
+        public string password { get; set; }
+    }
+
+    public class SignupData
+    {
+        public string username { get; set; }
+        public string password { get; set; }
+        public string email { get; set; }
+    }
+
+    public class SignupResponse
+    {
+        public int status { get; set; }
+    }
+
+    public class LogoutResponse
+    {
+        public int status { get; set; }
+    }
+
+    public class LoginResponse
+    {
+        public int status { get; set; }
+    };
+
+    public class CreateRoomData
+    {
+        public string roomName { get; set; }
+        public int maxUsers { get; set; }
+        public int questionCount { get; set; }
+        public int questionTimeout { get; set; }
+    }
+
+    public class StatisticsResponse
+    {
+        public int status { get; set; }
+        public List<string> statistics { get; set; } = new();
+    }
+
+    public class HighScoreResponse
+    {
+        public int status { get; set; }
+        public List<string> Statistics { get; set; }
+    }
+}

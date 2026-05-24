@@ -40,3 +40,8 @@ unsigned int Room::isActive()
 {
     return this->m_metadata.isActive;
 }
+
+RoomData Room::getMetadata()
+{
+    return this->m_metadata;
+}

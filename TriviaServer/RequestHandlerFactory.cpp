@@ -27,6 +27,11 @@ MenuRequestHandler* RequestHandlerFactory::createMenuRequestHandler(LoggedUser u
     return new MenuRequestHandler(user, *this);
 }
 
+StatisticsManager& RequestHandlerFactory::getStatisticsManager()
+{
+	return this->m_StatisticsManager;
+}
+
 RoomManager& RequestHandlerFactory::getRoomManager()
 {
     return this->m_roomManager;
