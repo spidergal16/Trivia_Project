@@ -33,4 +33,5 @@ private:
 	sqlite3* db;
 
 	void addQuestionsAndAnswersToTable() const;	
+	int getUserId(const std::string& username) const;
 };
