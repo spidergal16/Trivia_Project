@@ -1,4 +1,5 @@
 #include "JsonResponsePacketSerializer.h"
+#include <iostream>
 
 void to_json(json& j, const RoomData& room)
 {
@@ -19,6 +20,7 @@ void JsonResponsePacketSerializer::buildBuffer(Buffer& buffer, const Byte& msgCo
     int length = 0;
 
     std::string jsonStr = j.dump();//convert the json object to string
+	std::cout << "json string: " << jsonStr << std::endl;
     length = jsonStr.size();//get the length of the msg
 
     //we need to insert length to the buffer but length is an int and not unsigned char so we need to seperate that int into
@@ -92,7 +94,7 @@ Buffer JsonResponsePacketSerializer::serializeResponse(GetRoomsResponse response
     return buffer;
 }
 
-Buffer JsonResponsePacketSerializer::serializerResponse(GetPlayersInRoomResponse response)
+Buffer JsonResponsePacketSerializer::serializeResponse(GetPlayersInRoomResponse response)
 {
     Buffer buffer;
     Byte msgCode = static_cast<Byte>(GET_PLAYERS_IN_ROOM_CODE);
@@ -130,6 +132,28 @@ Buffer JsonResponsePacketSerializer::serializeResponse(getHighScoreResponse resp
     Buffer buffer;
     Byte msgCode = static_cast<Byte>(GET_HIGH_SCORE_CODE);
     json j = json{ {"status", response.status}, {"statistics", response.statistics} };
+
+    buildBuffer(buffer, msgCode, j);
+
+    return buffer;
+}
+
+Buffer JsonResponsePacketSerializer::serializeResponse(getPersonalStatsResponse response)
+{
+    Buffer buffer;
+    Byte msgCode = static_cast<Byte>(GET_PERSONAL_STATS_CODE);
+    json j = json{ {"status", response.status}, {"statistics", response.statistics} };
+
+    buildBuffer(buffer, msgCode, j);
+
+    return buffer;
+}
+
+Buffer JsonResponsePacketSerializer::serializeResponse(LeaveRoomResponse response)
+{
+    Buffer buffer;
+    Byte msgCode = static_cast<Byte>(LEAVE_ROOM_CODE);
+    json j = json{ {"status", response.status} };
 
     buildBuffer(buffer, msgCode, j);
 
