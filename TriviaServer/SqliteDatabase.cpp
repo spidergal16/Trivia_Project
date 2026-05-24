@@ -91,6 +91,7 @@ bool SqliteDatabase::doesUserExist(const std::string& username) const
 	// Prepare the statement
 	if (sqlite3_prepare_v2(db, findUserStr.c_str(), -1, &findUser, nullptr) != SQLITE_OK)
 	{
+		sqlite3_finalize(findUser);
 		std::cerr << "Error preparing the statement!" << std::endl;
 		return false;
 	}
@@ -100,6 +101,7 @@ bool SqliteDatabase::doesUserExist(const std::string& username) const
 
 	if (bindRes != SQLITE_OK)
 	{
+		sqlite3_finalize(findUser);
 		std::cerr << "Failed to bind!" << std::endl;
 		return false;
 	}
@@ -113,6 +115,7 @@ bool SqliteDatabase::doesUserExist(const std::string& username) const
 
 	else if (execRes != SQLITE_DONE)
 	{
+		sqlite3_finalize(findUser);
 		std::cerr << "Failed to execute!" << std::endl;
 		return false;
 	}
