@@ -108,11 +108,12 @@ void Communicator::handleNewClient(SOCKET soc)
 
 			std::cout << "2" << std::endl;
 
-			if(code != ERROR_CODE)
+			if (code != ERROR_CODE)
 			{
-				std::unique_lock<std::mutex> mapLock(m_clientsMapMutex);				
+				std::unique_lock<std::mutex> mapLock(m_clientsMapMutex);
 				// Send the result to the user
 				std::cout << "3" << std::endl;
+			}
 
 			std::cout << "request code: " << code << std::endl;
 
