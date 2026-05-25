@@ -5,7 +5,7 @@
 #include "Structs.h"
 #include "LoggedUser.h"
 
-class Question
+class Game
 {
 public:
 	Question& getQuestionForUser(std::string Username);
