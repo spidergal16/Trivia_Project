@@ -32,5 +32,5 @@ private:
 	RequestHandlerFactory& m_handlerFactory;
 
 	void bindAndListen();
-	void handleNewClient(SOCKET soc);	
+	void handleNewClient(SOCKET soc);
 };

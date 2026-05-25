@@ -1,4 +1,5 @@
 #include "Communicator.h"
+#include <iostream>
 
 unsigned char currentId;
 
@@ -112,6 +113,14 @@ void Communicator::handleNewClient(SOCKET soc)
 				std::unique_lock<std::mutex> mapLock(m_clientsMapMutex);				
 				// Send the result to the user
 				std::cout << "3" << std::endl;
+
+			std::cout << "request code: " << code << std::endl;
+
+			if(code != ERROR_CODE && code != LOGOUT_CODE)
+			{
+				std::unique_lock<std::mutex> mapLock(m_clientsMapMutex);				
+				// Send the result to the user
+				std::cout << "handling request" << std::endl;
 				result = (m_clients.at(soc))->handleRequest(reqInfo);
 				std::cout << "4" << std::endl;
 
@@ -125,6 +134,14 @@ void Communicator::handleNewClient(SOCKET soc)
 				responseStr = std::string((result.response).begin(), (result.response).end());
 
 				std::cout << "sending: " << responseStr << std::endl;
+
+				if (result.newHandler != nullptr)
+				{
+					std::lock_guard<std::mutex> mapLock(m_clientsMapMutex);
+
+					delete m_clients[soc];
+					m_clients[soc] = result.newHandler;
+				}
 
 				Helper::sendData(soc, responseStr);					
 			}

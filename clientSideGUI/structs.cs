@@ -67,6 +67,6 @@ namespace clientSideGUI
     public class HighScoreResponse
     {
         public int status { get; set; }
-        public List<string> Statistics { get; set; }
+        public List<string> statistics { get; set; }
     }
 }

@@ -15,6 +15,9 @@ RequestResult MenuRequestHandler::handleRequest(const RequestInfo& info)
 {
     int codeInt = static_cast<int>(static_cast<unsigned char>(info.buffer[0]));
     std::cout << "handling menu request with code: " << codeInt << std::endl;
+
+    std::cout << "code" << codeInt << std::endl;
+
     switch (codeInt)
     {
         case LOGOUT_CODE:
@@ -39,10 +42,7 @@ RequestResult MenuRequestHandler::handleRequest(const RequestInfo& info)
             return createRoom(info);
 
         default:
-        {
-            std::cout << "invalid code: " << info.id << std::endl;
-            return RequestResult{ std::vector<unsigned char>(), this };
-        }
+            return RequestResult{ std::vector<unsigned char>(), nullptr };
     }
 }
 
@@ -162,6 +162,8 @@ RequestResult MenuRequestHandler::createRoom(const RequestInfo& info)
     unsigned int numOfQuestionsInGame = request.questionCount;
     unsigned int timePerQuestion = request.questionTimeout;
     unsigned int isActive = 0;
+
+    std::cout << "1" << std::endl;
 
     RoomData roomData{roomId, roomName, maxPlayers, numOfQuestionsInGame, timePerQuestion, isActive};
 

@@ -34,6 +34,7 @@ namespace clientSideGUI
         }
         private void SendData(String dataToSend, int code)
         {
+            MessageBox.Show(code.ToString());
             int responseCodeInteger = 0;
             string responseContentStr = "";
 

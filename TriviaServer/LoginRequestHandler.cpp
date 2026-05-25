@@ -69,6 +69,11 @@ RequestResult LoginRequestHandler::login(const RequestInfo& reqInfo)
 
     std::cout << "switched to menuRequestHandler" << std::endl;
 
+    if (status == 1)
+    {
+        reqResult.newHandler = m_handlerFactory.createMenuRequestHandler(LoggedUser(logRequest.username));
+    }
+    
     return reqResult;
 }
 

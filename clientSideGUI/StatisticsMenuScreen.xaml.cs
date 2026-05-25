@@ -57,7 +57,7 @@ namespace clientSideGUI
         public void handleHighScoreResponse(string buffer)
         {
             HighScoreResponse response = Deserializer.HandleHighScoreResponse(buffer);
-            MessageBox.Show(string.Join(Environment.NewLine, response.Statistics));
+            MessageBox.Show(string.Join(Environment.NewLine, response.statistics));
         }
     }
 }
