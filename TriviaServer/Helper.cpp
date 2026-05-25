@@ -17,7 +17,7 @@ int Helper::getMessageTypeCode(SOCKET sc)
 		return 0;
 
 	int res = std::atoi(s);
-	delete s;
+	delete[] s;
 	return  res;
 }
 
@@ -26,7 +26,11 @@ int Helper::getMessageTypeCode(SOCKET sc)
 int Helper::getIntPartFromSocket(SOCKET sc, int bytesNum)
 {
 	char* s = getPartFromSocket(sc, bytesNum, 0);
-	return atoi(s);
+	int result = atoi(s);
+
+	delete[] s;
+
+	return result;
 }
 
 // recieve data from socket according byteSize
@@ -35,6 +39,9 @@ string Helper::getStringPartFromSocket(SOCKET sc, int bytesNum)
 {
 	char* s = getPartFromSocket(sc, bytesNum, 0);
 	string res(s);
+
+	delete[] s;
+
 	return res;
 }
 
@@ -54,14 +61,16 @@ std::vector<unsigned char> Helper::getMessage(SOCKET sc, int* codeInput)
 	char* codeChar = getPartFromSocket(sc, 1);
 	int codeInt = static_cast<int>(static_cast<unsigned char>(codeChar[0]));
 
-	if (codeInt != LOGIN_CODE && codeInt != SIGNUP_CODE && codeInt != LOGOUT_CODE)
+	delete[] codeChar;
+
+	std::cout << "checking code: " << codeInt << std::endl;
+	if ((codeInt < LOGIN_CODE || codeInt > LEAVE_ROOM_REQUEST) && (codeInt != ERROR_CODE))
 	{
 		std::cout << codeInt << std::endl;
 		throw std::runtime_error("Invalid Code!");
 	}
 
 	*codeInput = codeInt;
-
 	char* lengthChar = getPartFromSocket(sc, 4);
 
 	int length = (static_cast<int>(static_cast<unsigned char>(lengthChar[0])) << 24) |
@@ -87,8 +96,16 @@ std::vector<unsigned char> Helper::getMessage(SOCKET sc, int* codeInput)
 		messageVector.push_back(messageDataChar[i]);
 	}
 
-	delete[] messageDataChar;
+	std::cout << "0" << std::endl;
+	std::cout << "length = " << length << std::endl;
+
+	if (messageDataChar != nullptr)
+	{
+		delete[] messageDataChar;
+	}
 	
+	std::cout << "0.1" << std::endl;
+
 	return messageVector;
 }
 
@@ -115,26 +132,44 @@ char* Helper::getPartFromSocket(SOCKET sc, int bytesNum, int flags)
 {
 	if (bytesNum == 0)
 	{
-		return (char*)"";
+		char* empty = new char[1];
+		empty[0] = '\0';
+		return empty;
 	}
 
-	char* data = new char[bytesNum];
-	int res = recv(sc, data, bytesNum, flags);
+	char* data = new char[bytesNum + 1];
 
-	if (res == SOCKET_ERROR)
+	int totalReceived = 0;
+
+	while (totalReceived < bytesNum)
 	{
-		delete[] data;
-		std::string s = "Error while recieving from socket: ";
-		s += std::to_string(sc);
-		throw std::runtime_error(s.c_str());
+		int res = recv(
+			sc,
+			data + totalReceived,
+			bytesNum - totalReceived,
+			flags
+		);
+
+		if (res == SOCKET_ERROR)
+		{
+			delete[] data;
+
+			std::string s = "Error while receiving from socket: ";
+			s += std::to_string(sc);
+
+			throw std::runtime_error(s.c_str());
+		}
+		else if (res == 0)
+		{
+			delete[] data;
+			throw std::runtime_error("Client disconnected from the server.");
+		}
+
+		totalReceived += res;
 	}
 
-	else if (res == 0)
-	{
-		delete[] data;
-		throw std::runtime_error("Client disconnected from the server.");
-	}
-	
+	data[bytesNum] = '\0';
+
 	return data;
 }
 

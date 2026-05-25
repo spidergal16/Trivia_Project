@@ -14,6 +14,7 @@
 #include <iostream>
 #include <thread>
 #include <ctime>
+#include <mutex>
 #include "Structs.h"
 
 class Communicator
@@ -25,7 +26,8 @@ public:
 
 private:
 	SOCKET m_serverSocket;
-	std::map<SOCKET, IRequestHandler*> m_clients;
+	std::map<SOCKET, IRequestHandler*> m_clients;	
+	std::mutex m_clientsMapMutex;
 
 	RequestHandlerFactory& m_handlerFactory;
 
