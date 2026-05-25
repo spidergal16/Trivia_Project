@@ -2,6 +2,7 @@
 #include <string>
 #include <vector>
 #include <ctime>
+#include "Question.h"
 
 class IRequestHandler;
 
@@ -184,4 +185,12 @@ struct GetGameResultsResponse
 {
 	unsigned int status;
 	std::vector<PlayerResults> results;
+};
+
+struct GameData
+{
+	Question currentQuestion;
+	unsigned int correctAnswerCount;
+	unsigned int wrongAnswerCount;
+	unsigned int averangeAnswerTime;
 };
