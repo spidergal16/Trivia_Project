@@ -13,6 +13,8 @@ bool MenuRequestHandler::isRequestRelevant(const RequestInfo& info) const
 
 RequestResult MenuRequestHandler::handleRequest(const RequestInfo& info)
 {
+    std::cout << "check menu handler" << std::endl;
+
     int codeInt = static_cast<int>(static_cast<unsigned char>(info.buffer[0]));
     std::cout << "handling menu request with code: " << codeInt << std::endl;
 

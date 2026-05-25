@@ -53,7 +53,7 @@ namespace clientSideGUI
 
             var mainWindow = (MainWindow)Application.Current.MainWindow;
             mainWindow.InRoomPage.setKeepRefresh(true);
-            mainWindow.InRoomPage.CreateRefreshingThread();
+            //mainWindow.InRoomPage.CreateRefreshingThread();
         }
 
         public void handleCreateRoomRequest(string buffer)

@@ -28,6 +28,8 @@ bool LoginRequestHandler::isRequestRelevant(const RequestInfo& reqInfo) const
 
 RequestResult LoginRequestHandler::handleRequest(const RequestInfo& reqInfo)
 {   
+    std::cout << "check login handler" << std::endl;
+
     if (reqInfo.buffer.empty())
     {
         throw std::runtime_error("Buffer is empty!");
@@ -48,7 +50,7 @@ RequestResult LoginRequestHandler::handleRequest(const RequestInfo& reqInfo)
 
     else
     {
-        throw std::runtime_error("Invalid code!");
+        throw std::runtime_error("Invalid code!test");
     }
 }
 

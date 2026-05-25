@@ -70,7 +70,7 @@ namespace clientSideGUI
                 mainWindow.InRoomPage.setKeepRefresh(true);
                 RoomData selectedRoom = (RoomData)AvailableRoomsList.SelectedItem;
                 MessageBox.Show(selectedRoom.name);
-                mainWindow.InRoomPage.CreateRefreshingThread();
+                //mainWindow.InRoomPage.CreateRefreshingThread();
             }
         }
 
