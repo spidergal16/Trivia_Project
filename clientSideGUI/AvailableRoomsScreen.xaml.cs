@@ -47,6 +47,7 @@ namespace clientSideGUI
                     }
                 }
             });
+        }
 
         public void CreateRefreshingThread()
         {
