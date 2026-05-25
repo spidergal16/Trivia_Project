@@ -3,7 +3,8 @@
 #include "IRequestHandler.h"
 #include "RoomManager.h"
 #include "Room.h"
-#include "RequestHandlerFactory.h"
+
+class RequestHandlerFactory;
 
 class RoomMemberRequestHandler : public IRequestHandler
 {
