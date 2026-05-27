@@ -19,7 +19,7 @@ std::vector<std::string> StatisticsManager::getUserStatistics(std::string userna
 
 	std::cout << "Getting user statistics for user: " << username << std::endl;
 
-	int aver = this->m_database->getPlayerAverageAnswerTime(username);
+	float aver = this->m_database->getPlayerAverageAnswerTime(username);
 	std::cout << "average time: " << aver << std::endl;
 	std::string AverageTime = "average answer time:" + std::to_string(this->m_database->getPlayerAverageAnswerTime(username));
 	std::cout << "average time: " << AverageTime << std::endl;
