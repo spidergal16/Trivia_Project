@@ -354,7 +354,8 @@ float SqliteDatabase::getPlayerAverageAnswerTime(const std::string& username) co
 	else if (execRes == SQLITE_DONE)
 	{
 		sqlite3_finalize(getAvgTime);
-		throw std::runtime_error("Error: User statistics not found!");
+		std::cout << "Error: User statistics not found!" << std::endl;
+		return 0;
 	}
 
 	else
@@ -398,7 +399,8 @@ int SqliteDatabase::getNumOfCorrectAnswers(const std::string& username) const
 	else if (execRes == SQLITE_DONE)
 	{
 		sqlite3_finalize(getCorrectAnswers);
-		throw std::runtime_error("Error: User not found!");
+		std::cout << "Error: User statistics not found!" << std::endl;
+		return 0;
 	}
 
 	else
@@ -442,7 +444,8 @@ int SqliteDatabase::getNumOfTotalAnswers(const std::string& username) const
 	else if (execRes == SQLITE_DONE)
 	{
 		sqlite3_finalize(getAnswersNum);
-		throw std::runtime_error("Error: User not found!");
+		std::cout << "Error: User statistics not found!" << std::endl;
+		return 0;
 	}
 
 	else
@@ -486,7 +489,8 @@ int SqliteDatabase::getNumOfPlayerGames(const std::string& username) const
 	else if (execRes == SQLITE_DONE)
 	{
 		sqlite3_finalize(getGamesNum);
-		throw std::runtime_error("Error: User not found!");
+		std::cout << "Error: User statistics not found!" << std::endl;
+		return 0;
 	}
 
 	else
