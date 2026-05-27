@@ -17,7 +17,7 @@ namespace clientSideGUI
 {
     public partial class JoinRoom : Page
     {
-        private bool _keepRefresh;
+        //private bool _keepRefresh;
         private Communicator Communicator
         {
             get
@@ -49,16 +49,16 @@ namespace clientSideGUI
             });
         }
 
-        public void CreateRefreshingThread()
-        {
-            Thread refreshThread = new Thread(() => RefreshRoomsList());
-            refreshThread.Start();            
-        }
+        //public void CreateRefreshingThread()
+        //{
+        //    Thread refreshThread = new Thread(() => RefreshRoomsList());
+        //    refreshThread.Start();            
+        //}
 
-        public void setKeepRefresh(bool keepRefresh)
-        {
-            this._keepRefresh = keepRefresh;
-        }
+        //public void setKeepRefresh(bool keepRefresh)
+        //{
+        //    this._keepRefresh = keepRefresh;
+        //}
 
         private void JoinButton_Click(object sender, RoutedEventArgs e)
         {
@@ -66,8 +66,8 @@ namespace clientSideGUI
 
             if (AvailableRoomsList.SelectedItem != null)
             {
-                this.setKeepRefresh(false);
-                mainWindow.InRoomPage.setKeepRefresh(true);
+                //this.setKeepRefresh(false);
+                //mainWindow.InRoomPage.setKeepRefresh(true);
                 RoomData selectedRoom = (RoomData)AvailableRoomsList.SelectedItem;
                 MessageBox.Show(selectedRoom.name);
                 //mainWindow.InRoomPage.CreateRefreshingThread();
@@ -76,19 +76,19 @@ namespace clientSideGUI
 
         private void BackButton_Click(object sender, RoutedEventArgs e)
         {
-            this.setKeepRefresh(false);
+            //this.setKeepRefresh(false);
             var mainWindow = (MainWindow)Application.Current.MainWindow;
 
             NavigationService.Navigate(mainWindow.MainMenuPage);
         }
 
-        private void RefreshRoomsList()
-        {
-            while(_keepRefresh)
-            {
-                Communicator.CreateThreadForSend("", Constants.GET_ROOMS_CODE);
-                Thread.Sleep(3000);
-            }            
-        }
+        //private void RefreshRoomsList()
+        //{
+        //    while(_keepRefresh)
+        //    {
+        //        Communicator.CreateThreadForSend("", Constants.GET_ROOMS_CODE);
+        //        Thread.Sleep(3000);
+        //    }            
+        //}
     }
 }

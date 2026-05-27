@@ -20,7 +20,7 @@ namespace clientSideGUI
     /// </summary>
     public partial class InRoomScreen : Page
     {
-        private bool _keepRefresh;
+        //private bool _keepRefresh;
         
         public InRoomScreen()
         {
@@ -28,16 +28,16 @@ namespace clientSideGUI
         }
 		private void BackButton_Click(object sender, RoutedEventArgs e)
 		{
-            this.setKeepRefresh(false);
+            //this.setKeepRefresh(false);
             var mainWindow = (MainWindow)Application.Current.MainWindow;
 
 			NavigationService.Navigate(mainWindow.MainMenuPage);            
 		}
 
-        public void setKeepRefresh(bool keepRefresh)
-        {
-            this._keepRefresh = keepRefresh;
-        }
+        //public void setKeepRefresh(bool keepRefresh)
+        //{
+        //    this._keepRefresh = keepRefresh;
+        //}
 
         //public void CreateRefreshingThread()
         //{

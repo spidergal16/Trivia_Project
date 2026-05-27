@@ -45,8 +45,8 @@ namespace clientSideGUI
             var mainWindow = (MainWindow)Application.Current.MainWindow;
             
             NavigationService.Navigate(mainWindow.JoinRoomPage);
-            mainWindow.JoinRoomPage.setKeepRefresh(true);
-            mainWindow.JoinRoomPage.CreateRefreshingThread();
+            //mainWindow.JoinRoomPage.setKeepRefresh(true);
+            //mainWindow.JoinRoomPage.CreateRefreshingThread();
         }
 
         private void StatisticsButton_Click(object sender, RoutedEventArgs e)

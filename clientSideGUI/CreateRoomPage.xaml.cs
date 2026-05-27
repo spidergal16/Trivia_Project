@@ -52,7 +52,7 @@ namespace clientSideGUI
             MessageBox.Show(json);
 
             var mainWindow = (MainWindow)Application.Current.MainWindow;
-            mainWindow.InRoomPage.setKeepRefresh(true);
+            //mainWindow.InRoomPage.setKeepRefresh(true);
             //mainWindow.InRoomPage.CreateRefreshingThread();
         }
 
