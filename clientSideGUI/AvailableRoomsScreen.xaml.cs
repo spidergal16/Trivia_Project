@@ -67,7 +67,11 @@ namespace clientSideGUI
         {
             if (AvailableRoomsList.SelectedItem != null)
             {
+                var mainWindow = (MainWindow)Application.Current.MainWindow;
+
                 RoomData roomData = (RoomData)AvailableRoomsList.SelectedItem;
+
+                mainWindow.InRoomPage.setRoomId(roomData.id);
 
                 string json = Serializer.SerializeJoinRoom(roomData.id);
                 Communicator.CreateThreadForSend(json, Constants.JOIN_ROOM_CODE);                
@@ -86,6 +90,8 @@ namespace clientSideGUI
             var mainWindow = (MainWindow)Application.Current.MainWindow;
 
             NavigationService.Navigate(mainWindow.InRoomPage);
+            mainWindow.InRoomPage.setKeepRefresh(true);
+            mainWindow.InRoomPage.CreateRefreshingThread();
         }
 
         private void RefreshRoomsList()
