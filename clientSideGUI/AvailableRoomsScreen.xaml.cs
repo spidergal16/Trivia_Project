@@ -33,6 +33,7 @@ namespace clientSideGUI
         public void CreateRefreshingThread()
         {
             Thread refreshThread = new Thread(() => RefreshRoomsList());
+            refreshThread.IsBackground = true;
             refreshThread.Start();
         }
 
@@ -91,6 +92,11 @@ namespace clientSideGUI
         {
             while (_keepRefresh)
             {
+                if(Application.Current == null ||  Application.Current.Dispatcher.HasShutdownStarted)
+                {
+                    break;
+                }
+
                 Application.Current.Dispatcher.Invoke(() =>
                 {
                     Communicator.CreateThreadForSend("", Constants.GET_ROOMS_CODE);
