@@ -17,6 +17,7 @@ namespace clientSideGUI
 {
     public partial class JoinRoom : Page
     {
+        private bool _keepRefresh;
         private Communicator Communicator
         {
             get
@@ -28,6 +29,18 @@ namespace clientSideGUI
         {            
             InitializeComponent();            
         }
+
+        public void CreateRefreshingThread()
+        {
+            Thread refreshThread = new Thread(() => RefreshRoomsList());
+            refreshThread.Start();
+        }
+
+        public void setKeepRefresh(bool keepRefresh)
+        {
+            this._keepRefresh = keepRefresh;
+        }
+
 
         public void handleGetRoomsResponse(string buffer)
         {            
@@ -73,5 +86,20 @@ namespace clientSideGUI
 
             NavigationService.Navigate(mainWindow.InRoomPage);
         }
+
+        private void RefreshRoomsList()
+        {
+            while (_keepRefresh)
+            {
+                Application.Current.Dispatcher.Invoke(() =>
+                {
+                    Communicator.CreateThreadForSend("", Constants.GET_ROOMS_CODE);
+                    
+                });
+
+                Thread.Sleep(3000);
+            }
+        }
+
     }
 }
