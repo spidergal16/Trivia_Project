@@ -120,7 +120,7 @@ Buffer JsonResponsePacketSerializer::serializeResponse(CreateRoomResponse respon
 {
     Buffer buffer;
     Byte msgCode = static_cast<Byte>(CREATE_ROOM_CODE);
-    json j = json{ {"status", response.status} };
+    json j = json{ {"status", response.status}, {"roomId", response.roomId} };
 
     buildBuffer(buffer, msgCode, j);
 

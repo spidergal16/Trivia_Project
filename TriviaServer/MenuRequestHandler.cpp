@@ -173,6 +173,7 @@ RequestResult MenuRequestHandler::createRoom(const RequestInfo& info)
 
     CreateRoomResponse response;
     response.status = 1;
+    response.roomId = roomId;
 
     Buffer responseBuffer = JsonResponsePacketSerializer::serializeResponse(response);
 

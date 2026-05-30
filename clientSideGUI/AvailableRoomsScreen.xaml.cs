@@ -17,6 +17,7 @@ namespace clientSideGUI
 {
     public partial class JoinRoom : Page
     {
+        private bool _keepRefresh;
         private Communicator Communicator
         {
             get
@@ -28,6 +29,19 @@ namespace clientSideGUI
         {            
             InitializeComponent();            
         }
+
+        public void CreateRefreshingThread()
+        {
+            Thread refreshThread = new Thread(() => RefreshRoomsList());
+            refreshThread.IsBackground = true;
+            refreshThread.Start();
+        }
+
+        public void setKeepRefresh(bool keepRefresh)
+        {
+            this._keepRefresh = keepRefresh;
+        }
+
 
         public void handleGetRoomsResponse(string buffer)
         {            
@@ -53,7 +67,11 @@ namespace clientSideGUI
         {
             if (AvailableRoomsList.SelectedItem != null)
             {
+                var mainWindow = (MainWindow)Application.Current.MainWindow;
+
                 RoomData roomData = (RoomData)AvailableRoomsList.SelectedItem;
+
+                mainWindow.InRoomPage.setRoomId(roomData.id);
 
                 string json = Serializer.SerializeJoinRoom(roomData.id);
                 Communicator.CreateThreadForSend(json, Constants.JOIN_ROOM_CODE);                
@@ -72,6 +90,28 @@ namespace clientSideGUI
             var mainWindow = (MainWindow)Application.Current.MainWindow;
 
             NavigationService.Navigate(mainWindow.InRoomPage);
+            mainWindow.InRoomPage.setKeepRefresh(true);
+            mainWindow.InRoomPage.CreateRefreshingThread();
         }
+
+        private void RefreshRoomsList()
+        {
+            while (_keepRefresh)
+            {
+                if(Application.Current == null ||  Application.Current.Dispatcher.HasShutdownStarted)
+                {
+                    break;
+                }
+
+                Application.Current.Dispatcher.Invoke(() =>
+                {
+                    Communicator.CreateThreadForSend("", Constants.GET_ROOMS_CODE);
+                    
+                });
+
+                Thread.Sleep(3000);
+            }
+        }
+
     }
 }

@@ -116,7 +116,7 @@ namespace clientSideGUI
                         break;
 
                     case Constants.GET_PLAYERS_IN_ROOM_CODE:
-
+                        mainWindow.InRoomPage.handleGetPlayersResponse(responseContentStr);
                         break;
 
                     case Constants.JOIN_ROOM_CODE:
