@@ -2,6 +2,8 @@
 #include "RequestHandlerFactory.h"
 #include <iostream>
 
+unsigned int MenuRequestHandler::roomId = 0;
+
 MenuRequestHandler::MenuRequestHandler(const LoggedUser& user, RequestHandlerFactory& handlerFactory) : m_user(user), m_handlerFactory(handlerFactory)
 {        
 }
@@ -63,6 +65,8 @@ RequestResult MenuRequestHandler::logout(const RequestInfo& reqInfo)
 RequestResult MenuRequestHandler::getRooms(const RequestInfo& info)
 {
     std::vector<RoomData> rooms = this->m_handlerFactory.getRoomManager().getRoomsData();
+
+    std::cout << "num of rooms: " << rooms.size() << std::endl;
 
     GetRoomsResponse response;
     response.rooms = rooms;
@@ -156,7 +160,7 @@ RequestResult MenuRequestHandler::createRoom(const RequestInfo& info)
 	std::cout << "Creating room..." << std::endl;
     CreateRoomRequest request = JsonRequestPacketDeserializer::deserializeCreateRoomRequest(info.buffer);
 
-	unsigned int roomId = 0;//should get the next available room id from the database
+    roomId++;
     std::string roomName = request.roomName;
     unsigned int maxPlayers = request.maxUsers;
     unsigned int numOfQuestionsInGame = request.questionCount;

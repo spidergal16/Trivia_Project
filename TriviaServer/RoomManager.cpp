@@ -1,7 +1,9 @@
 #include "RoomManager.h"
+#include <iostream>
 
 void RoomManager::createRoom(LoggedUser user, RoomData data)
 {
+	std::cout << "room id: " << data.id << std::endl;
 	Room room(user, data);
 	this->m_rooms.insert({ data.id, room });
 }
