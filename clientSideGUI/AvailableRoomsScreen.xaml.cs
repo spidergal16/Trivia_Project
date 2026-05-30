@@ -25,12 +25,13 @@ namespace clientSideGUI
             }
         }
         public JoinRoom()
-        {
+        {            
             InitializeComponent();            
         }
 
         public void handleGetRoomsResponse(string buffer)
         {
+            AvailableRoomsList.DisplayMemberPath = "DisplayText";
             GetRoomsResponse response = Deserializer.HandleGetRoomsResponse(buffer);
 
             Application.Current.Dispatcher.Invoke(() =>
@@ -41,8 +42,7 @@ namespace clientSideGUI
                 {
                     if (room.isActive == 0)
                     {
-                        AvailableRoomsList.Items.Add(room.name);
-                        AvailableRoomsList.Items.Add(room.id);
+                        AvailableRoomsList.Items.Add(room);
                         MessageBox.Show(room.name);
                     }
                 }
@@ -53,9 +53,9 @@ namespace clientSideGUI
         {
             if (AvailableRoomsList.SelectedItem != null)
             {
-                uint roomId = (uint)AvailableRoomsList.SelectedItem;
+                RoomData roomData = (RoomData)AvailableRoomsList.SelectedItem;
 
-                string json = Serializer.SerializeJoinRoom(roomId);
+                string json = Serializer.SerializeJoinRoom(roomData.id);
                 Communicator.CreateThreadForSend(json, Constants.JOIN_ROOM_CODE);
                 MessageBox.Show(json);
             }

@@ -14,6 +14,8 @@ namespace clientSideGUI
         public uint numOfQuestionsInGame { get; set; }
         public uint timePerQuestion { get; set; }
         public uint isActive { get; set; }
+
+        public string DisplayText => $"{name} (roomId: {id})";
     }
 
     public class GetRoomsResponse
