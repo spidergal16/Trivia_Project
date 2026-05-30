@@ -17,6 +17,13 @@ namespace clientSideGUI
 {
     public partial class JoinRoom : Page
     {
+        private Communicator Communicator
+        {
+            get
+            {
+                return ((MainWindow)Application.Current.MainWindow).Communicator;
+            }
+        }
         public JoinRoom()
         {
             InitializeComponent();            
@@ -35,6 +42,7 @@ namespace clientSideGUI
                     if (room.isActive == 0)
                     {
                         AvailableRoomsList.Items.Add(room.name);
+                        AvailableRoomsList.Items.Add(room.id);
                         MessageBox.Show(room.name);
                     }
                 }
@@ -45,8 +53,11 @@ namespace clientSideGUI
         {
             if (AvailableRoomsList.SelectedItem != null)
             {
-                RoomData selectedRoom = (RoomData)AvailableRoomsList.SelectedItem;
-                MessageBox.Show(selectedRoom.name);
+                uint roomId = (uint)AvailableRoomsList.SelectedItem;
+
+                string json = Serializer.SerializeJoinRoom(roomId);
+                Communicator.CreateThreadForSend(json, Constants.JOIN_ROOM_CODE);
+                MessageBox.Show(json);
             }
         }
 
@@ -55,6 +66,13 @@ namespace clientSideGUI
             var mainWindow = (MainWindow)Application.Current.MainWindow;
 
             NavigationService.Navigate(mainWindow.MainMenuPage);
+        }
+
+        public void handleJoinRoomRequest(string buffer)
+        {
+            var mainWindow = (MainWindow)Application.Current.MainWindow;
+
+            NavigationService.Navigate(mainWindow.InRoomPage);
         }
     }
 }

@@ -69,4 +69,9 @@ namespace clientSideGUI
         public int status { get; set; }
         public List<string> Statistics { get; set; }
     }
+
+    public class JoinRoomRequest
+    {
+        public uint roomId { get; set; }
+    }
 }

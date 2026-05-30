@@ -120,7 +120,7 @@ namespace clientSideGUI
                         break;
 
                     case Constants.JOIN_ROOM_CODE:
-                        
+                        mainWindow.JoinRoomPage.handleJoinRoomRequest(responseContentStr);
                         break;
 
                     case Constants.CREATE_ROOM_CODE:
