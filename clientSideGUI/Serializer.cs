@@ -57,5 +57,15 @@ namespace clientSideGUI
 
             return JsonSerializer.Serialize(data);
         }
+
+        public static string SerializeGetPlayersInRoom(uint roomId)
+        {
+            GetPlayersInRoomRequest data = new GetPlayersInRoomRequest
+            {
+                roomId = roomId
+            };
+
+            return JsonSerializer.Serialize(data);
+        }
     }
 }

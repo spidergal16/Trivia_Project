@@ -44,5 +44,17 @@ namespace clientSideGUI
             GetRoomsResponse response = JsonSerializer.Deserialize<GetRoomsResponse>(buffer);
             return response;
         }
+
+        public static GetPlayersInRoomResponse HandleGetPlayersInRoomResponse(string buffer)
+        {
+            GetPlayersInRoomResponse response = JsonSerializer.Deserialize<GetPlayersInRoomResponse>(buffer);
+            return response;
+        }
+
+        public static CreateRoomResponse HandleCreateRoomResponse(string buffer)
+        {
+            CreateRoomResponse response = JsonSerializer.Deserialize<CreateRoomResponse>(buffer);
+            return response;
+        }
     }
 }

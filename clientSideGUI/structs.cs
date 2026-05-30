@@ -16,7 +16,7 @@ namespace clientSideGUI
         public uint isActive { get; set; }
 
         public string DisplayText => $"{name} (roomId: {id})";
-    }
+    }    
 
     public class GetRoomsResponse
     {
@@ -50,7 +50,14 @@ namespace clientSideGUI
     public class LoginResponse
     {
         public int status { get; set; }
-    };
+    }
+
+    public class CreateRoomResponse
+    {
+        public uint status { get; set; }
+        public uint roomId { get; set; }
+    }
+
 
     public class CreateRoomData
     {
@@ -75,5 +82,15 @@ namespace clientSideGUI
     public class JoinRoomRequest
     {
         public uint roomId { get; set; }
+    }
+
+    public class GetPlayersInRoomRequest
+    {
+        public uint roomId { get; set; }
+    }
+
+    public class GetPlayersInRoomResponse
+    {
+        public List<string> room { get; set; }
     }
 }
