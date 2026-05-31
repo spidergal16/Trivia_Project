@@ -141,7 +141,8 @@ RequestResult MenuRequestHandler::joinRoom(const RequestInfo& info)
 {
     JoinRoomRequest request = JsonRequestPacketDeserializer::deserializeJoinRoomRequest(info.buffer);
 
-	this->m_handlerFactory.getRoomManager().getRoom(request.roomId).addUser(this->m_user);
+	Room& room = this->m_handlerFactory.getRoomManager().getRoom(request.roomId);
+	room.addUser(this->m_user);
 
     JoinRoomResponse response;
     response.status = 1;
@@ -150,7 +151,7 @@ RequestResult MenuRequestHandler::joinRoom(const RequestInfo& info)
 
     RequestResult reqResult;
     reqResult.response = responseBuffer;
-    reqResult.newHandler = nullptr;
+    reqResult.newHandler = m_handlerFactory.createRoomMemberRequestHandler(this->m_user, room);
 
     return reqResult;
 }
@@ -170,6 +171,7 @@ RequestResult MenuRequestHandler::createRoom(const RequestInfo& info)
     RoomData roomData{roomId, roomName, maxPlayers, numOfQuestionsInGame, timePerQuestion, isActive};
 
 	this->m_handlerFactory.getRoomManager().createRoom(this->m_user, roomData);
+    Room& room = this->m_handlerFactory.getRoomManager().getRoom(roomId);
 
     CreateRoomResponse response;
     response.status = 1;
@@ -179,7 +181,7 @@ RequestResult MenuRequestHandler::createRoom(const RequestInfo& info)
 
     RequestResult reqResult;
     reqResult.response = responseBuffer;
-    reqResult.newHandler = nullptr;
+    reqResult.newHandler = m_handlerFactory.createRoomAdminRequestHandler(m_user, room);
 
     return reqResult;
 }

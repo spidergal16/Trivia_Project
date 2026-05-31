@@ -92,6 +92,7 @@ namespace clientSideGUI
             NavigationService.Navigate(mainWindow.InRoomPage);
             mainWindow.InRoomPage.setKeepRefresh(true);
             mainWindow.InRoomPage.CreateRefreshingThread();
+            mainWindow.InRoomPage.setIsAdmin(false);
         }
 
         private void RefreshRoomsList()

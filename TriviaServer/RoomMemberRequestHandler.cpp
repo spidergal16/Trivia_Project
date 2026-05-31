@@ -19,7 +19,7 @@ RequestResult RoomMemberRequestHandler::leaveRoom(const RequestInfo& reqInfo)
     else
     {
         response.status = 0;
-        result.newHandler = nullptr;
+        result.newHandler = m_handleFactory.createMenuRequestHandler(m_user);
     }
     
     // Return the result
@@ -68,7 +68,9 @@ RequestResult RoomMemberRequestHandler::handleRequest(const RequestInfo& reqInfo
         throw std::runtime_error("Buffer is empty!");
     }
 
-    switch (reqInfo.id)
+    int codeInt = static_cast<int>(static_cast<unsigned char>(reqInfo.buffer[0]));
+
+    switch (codeInt)
     {
     case LEAVE_ROOM_CODE:
         return leaveRoom(reqInfo);        

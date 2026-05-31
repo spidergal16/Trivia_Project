@@ -22,6 +22,7 @@ namespace clientSideGUI
     {
         private uint _roomId;
         private bool _keepRefresh;
+        private bool IsAdmin = false;
         private Communicator Communicator
         {
             get
@@ -37,10 +38,41 @@ namespace clientSideGUI
 		{
             _keepRefresh = false;
 
-			var mainWindow = (MainWindow)Application.Current.MainWindow;
-
-			NavigationService.Navigate(mainWindow.MainMenuPage);
+            if (IsAdmin)
+            {
+                Communicator.CreateThreadForSend("", Constants.CLOSE_ROOM_REQUEST);
+            }
+            else
+            {
+                Communicator.CreateThreadForSend("", Constants.LEAVE_ROOM_CODE);
+            }
 		}
+
+        private void leaveRoom(uint status)
+        {
+            if (status == 1)
+            {
+                var mainWindow = (MainWindow)Application.Current.MainWindow;
+                NavigationService.Navigate(mainWindow.MainMenuPage);
+            }
+            else
+            {
+                MessageBox.Show("Failed to leave room");
+            }
+        }
+
+        public void handleLeaveRoomResponse(string buffer)
+        {
+            LeaveRoomResponse response = Deserializer.HandleLeaveRoomResponse(buffer);
+            leaveRoom(response.status);
+        }
+
+        public void handleCloseRoomResponse(string buffer)
+        {
+            CloseRoomResponse response = Deserializer.HandleCloseRoomResponse(buffer);
+            MessageBox.Show("status " + response.status);
+            leaveRoom(response.status);
+        }
 
         public void handleGetPlayersResponse(string buffer)
         {
@@ -52,6 +84,24 @@ namespace clientSideGUI
 
                 foreach (string player in response.room)
                 {                    
+                    if (player != null)
+                    {
+                        ConnectedPlayersList.Items.Add(player);
+                    }
+                }
+            });
+        }
+
+        public void handleGetRoomStateResponse(string buffer)
+        {
+            GetRoomStateResponse response = Deserializer.HandleGetRoomStateResponse(buffer);
+
+            Application.Current.Dispatcher.Invoke(() =>
+            {
+                ConnectedPlayersList.Items.Clear();
+
+                foreach (string player in response.players)
+                {
                     if (player != null)
                     {
                         ConnectedPlayersList.Items.Add(player);
@@ -88,12 +138,17 @@ namespace clientSideGUI
                 Application.Current.Dispatcher.Invoke(() =>
                 {
                     string json = Serializer.SerializeGetPlayersInRoom(_roomId);
-                    Communicator.CreateThreadForSend(json, Constants.GET_PLAYERS_IN_ROOM_CODE);
+                    Communicator.CreateThreadForSend(json, Constants.GET_ROOM_STATE_REQUEST);
 
                 });
 
                 Thread.Sleep(3000);
             }
+        }
+
+        public void setIsAdmin(bool isAdmin)
+        {
+            this.IsAdmin = isAdmin;
         }
     }
 }

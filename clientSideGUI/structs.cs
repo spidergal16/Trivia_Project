@@ -93,4 +93,23 @@ namespace clientSideGUI
     {
         public List<string> room { get; set; }
     }
+
+    public class CloseRoomResponse
+    {
+        public uint status;
+    };
+
+    public class LeaveRoomResponse
+    {
+        public uint status;
+    };
+
+    public class GetRoomStateResponse
+    {
+        public uint status { get; set; }
+        public bool hasGameBegun { get; set; }
+        public List<string> players { get; set; }
+        public uint questionsCount { get; set; }
+        public uint answerTimeout { get; set; }
+    }
 }

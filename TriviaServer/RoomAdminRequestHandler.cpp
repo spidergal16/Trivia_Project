@@ -1,6 +1,7 @@
 #include "RoomAdminRequestHandler.h"
 #include "RequestHandlerFactory.h"
 #include <algorithm>
+#include <iostream>
 
 RoomAdminRequestHandler::RoomAdminRequestHandler(const Room& room, const LoggedUser& user, RoomManager& manager, RequestHandlerFactory& factory) : m_roomManager(manager), m_handleFactory(factory), m_user(user)
 {
@@ -14,7 +15,9 @@ bool RoomAdminRequestHandler::isRequestRelevant(const RequestInfo& reqInfo) cons
 
 RequestResult RoomAdminRequestHandler::handleRequest(const RequestInfo& reqInfo)
 {
-    switch (reqInfo.id)
+    int codeInt = static_cast<int>(static_cast<unsigned char>(reqInfo.buffer[0]));
+    std::cout << "room admin handling code: " << codeInt << std::endl;
+    switch (codeInt)
     {
     case GET_ROOM_STATE_CODE:
         return this->getRoomState(reqInfo);

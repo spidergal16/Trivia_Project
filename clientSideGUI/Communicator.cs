@@ -131,6 +131,18 @@ namespace clientSideGUI
                         mainWindow.StatisticsPage.handleHighScoreResponse(responseContentStr);
                         break;
 
+                    case Constants.LEAVE_ROOM_CODE:
+                        mainWindow.InRoomPage.handleLeaveRoomResponse(responseContentStr);
+                        break;
+
+                    case Constants.CLOSE_ROOM_REQUEST:
+                        mainWindow.InRoomPage.handleCloseRoomResponse(responseContentStr);
+                        break;
+
+                    case Constants.GET_ROOM_STATE_REQUEST:
+                        mainWindow.InRoomPage.handleGetRoomStateResponse(responseContentStr);
+                        break;
+
                     default:
                         MessageBox.Show("invalid code: " + responseCodeInteger);
                         break;
