@@ -327,15 +327,15 @@ float SqliteDatabase::getPlayerAverageAnswerTime(const std::string& username) co
 	float averageTime = 0;
 	int execRes = 0;
 
-	int userId = this->getUserId(username);
+	int userId = this->getUserId(username);	
 
 	// Querry to get average time
 	std::string getAverageTimeQuery = "SELECT AVERAGE_TIME FROM STATISTICS WHERE USER_ID = ?1 LIMIT 1;";
-	sqlite3_stmt* getAvgTime;
+	sqlite3_stmt* getAvgTime;	
 
 	// Prepare the statement
 	if (sqlite3_prepare_v2(db, getAverageTimeQuery.c_str(), -1, &getAvgTime, nullptr) != SQLITE_OK)
-	{
+	{		
 		std::string error = "Error preparing the statement: ";
 		error += sqlite3_errmsg(db);
 		throw std::runtime_error(error);
@@ -589,8 +589,8 @@ std::vector<std::string> SqliteDatabase::getHighScores() const
 					usernameScores.emplace_back(username, score);
 				}
 			}
-		}
-	}
+		}	
+	}	
 
 	if (res != SQLITE_DONE)
 	{
@@ -609,7 +609,7 @@ std::vector<std::string> SqliteDatabase::getHighScores() const
 	for (auto it = usernameScores.begin(); it != usernameScores.end(); ++it)
 	{
 		usernames.emplace_back(it->first);
-	}
+	}	
 
 	return usernames;
 }
