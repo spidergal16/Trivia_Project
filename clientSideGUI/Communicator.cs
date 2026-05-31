@@ -116,11 +116,11 @@ namespace clientSideGUI
                         break;
 
                     case Constants.GET_PLAYERS_IN_ROOM_CODE:
-
+                        mainWindow.InRoomPage.handleGetPlayersResponse(responseContentStr);
                         break;
 
                     case Constants.JOIN_ROOM_CODE:
-                        
+                        mainWindow.JoinRoomPage.handleJoinRoomRequest(responseContentStr);
                         break;
 
                     case Constants.CREATE_ROOM_CODE:
@@ -129,6 +129,18 @@ namespace clientSideGUI
 
                     case Constants.GET_HIGH_SCORE_CODE:
                         mainWindow.StatisticsPage.handleHighScoreResponse(responseContentStr);
+                        break;
+
+                    case Constants.LEAVE_ROOM_CODE:
+                        mainWindow.InRoomPage.handleLeaveRoomResponse(responseContentStr);
+                        break;
+
+                    case Constants.CLOSE_ROOM_REQUEST:
+                        mainWindow.InRoomPage.handleCloseRoomResponse(responseContentStr);
+                        break;
+
+                    case Constants.GET_ROOM_STATE_REQUEST:
+                        mainWindow.InRoomPage.handleGetRoomStateResponse(responseContentStr);
                         break;
 
                     default:

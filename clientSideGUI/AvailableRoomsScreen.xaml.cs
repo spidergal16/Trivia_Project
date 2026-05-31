@@ -17,25 +17,47 @@ namespace clientSideGUI
 {
     public partial class JoinRoom : Page
     {
-        public JoinRoom()
+        private bool _keepRefresh;
+        private Communicator Communicator
         {
+            get
+            {
+                return ((MainWindow)Application.Current.MainWindow).Communicator;
+            }
+        }
+        public JoinRoom()
+        {            
             InitializeComponent();            
         }
 
-        public void handleGetRoomsResponse(string buffer)
+        public void CreateRefreshingThread()
         {
+            Thread refreshThread = new Thread(() => RefreshRoomsList());
+            refreshThread.IsBackground = true;
+            refreshThread.Start();
+        }
+
+        public void setKeepRefresh(bool keepRefresh)
+        {
+            this._keepRefresh = keepRefresh;
+        }
+
+
+        public void handleGetRoomsResponse(string buffer)
+        {            
             GetRoomsResponse response = Deserializer.HandleGetRoomsResponse(buffer);
 
             Application.Current.Dispatcher.Invoke(() =>
-            {
+            {                
                 AvailableRoomsList.Items.Clear();
+
+                AvailableRoomsList.DisplayMemberPath = "name";
 
                 foreach (RoomData room in response.rooms)
                 {
                     if (room.isActive == 0)
                     {
-                        AvailableRoomsList.Items.Add(room.name);
-                        MessageBox.Show(room.name);
+                        AvailableRoomsList.Items.Add(room);                        
                     }
                 }
             });
@@ -45,8 +67,14 @@ namespace clientSideGUI
         {
             if (AvailableRoomsList.SelectedItem != null)
             {
-                RoomData selectedRoom = (RoomData)AvailableRoomsList.SelectedItem;
-                MessageBox.Show(selectedRoom.name);
+                var mainWindow = (MainWindow)Application.Current.MainWindow;
+
+                RoomData roomData = (RoomData)AvailableRoomsList.SelectedItem;
+
+                mainWindow.InRoomPage.setRoomId(roomData.id);
+
+                string json = Serializer.SerializeJoinRoom(roomData.id);
+                Communicator.CreateThreadForSend(json, Constants.JOIN_ROOM_CODE);                
             }
         }
 
@@ -56,5 +84,35 @@ namespace clientSideGUI
 
             NavigationService.Navigate(mainWindow.MainMenuPage);
         }
+
+        public void handleJoinRoomRequest(string buffer)
+        {
+            var mainWindow = (MainWindow)Application.Current.MainWindow;
+
+            NavigationService.Navigate(mainWindow.InRoomPage);
+            mainWindow.InRoomPage.setKeepRefresh(true);
+            mainWindow.InRoomPage.CreateRefreshingThread();
+            mainWindow.InRoomPage.setIsAdmin(false);
+        }
+
+        private void RefreshRoomsList()
+        {
+            while (_keepRefresh)
+            {
+                if(Application.Current == null ||  Application.Current.Dispatcher.HasShutdownStarted)
+                {
+                    break;
+                }
+
+                Application.Current.Dispatcher.Invoke(() =>
+                {
+                    Communicator.CreateThreadForSend("", Constants.GET_ROOMS_CODE);
+                    
+                });
+
+                Thread.Sleep(3000);
+            }
+        }
+
     }
 }

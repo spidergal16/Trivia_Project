@@ -14,7 +14,9 @@ namespace clientSideGUI
         public uint numOfQuestionsInGame { get; set; }
         public uint timePerQuestion { get; set; }
         public uint isActive { get; set; }
-    }
+
+        public string DisplayText => $"{name} (roomId: {id})";
+    }    
 
     public class GetRoomsResponse
     {
@@ -48,7 +50,14 @@ namespace clientSideGUI
     public class LoginResponse
     {
         public int status { get; set; }
-    };
+    }
+
+    public class CreateRoomResponse
+    {
+        public uint status { get; set; }
+        public uint roomId { get; set; }
+    }
+
 
     public class CreateRoomData
     {
@@ -68,5 +77,39 @@ namespace clientSideGUI
     {
         public int status { get; set; }
         public List<string> Statistics { get; set; }
+    }
+
+    public class JoinRoomRequest
+    {
+        public uint roomId { get; set; }
+    }
+
+    public class GetPlayersInRoomRequest
+    {
+        public uint roomId { get; set; }
+    }
+
+    public class GetPlayersInRoomResponse
+    {
+        public List<string> room { get; set; }
+    }
+
+    public class CloseRoomResponse
+    {
+        public uint status;
+    };
+
+    public class LeaveRoomResponse
+    {
+        public uint status;
+    };
+
+    public class GetRoomStateResponse
+    {
+        public uint status { get; set; }
+        public bool hasGameBegun { get; set; }
+        public List<string> players { get; set; }
+        public uint questionsCount { get; set; }
+        public uint answerTimeout { get; set; }
     }
 }
