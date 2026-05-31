@@ -96,12 +96,12 @@ namespace clientSideGUI
 
     public class CloseRoomResponse
     {
-        public uint status;
+        public uint status { get; set; }
     };
 
     public class LeaveRoomResponse
     {
-        public uint status;
+        public uint status { get; set; }
     };
 
     public class GetRoomStateResponse
