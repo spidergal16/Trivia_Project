@@ -1,6 +1,21 @@
 #include "Game.h"
 #include <stdexcept>
 
+Game::Game(std::vector<Question> questions, std::vector<LoggedUser> players, int gameId)
+{
+    m_questions = questions;
+    m_gameId = gameId;
+    for (auto& player : players)
+    {
+        GameData data;
+        data.currentQuestion = questions[0];
+        data.correctAnswerCount = 0;
+        data.wrongAnswerCount = 0;
+        data.averangeAnswerTime = 0;
+        m_players.insert({ player, data });
+	}
+}
+
 Question& Game::getQuestionForUser(std::string username)
 {
     for (auto& player : m_players)
@@ -16,7 +31,7 @@ Question& Game::getQuestionForUser(std::string username)
                 {
                     if (i + 1 >= m_questions.size())
                     {
-                        throw std::out_of_range("No more questions available");
+                        throw std::out_of_range("there are no more questions");
                     }
 
                     data.currentQuestion = m_questions[i + 1];
@@ -24,11 +39,11 @@ Question& Game::getQuestionForUser(std::string username)
                 }
             }
 
-            throw std::runtime_error("Current question not found");
+            throw std::runtime_error("couldnt find the question");
         }
     }
 
-    throw std::runtime_error("Player not found");
+    throw std::runtime_error("player not found");
 }
 
 void Game::submitAnswer(std::string username, std::string answer)

@@ -8,6 +8,7 @@
 class Game
 {
 public:
+	Game(std::vector<Question> questions, std::vector<LoggedUser> players, int gameId);
 	Question& getQuestionForUser(std::string Username);
 	void submitAnswer(std::string Username, std::string answer);
 	void removePlayer(LoggedUser user);
