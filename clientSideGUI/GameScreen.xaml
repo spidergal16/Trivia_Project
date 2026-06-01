@@ -13,7 +13,20 @@
     </Page.Background>
 
     <Grid>
-        <TextBlock FontSize="25" Foreground="White" Margin="242,78,242,267" TextAlignment="Center" FontWeight="Bold">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="574*"/>
+            <ColumnDefinition Width="227*"/>
+        </Grid.ColumnDefinitions>
+        <TextBlock x:Name="QuestionTimer" Text="00:00" FontSize="30" FontWeight="Bold" Margin="50,42,50,361" Grid.Column="1" TextAlignment="Center" Foreground="#FFFAD192">
+            <TextBlock.Background>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="#FF0373B1"/>
+                    <GradientStop Color="#FF5B96BF" Offset="1"/>
+                </LinearGradientBrush>
+            </TextBlock.Background>
+        </TextBlock>
+
+        <TextBlock FontSize="25" Foreground="White" Margin="242,78,16,267" TextAlignment="Center" FontWeight="Bold">
             <TextBlock.Background>
                 <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                     <GradientStop Color="#FF0072B1"/>
@@ -38,7 +51,7 @@
             </Button.Background>
         </Button>
 
-        <Button Name="option3" Content="{Binding Option3}" Click="ExitButton_Click" HorizontalAlignment="Left" Margin="456,358,0,0" VerticalAlignment="Top" Width="157"Width="198" Height="54"Height="82" FontWeight="Bold" FontSize="10" Foreground="#FFFFD883">
+        <Button Name="option3" Content="{Binding Option3}" Click="ExitButton_Click" HorizontalAlignment="Left" Margin="456,358,0,0" VerticalAlignment="Top" Width="198" Height="82" FontWeight="Bold" FontSize="10" Foreground="#FFFFD883" Grid.ColumnSpan="2">
             <Button.Background>
                 <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                     <GradientStop Color="#FF6499C0" Offset="1"/>
@@ -47,7 +60,7 @@
             </Button.Background>
         </Button>
 
-        <Button Name="option4" Content="{Binding Option4}" Click="StatisticsButton_Click" HorizontalAlignment="Left" Margin="456,206,0,0" VerticalAlignment="Top" FontWeight="Bold" Width="198" Height="82" FontSize="10" Foreground="#FFFFD883">
+        <Button Name="option4" Content="{Binding Option4}" Click="StatisticsButton_Click" HorizontalAlignment="Left" Margin="456,206,0,0" VerticalAlignment="Top" FontWeight="Bold" Width="198" Height="82" FontSize="10" Foreground="#FFFFD883" Grid.ColumnSpan="2">
             <Button.Background>
                 <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                     <GradientStop Color="#FF6499C0" Offset="1"/>
