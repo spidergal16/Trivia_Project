@@ -13,7 +13,15 @@
     </Page.Background>
 
     <Grid>
-        <Button Name="createRoomButton" Content="create room" Click="CreateRoomButton_Click" HorizontalAlignment="Left" FontWeight="Bold" FontSize="30" Margin="115,60,0,0" VerticalAlignment="Top" Width="191" Height="76" Foreground="#FFFFD883">
+        <TextBlock FontSize="25" Foreground="White" Margin="242,78,242,267" TextAlignment="Center" FontWeight="Bold">
+            <TextBlock.Background>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="#FF0072B1"/>
+                    <GradientStop Color="#FF6098C0" Offset="1"/>
+                </LinearGradientBrush>
+            </TextBlock.Background><Run x:Name="TotalGamesPlayed" Text="Question:"/></TextBlock>
+
+        <Button Name="option1" Content="{Binding Option1}" Click="CreateRoomButton_Click" HorizontalAlignment="Left" FontWeight="Bold" FontSize="10" Margin="162,234,0,0" VerticalAlignment="Top" Width="157" Height="54" Foreground="#FFFFD883">
             <Button.Background>
                 <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                     <GradientStop Color="#FF689DB8" Offset="1"/>
@@ -21,7 +29,7 @@
                 </LinearGradientBrush>
             </Button.Background>
         </Button>
-        <Button Name="joinRoomButton" Content="join room" Click="JoinRoomButton_Click" HorizontalAlignment="Left" Margin="115,238,0,0" VerticalAlignment="Top" FontWeight="Bold" Width="191" Height="76" FontSize="30" Foreground="#FFFFD883">
+        <Button Name="option2" Content="{Binding Option2}" Click="JoinRoomButton_Click" HorizontalAlignment="Left" Margin="162,360,0,0" VerticalAlignment="Top" FontWeight="Bold" Width="157" Height="54" FontSize="10" Foreground="#FFFFD883">
             <Button.Background>
                 <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                     <GradientStop Color="#FF6499C0" Offset="1"/>
@@ -29,7 +37,8 @@
                 </LinearGradientBrush>
             </Button.Background>
         </Button>
-        <Button Name="logoutButton" Content="logout" Click="LogoutButton_Click" HorizontalAlignment="Left" Margin="20,364,0,0" VerticalAlignment="Top" FontWeight="Bold" Width="162" Height="46" FontSize="30" Foreground="#FFFFD883">
+
+        <Button Name="option3" Content="{Binding Option3}" Click="ExitButton_Click" HorizontalAlignment="Left" Margin="472,360,0,0" VerticalAlignment="Top" Width="157" Height="54" FontWeight="Bold" FontSize="10" Foreground="#FFFFD883">
             <Button.Background>
                 <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                     <GradientStop Color="#FF6499C0" Offset="1"/>
@@ -37,7 +46,8 @@
                 </LinearGradientBrush>
             </Button.Background>
         </Button>
-        <Button Name="statisticsButton" Content="statistics" Click="StatisticsButton_Click" HorizontalAlignment="Left" Margin="492,60,0,0" VerticalAlignment="Top" FontWeight="Bold" Width="191" Height="76" FontSize="30" Foreground="#FFFFD883">
+
+        <Button Name="option4" Content="{Binding Option4}" Click="StatisticsButton_Click" HorizontalAlignment="Left" Margin="472,234,0,0" VerticalAlignment="Top" FontWeight="Bold" Width="157" Height="54" FontSize="10" Foreground="#FFFFD883">
             <Button.Background>
                 <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                     <GradientStop Color="#FF6499C0" Offset="1"/>
@@ -45,7 +55,9 @@
                 </LinearGradientBrush>
             </Button.Background>
         </Button>
-        <Button Name="exitButton" Content="exit" Click="ExitButton_Click" HorizontalAlignment="Left" Margin="492,238,0,0" VerticalAlignment="Top" Width="191" Height="76" FontWeight="Bold" FontSize="30" Foreground="#FFFFD883">
+
+
+        <Button Name="leave" Content="leave" Click="leaveButton_Click" HorizontalAlignment="Left" Margin="35,42,0,0" VerticalAlignment="Top" FontWeight="Bold" Width="162" Height="46" FontSize="30" Foreground="#FFFFD883">
             <Button.Background>
                 <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                     <GradientStop Color="#FF6499C0" Offset="1"/>
