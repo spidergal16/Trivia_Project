@@ -132,19 +132,8 @@ namespace clientSideGUI
         public uint correctAnswerId { get; set; }
     }
 
-    public class Answer
-    {  
+    public class SubmitAnswerRequest
+    {
         public uint answerId { get; set; }
-        public string answer { get; set; }
-
-        public Answer(uint answerId, string answer)
-        {
-            this.answerId = answerId;
-            this.answer = answer;
-        }
-
-        public string DisplayText => $"{answer}";
     }
-
-
 }

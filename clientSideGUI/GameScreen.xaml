@@ -34,7 +34,7 @@
                 </LinearGradientBrush>
             </TextBlock.Background><Run x:Name="TotalGamesPlayed" Text="Question:"/></TextBlock>
 
-        <Button Name="option1" Content="{Binding Option1}" Click="CreateRoomButton_Click" HorizontalAlignment="Left" FontWeight="Bold" FontSize="10" Margin="164,206,0,0" VerticalAlignment="Top" Width="198" Height="82" Foreground="#FFFFD883">
+        <Button Name="option1" Content="{Binding Option1}" Click="SubmitAnswer_Click" HorizontalAlignment="Left" FontWeight="Bold" FontSize="10" Margin="164,206,0,0" VerticalAlignment="Top" Width="198" Height="82" Foreground="#FFFFD883">
             <Button.Background>
                 <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                     <GradientStop Color="#FF689DB8" Offset="1"/>
@@ -42,7 +42,7 @@
                 </LinearGradientBrush>
             </Button.Background>
         </Button>
-        <Button Name="option2" Content="{Binding Option2}" Click="JoinRoomButton_Click" HorizontalAlignment="Left" Margin="164,358,0,0" VerticalAlignment="Top" FontWeight="Bold" Width="198" Height="82" FontSize="10" Foreground="#FFFFD883">
+        <Button Name="option2" Content="{Binding Option2}" Click="SubmitAnswer_Click" HorizontalAlignment="Left" Margin="164,358,0,0" VerticalAlignment="Top" FontWeight="Bold" Width="198" Height="82" FontSize="10" Foreground="#FFFFD883">
             <Button.Background>
                 <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                     <GradientStop Color="#FF6499C0" Offset="1"/>
@@ -51,7 +51,7 @@
             </Button.Background>
         </Button>
 
-        <Button Name="option3" Content="{Binding Option3}" Click="ExitButton_Click" HorizontalAlignment="Left" Margin="456,358,0,0" VerticalAlignment="Top" Width="198" Height="82" FontWeight="Bold" FontSize="10" Foreground="#FFFFD883" Grid.ColumnSpan="2">
+        <Button Name="option3" Content="{Binding Option3}" Click="SubmitAnswer_Click" HorizontalAlignment="Left" Margin="456,358,0,0" VerticalAlignment="Top" Width="198" Height="82" FontWeight="Bold" FontSize="10" Foreground="#FFFFD883" Grid.ColumnSpan="2">
             <Button.Background>
                 <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                     <GradientStop Color="#FF6499C0" Offset="1"/>
@@ -60,7 +60,7 @@
             </Button.Background>
         </Button>
 
-        <Button Name="option4" Content="{Binding Option4}" Click="StatisticsButton_Click" HorizontalAlignment="Left" Margin="456,206,0,0" VerticalAlignment="Top" FontWeight="Bold" Width="198" Height="82" FontSize="10" Foreground="#FFFFD883" Grid.ColumnSpan="2">
+        <Button Name="option4" Content="{Binding Option4}" Click="SubmitAnswer_Click" HorizontalAlignment="Left" Margin="456,206,0,0" VerticalAlignment="Top" FontWeight="Bold" Width="198" Height="82" FontSize="10" Foreground="#FFFFD883" Grid.ColumnSpan="2">
             <Button.Background>
                 <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                     <GradientStop Color="#FF6499C0" Offset="1"/>
@@ -70,7 +70,7 @@
         </Button>
 
 
-        <Button Name="leave" Content="leave" Click="leaveButton_Click" HorizontalAlignment="Left" Margin="35,42,0,0" VerticalAlignment="Top" FontWeight="Bold" Width="162" Height="46" FontSize="30" Foreground="#FFFFD883">
+        <Button Name="leave" Content="leave" Click="LeaveButton_Click" HorizontalAlignment="Left" Margin="35,42,0,0" VerticalAlignment="Top" FontWeight="Bold" Width="162" Height="46" FontSize="30" Foreground="#FFFFD883">
             <Button.Background>
                 <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                     <GradientStop Color="#FF6499C0" Offset="1"/>

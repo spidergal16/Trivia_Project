@@ -60,35 +60,78 @@ namespace clientSideGUI
 
             Application.Current.Dispatcher.Invoke(() =>
             {
+                // Displaying the question
                 QuestionText.ClearValue(ContentProperty);
                 QuestionText.Text = response.question;
+                
+                // Displaying the options
+                option1.Content = response.answers.ElementAt(0).Value;
+                option1.Tag = response.answers.ElementAt(0).Key;
 
-                Answer answer1 = new Answer(response.answers.ElementAt(0).Key, response.answers.ElementAt(0).Value);
-                option1.ClearValue(ContentProperty);
-                option1.Content = answer1;
+                option2.Content = response.answers.ElementAt(1).Value;
+                option2.Tag = response.answers.ElementAt(1).Key;
 
-                Answer answer2 = new Answer(response.answers.ElementAt(1).Key, response.answers.ElementAt(1).Value);
-                option2.ClearValue(ContentProperty);
-                option2.Content = answer2;
+                option3.Content = response.answers.ElementAt(2).Value;
+                option3.Tag = response.answers.ElementAt(2).Key;
 
-                Answer answer3 = new Answer(response.answers.ElementAt(2).Key, response.answers.ElementAt(2).Value);
-                option3.ClearValue(ContentProperty);
-                option3.Content = answer3;
+                option4.Content = response.answers.ElementAt(3).Value;
+                option4.Tag = response.answers.ElementAt(3).Key;
 
-                Answer answer4 = new Answer(response.answers.ElementAt(3).Key, response.answers.ElementAt(3).Value);
-                option4.ClearValue(ContentProperty);
-                option4.Content = answer4;
+                // Reseting the background colors
+                Button[] answerButtons = { option1, option2, option3, option4 };
+                foreach (Button button in answerButtons)
+                {
+                    button.ClearValue(BackgroundProperty);
+                }
             });
         }
 
-        public void HandleSubmitAnsweerResponse(string buffer)
+        public void HandleSubmitAnswerResponse(string buffer)
         {
             SubmitAnswerResponse response = Deserializer.HandleSubmitAnswerResponse(buffer);
 
             Application.Current.Dispatcher.Invoke(() =>
             {
-                MessageBox.Show("The correct answerId is: ", response.correctAnswerId.ToString());
+                Button[] answerButtons = { option1, option2, option3, option4 };
+
+                foreach(Button button in answerButtons)
+                {
+                    if(button.Tag != null)
+                    {
+                        uint answerId = Convert.ToUInt32(button.Tag);
+
+                        if(answerId == response.correctAnswerId)
+                        {
+                            button.Background = Brushes.Green;
+                        }
+
+                        else
+                        {
+                            button.Background = Brushes.Red;
+                        }
+                    }
+                }
+
+
+                MessageBox.Show($"The correct answerId is:  {response.correctAnswerId}");
             });
+        }
+
+        public void LeaveButton_Click(object sender, EventArgs e)
+        {            
+            Communicator.CreateThreadForSend("", Constants.LEAVE_GAME_CODE);
+        }
+
+        public void SubmitAnswer_Click(object sender, EventArgs e)
+        {
+            Button answerButton = sender as Button;
+
+            if(answerButton != null && answerButton.Tag != null)
+            {
+                uint answerId = Convert.ToUInt32(answerButton.Tag);
+                string json = Serializer.SerializeSubmitAnswer(answerId);
+                Communicator.CreateThreadForSend(json, Constants.SUBMIT_ANSWER_CODE);
+            }            
         }
     }
 }
