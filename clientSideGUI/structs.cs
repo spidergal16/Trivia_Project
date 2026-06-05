@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Xml.Linq;
 
 namespace clientSideGUI
 {
@@ -112,4 +113,38 @@ namespace clientSideGUI
         public uint questionsCount { get; set; }
         public uint answerTimeout { get; set; }
     }
+
+    public class LeaveGameResponse
+    {
+        public uint status;
+    }
+
+    public class GetQuestionResponse
+    {
+        public uint status { get; set; }
+        public string question { get; set; }
+        public Dictionary<uint, string> answers { get; set; }
+    }
+
+    public class SubmitAnswerResponse
+    {
+        public uint status { get; set; }
+        public uint correctAnswerId { get; set; }
+    }
+
+    public class Answer
+    {  
+        public uint answerId { get; set; }
+        public string answer { get; set; }
+
+        public Answer(uint answerId, string answer)
+        {
+            this.answerId = answerId;
+            this.answer = answer;
+        }
+
+        public string DisplayText => $"{answer}";
+    }
+
+
 }
