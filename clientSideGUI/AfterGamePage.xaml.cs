@@ -19,10 +19,39 @@ namespace clientSideGUI
     /// Interaction logic for AfterGamePage.xaml
     /// </summary>
     public partial class AfterGamePage : Page
-    {
+    {        
+        private Communicator Communicator
+        {
+            get
+            {
+                return ((MainWindow)Application.Current.MainWindow).Communicator;
+            }
+        }
+
         public AfterGamePage()
         {
             InitializeComponent();
+        }
+
+        private void BackButton_Click(object sender, RoutedEventArgs e)
+        {
+            var mainWindow = (MainWindow)Application.Current.MainWindow;
+
+            NavigationService.Navigate(mainWindow.MainMenuPage);
+        }
+
+        public void handleGameResultResponse(string buffer)
+        {
+            GetGameResultsResponse response = Deserializer.HandleGetGameResultResponse(buffer);
+
+            Application.Current.Dispatcher.Invoke(() =>
+            {
+                foreach (PlayerResults result in response.results)
+                {
+                    string resultString = $"{result.username}: Correct: {result.correctAnswerCount}, Wrong: {result.wrongAnswerCount}, AvgTime: {result.averageAnswerTime}";
+                    PlayersStatsList.Items.Add(resultString);
+                }
+            });
         }
     }
 }

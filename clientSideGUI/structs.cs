@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Numerics;
 using System.Text;
 using System.Threading.Tasks;
 using System.Xml.Linq;
@@ -135,5 +136,20 @@ namespace clientSideGUI
     public class SubmitAnswerRequest
     {
         public uint answerId { get; set; }
+    }
+
+    public class PlayerResults
+    {
+        public string username {  get; set; }
+        public uint correctAnswerCount { get; set; }
+        public uint wrongAnswerCount {  get; set; }
+        public double averageAnswerTime {  get; set; }
+    }
+
+
+    public class GetGameResultsResponse
+    {
+        public uint status { get; set; }
+        public List<PlayerResults> results { get; set; }
     }
 }

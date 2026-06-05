@@ -92,5 +92,11 @@ namespace clientSideGUI
             SubmitAnswerResponse response = JsonSerializer.Deserialize<SubmitAnswerResponse>(buffer);
             return response;
         }
+
+        public static GetGameResultsResponse HandleGetGameResultResponse(string buffer)
+        {
+            GetGameResultsResponse response = JsonSerializer.Deserialize<GetGameResultsResponse>(buffer);
+            return response;
+        }
     }
 }

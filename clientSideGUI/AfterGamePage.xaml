@@ -22,10 +22,10 @@
                 </Button.Background>
             </Button>
 
-            <StackPanel x:Name="PersonalStatistics" Visibility="Visible" HorizontalAlignment="Left" Canvas.Left="221" Canvas.Top="89">
+            <StackPanel x:Name="PersonalStatistics" Visibility="Visible" HorizontalAlignment="Left" Canvas.Left="100" Canvas.Top="97" Width="600">
 
 
-                <TextBlock Text="Game Stats:" FontSize="30" FontWeight="Bold" TextWrapping="Wrap" Width="400" Canvas.Left="181" Canvas.Top="31" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10">
+                <TextBlock Text="Game Stats:" FontSize="30" FontWeight="Bold" TextWrapping="Wrap" Width="600" Canvas.Left="181" Canvas.Top="31" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10" TextAlignment="Center">
                     <TextBlock.Foreground>
                         <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                             <GradientStop Color="#FFFFD6BE" Offset="0.009"/>
@@ -40,8 +40,8 @@
                     </TextBlock.Background>
                 </TextBlock>
 
-                <ScrollViewer VerticalScrollBarVisibility="Auto" Height="200" Width="400">
-                    <ItemsControl x:Name="PlayersStatsList" FontSize="20" FontWeight="Bold" Foreground="White" Width="400" HorizontalAlignment="Center">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Height="200" Width="600">
+                    <ItemsControl x:Name="PlayersStatsList" FontSize="20" FontWeight="Bold" Foreground="White" Width="600" HorizontalAlignment="Center">
                         <ItemsControl.Background>
                             <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                                 <GradientStop Color="#FF6F6CF5"/>
@@ -51,7 +51,7 @@
                     </ItemsControl>
                 </ScrollViewer>
 
-                <TextBlock FontSize="25" Foreground="White" Margin="10" Width="400">
+                <TextBlock FontSize="25" Foreground="White" Margin="10" Width="600">
                     <TextBlock.Background>
                         <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                             <GradientStop Color="#FF6D6AF5"/>
