@@ -1,13 +1,16 @@
 #include "Room.h"
+#include <iostream>
 
-Room::Room()
+Room::Room() : m_metadata(*(new RoomData()))
 {
+    this->m_users = std::vector<LoggedUser>();
 }
 
-Room::Room(LoggedUser user, RoomData data)
+Room::Room(LoggedUser user, RoomData& data) : m_metadata(data)
 {
-    this->m_metadata = data;
+    this->m_users = std::vector<LoggedUser>();
     this->m_users.push_back(user);
+    std::cout << "m_users size = " << m_users.size() << std::endl;
 }
 
 void Room::addUser(LoggedUser user)
@@ -15,18 +18,26 @@ void Room::addUser(LoggedUser user)
     this->m_users.push_back(user);
 }
 
-void Room::removeUser(LoggedUser user)
+void Room::removeUser(const LoggedUser& user)
 {
-    auto it = std::find(this->m_users.begin(), this->m_users.end(), user);
-    if (it != this->m_users.end())
+    auto it = std::find_if(m_users.begin(), m_users.end(), [&user](const LoggedUser& current){
+        return current.getUsername() == user.getUsername();
+    });
+
+    std::cout << "removing: " << user.getUsername() << std::endl;
+
+    if (it != m_users.end())
     {
-        this->m_users.erase(it);
+        m_users.erase(it);
+		std::cout << "removed: " << user.getUsername() << std::endl;
     }
 }
 
 std::vector<string> Room::getAllUsers()
 {
     std::vector<std::string> users;
+
+    std::cout << "m_users size = " << m_users.size() << std::endl;
 
     for (const LoggedUser& user : this->m_users)
     {
@@ -41,7 +52,7 @@ unsigned int Room::isActive()
     return this->m_metadata.isActive;
 }
 
-RoomData Room::getMetadata()
+RoomData& Room::getMetadata()
 {
     return this->m_metadata;
 }

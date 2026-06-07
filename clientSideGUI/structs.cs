@@ -86,6 +86,11 @@ namespace clientSideGUI
         public uint roomId { get; set; }
     }
 
+    public class JoinRoomResponse
+    {
+        public uint status { get; set; }
+    }
+
     public class GetPlayersInRoomRequest
     {
         public uint roomId { get; set; }
@@ -98,12 +103,12 @@ namespace clientSideGUI
 
     public class CloseRoomResponse
     {
-        public uint status;
+        public uint status { get; set; }
     };
 
     public class LeaveRoomResponse
     {
-        public uint status;
+        public uint status { get; set; }
     };
 
     public class GetRoomStateResponse

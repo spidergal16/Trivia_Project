@@ -57,6 +57,7 @@ namespace clientSideGUI
             }
             else
             {
+                CreateRefreshingThread();
                 MessageBox.Show("Failed to leave room");
             }
         }
@@ -69,6 +70,7 @@ namespace clientSideGUI
 
         public void handleCloseRoomResponse(string buffer)
         {
+            MessageBox.Show("buffer: " + buffer);
             CloseRoomResponse response = Deserializer.HandleCloseRoomResponse(buffer);
             MessageBox.Show("status " + response.status);
             leaveRoom(response.status);
