@@ -3,9 +3,8 @@
 #include <algorithm>
 #include <iostream>
 
-RoomAdminRequestHandler::RoomAdminRequestHandler(const Room& room, const LoggedUser& user, RoomManager& manager, RequestHandlerFactory& factory) : m_roomManager(manager), m_handleFactory(factory), m_user(user)
+RoomAdminRequestHandler::RoomAdminRequestHandler(Room& room, LoggedUser& user, RoomManager& manager, RequestHandlerFactory& factory) : m_roomManager(manager), m_handleFactory(factory), m_user(user), m_room(room)
 {
-    this->m_room = room;        
 }
 
 bool RoomAdminRequestHandler::isRequestRelevant(const RequestInfo& reqInfo) const
@@ -35,15 +34,21 @@ RequestResult RoomAdminRequestHandler::handleRequest(const RequestInfo& reqInfo)
 
 RequestResult RoomAdminRequestHandler::getRoomState(const RequestInfo& reqInfo)
 {
-    unsigned int status = this->m_roomManager.getRoomState((this->m_room.getMetadata()).id);
+    std::cout << "a" << std::endl;
+    RoomData& roomData = this->m_room.getMetadata();
+    std::cout << "b" << std::endl;
+    unsigned int status = this->m_roomManager.getRoomState(roomData.id);
+    std::cout << "c" << std::endl;
 
     // Build the response
     GetRoomStateResponse responseInfo;
     responseInfo.status = status;
     responseInfo.hasGameBegun = this->m_room.isActive();
     responseInfo.players = this->m_room.getAllUsers();
-    responseInfo.questionsCount = this->m_room.getMetadata().numOfQuestionsInGame;
-    responseInfo.answerTimeout = this->m_room.getMetadata().timePerQuestion;
+    responseInfo.questionsCount = roomData.numOfQuestionsInGame;
+    std::cout << "room addr: " << &(this->m_room) << std::endl;
+    std::cout << "question count: " << responseInfo.questionsCount << std::endl;
+    responseInfo.answerTimeout = roomData.timePerQuestion;
 
     // Build the result and return it
     Buffer responseBuffer = JsonResponsePacketSerializer::serializeResponse(responseInfo);

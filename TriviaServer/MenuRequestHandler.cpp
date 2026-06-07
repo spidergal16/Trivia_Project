@@ -173,6 +173,9 @@ RequestResult MenuRequestHandler::createRoom(const RequestInfo& info)
 	this->m_handlerFactory.getRoomManager().createRoom(this->m_user, roomData);
     Room& room = this->m_handlerFactory.getRoomManager().getRoom(roomId);
 
+    std::cout << "room addr: " << &room << std::endl;
+    std::cout << "question count - 0: " << room.getMetadata().numOfQuestionsInGame << std::endl;
+
     CreateRoomResponse response;
     response.status = 1;
     response.roomId = roomId;
