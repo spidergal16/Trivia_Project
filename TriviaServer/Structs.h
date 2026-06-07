@@ -19,10 +19,14 @@ class IRequestHandler;
 #define GET_HIGH_SCORE_CODE 109
 #define LEAVE_ROOM_CODE 110
 #define GET_PERSONAL_STATS_CODE 111
-#define CLOSE_ROOM_CODE 112
-#define START_GAME_CODE 113
-#define GET_ROOM_STATE_CODE 114
-
+#define CLOSE_ROOM_REQUEST 112
+#define START_GAME_REQUEST 113
+#define GET_ROOM_STATE_REQUEST 114
+#define LEAVE_ROOM_REQUEST 115
+#define LEAVE_GAME_REQUEST 116
+#define GET_QUESTION_REQUEST 117
+#define SUBMIT_ANSWER_REQUEST 118
+#define GET_GAME_RESULT_REQUEST 119
 
 enum MessageType
 {
@@ -41,6 +45,14 @@ struct RoomData
 	unsigned int numOfQuestionsInGame;
 	unsigned int timePerQuestion;
 	unsigned int isActive;
+};
+
+struct PlayerResults
+{
+	std::string username;
+	unsigned int correctAnswerCount;
+	unsigned int wrongAnswerCount;
+	unsigned int averageAnswerTime;
 };
 
 struct ErrorResponse
@@ -169,4 +181,28 @@ struct GetRoomStateResponse
 struct LeaveRoomResponse
 {
 	unsigned int status;
+};
+
+struct LeaveGameResponse
+{
+	unsigned int status;
+};
+
+struct GetQuestionResponse
+{
+	unsigned int status;
+	std::string question;
+	std::map<unsigned int, std::string> answers;
+};
+
+struct SubmitAnswerResponse
+{
+	unsigned int status;
+	unsigned int correctAnswerId;
+};
+
+struct GetGameResultsResponse
+{
+	unsigned int status;
+	std::vector<PlayerResults> results;
 };
