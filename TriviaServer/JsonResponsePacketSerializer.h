@@ -21,9 +21,9 @@ public:
 	static Buffer serializeResponse(CreateRoomResponse response);
 	static Buffer serializeResponse(getHighScoreResponse response);
 	static Buffer serializeResponse(getPersonalStatsResponse response);
-	//Buffer serializeResponse(CloseRoomResponse response);
-	//Buffer serializeResponse(StartGameResponse response);
-	//Buffer serializeResponse(GetRoomStateResponse response);
+	static Buffer serializeResponse(CloseRoomResponse response);
+	static Buffer serializeResponse(StartGameResponse response);
+	static Buffer serializeResponse(GetRoomStateResponse response);
 	static Buffer serializeResponse(LeaveRoomResponse response);
 	Buffer serializeResponse(GetGameResultsResponse response);
 	Buffer serializeResponse(SubmitAnswerResponse response);
