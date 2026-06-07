@@ -94,6 +94,7 @@ struct JoinRoomResponse
 struct CreateRoomResponse
 {
 	unsigned int status;
+	unsigned int roomId;
 };
 
 struct getHighScoreResponse
@@ -156,6 +157,26 @@ struct getPersonalStatsResponse
 	unsigned int status;
 	std::vector<std::string> statistics;
 };
+
+struct CloseRoomResponse
+{
+	unsigned int status;
+};
+
+struct StartGameResponse
+{
+	unsigned int status;
+};
+
+struct GetRoomStateResponse
+{
+	unsigned int status;
+	bool hasGameBegun;
+	std::vector<std::string> players;
+	unsigned int questionsCount;
+	int answerTimeout;
+};
+
 
 struct LeaveRoomResponse
 {

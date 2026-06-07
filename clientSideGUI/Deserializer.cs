@@ -44,5 +44,59 @@ namespace clientSideGUI
             GetRoomsResponse response = JsonSerializer.Deserialize<GetRoomsResponse>(buffer);
             return response;
         }
+
+        public static GetPlayersInRoomResponse HandleGetPlayersInRoomResponse(string buffer)
+        {
+            GetPlayersInRoomResponse response = JsonSerializer.Deserialize<GetPlayersInRoomResponse>(buffer);
+            return response;
+        }
+
+        public static CreateRoomResponse HandleCreateRoomResponse(string buffer)
+        {
+            CreateRoomResponse response = JsonSerializer.Deserialize<CreateRoomResponse>(buffer);
+            return response;
+        }
+
+        public static LeaveRoomResponse HandleLeaveRoomResponse(string buffer)
+        {
+            LeaveRoomResponse response = JsonSerializer.Deserialize<LeaveRoomResponse>(buffer);
+            return response;
+        }
+
+        public static CloseRoomResponse HandleCloseRoomResponse(string buffer)
+        {
+            CloseRoomResponse response = JsonSerializer.Deserialize<CloseRoomResponse>(buffer);
+            return response;
+        }
+
+        public static GetRoomStateResponse HandleGetRoomStateResponse(string buffer)
+        {
+            GetRoomStateResponse response = JsonSerializer.Deserialize<GetRoomStateResponse>(buffer);
+            return response;
+        }
+
+        public static LeaveGameResponse HandleLeaveGameResponse(string buffer)
+        {
+            LeaveGameResponse response = JsonSerializer.Deserialize<LeaveGameResponse>(buffer);
+            return response;
+        }
+
+        public static GetQuestionResponse HandleGetQuestionResponse(string buffer)
+        {
+            GetQuestionResponse response = JsonSerializer.Deserialize<GetQuestionResponse>(buffer);
+            return response;
+        }
+
+        public static SubmitAnswerResponse HandleSubmitAnswerResponse(string buffer)
+        {
+            SubmitAnswerResponse response = JsonSerializer.Deserialize<SubmitAnswerResponse>(buffer);
+            return response;
+        }
+
+        public static GetGameResultsResponse HandleGetGameResultResponse(string buffer)
+        {
+            GetGameResultsResponse response = JsonSerializer.Deserialize<GetGameResultsResponse>(buffer);
+            return response;
+        }
     }
 }
