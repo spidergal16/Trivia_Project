@@ -84,6 +84,11 @@ namespace clientSideGUI
         public uint roomId { get; set; }
     }
 
+    public class JoinRoomResponse
+    {
+        public uint status { get; set; }
+    }
+
     public class GetPlayersInRoomRequest
     {
         public uint roomId { get; set; }

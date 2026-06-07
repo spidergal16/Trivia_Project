@@ -9,8 +9,8 @@ class RequestHandlerFactory;
 class RoomMemberRequestHandler : public IRequestHandler
 {
 private:
-	Room m_room;
-	LoggedUser m_user;
+	Room& m_room;
+	LoggedUser& m_user;
 	RoomManager& m_roomManager;
 	RequestHandlerFactory& m_handleFactory;
 
@@ -19,7 +19,7 @@ private:
 
 public:
 	virtual ~RoomMemberRequestHandler() = default;
-	RoomMemberRequestHandler(const Room& room, const LoggedUser& user, RoomManager& manager, RequestHandlerFactory& factory);
+	RoomMemberRequestHandler(Room& room, LoggedUser& user, RoomManager& manager, RequestHandlerFactory& factory);
 
 	bool isRequestRelevant(const RequestInfo& reqInfo) const override;
 	RequestResult handleRequest(const RequestInfo& reqInfo) override;

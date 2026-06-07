@@ -8,7 +8,7 @@ RequestResult RoomMemberRequestHandler::leaveRoom(const RequestInfo& reqInfo)
     LeaveRoomResponse response;
     std::vector<std::string> players = this->m_room.getAllUsers();
 
-    // Check if player is in the room and remove him if that is the case
+    // Check if player is in the room and remove him
     if (std::find(players.begin(), players.end(), this->m_user.getUsername()) != players.end())
     {
         this->m_room.removeUser(this->m_user);
@@ -19,7 +19,7 @@ RequestResult RoomMemberRequestHandler::leaveRoom(const RequestInfo& reqInfo)
     else
     {
         response.status = 0;
-        result.newHandler = m_handleFactory.createMenuRequestHandler(m_user);
+        result.newHandler = nullptr;
     }
     
     // Return the result
@@ -51,9 +51,8 @@ RequestResult RoomMemberRequestHandler::getRoomState(const RequestInfo& reqInfo)
     return result;
 }
 
-RoomMemberRequestHandler::RoomMemberRequestHandler(const Room& room, const LoggedUser& user, RoomManager& manager, RequestHandlerFactory& factory) : m_roomManager(manager), m_handleFactory(factory), m_user(user)
+RoomMemberRequestHandler::RoomMemberRequestHandler(Room& room, LoggedUser& user, RoomManager& manager, RequestHandlerFactory& factory) : m_roomManager(manager), m_handleFactory(factory), m_user(user), m_room(room)
 {
-    this->m_room = room;
 }
 
 bool RoomMemberRequestHandler::isRequestRelevant(const RequestInfo& reqInfo) const

@@ -67,6 +67,7 @@ namespace clientSideGUI
         {
             if (AvailableRoomsList.SelectedItem != null)
             {
+                this._keepRefresh = false;
                 var mainWindow = (MainWindow)Application.Current.MainWindow;
 
                 RoomData roomData = (RoomData)AvailableRoomsList.SelectedItem;
@@ -80,6 +81,7 @@ namespace clientSideGUI
 
         private void BackButton_Click(object sender, RoutedEventArgs e)
         {
+            this._keepRefresh = false;
             var mainWindow = (MainWindow)Application.Current.MainWindow;
 
             NavigationService.Navigate(mainWindow.MainMenuPage);
@@ -87,6 +89,14 @@ namespace clientSideGUI
 
         public void handleJoinRoomRequest(string buffer)
         {
+            JoinRoomResponse response = Deserializer.HandleJoinRoomResponse(buffer);
+            if (response.status == 0)
+            {
+                CreateRefreshingThread();
+                MessageBox.Show("Failed to join room");
+                return;
+            }
+
             var mainWindow = (MainWindow)Application.Current.MainWindow;
 
             NavigationService.Navigate(mainWindow.InRoomPage);

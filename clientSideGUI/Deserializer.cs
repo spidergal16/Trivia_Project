@@ -50,6 +50,12 @@ namespace clientSideGUI
             GetPlayersInRoomResponse response = JsonSerializer.Deserialize<GetPlayersInRoomResponse>(buffer);
             return response;
         }
+        
+        public static JoinRoomResponse HandleJoinRoomResponse(string buffer)
+        {
+            JoinRoomResponse response = JsonSerializer.Deserialize<JoinRoomResponse>(buffer);
+            return response;
+        }
 
         public static CreateRoomResponse HandleCreateRoomResponse(string buffer)
         {

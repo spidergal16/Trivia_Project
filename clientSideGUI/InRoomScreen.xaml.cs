@@ -57,6 +57,7 @@ namespace clientSideGUI
             }
             else
             {
+                CreateRefreshingThread();
                 MessageBox.Show("Failed to leave room");
             }
         }
