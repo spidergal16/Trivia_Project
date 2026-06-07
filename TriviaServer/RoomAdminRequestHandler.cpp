@@ -3,7 +3,7 @@
 #include <algorithm>
 #include <iostream>
 
-RoomAdminRequestHandler::RoomAdminRequestHandler(Room& room, LoggedUser& user, RoomManager& manager, RequestHandlerFactory& factory) : m_roomManager(manager), m_handleFactory(factory), m_user(user), m_room(room)
+RoomAdminRequestHandler::RoomAdminRequestHandler(Room& room, LoggedUser user, RoomManager& manager, RequestHandlerFactory& factory) : m_roomManager(manager), m_handleFactory(factory), m_user(user), m_room(room)
 {
 }
 
@@ -71,6 +71,7 @@ RequestResult RoomAdminRequestHandler::closeRoom(const RequestInfo& reqInfo)
     // Return result
     RequestResult result;
     result.response = JsonResponsePacketSerializer::serializeResponse(response);
+    std::cout << "asd" << std::endl;
     result.newHandler = this->m_handleFactory.createMenuRequestHandler(this->m_user);
 
     return result;
