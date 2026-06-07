@@ -26,15 +26,8 @@ Question& Game::getQuestionForUser(std::string username)
 
             for (size_t i = 0; i < m_questions.size(); i++)
             {
-                if (m_questions[i].getQuestion() ==
-                    data.currentQuestion.getQuestion())
+                if (m_questions[i].getQuestion() == data.currentQuestion.getQuestion())
                 {
-                    if (i + 1 >= m_questions.size())
-                    {
-                        throw std::out_of_range("there are no more questions");
-                    }
-
-                    data.currentQuestion = m_questions[i + 1];
                     return data.currentQuestion;
                 }
             }
@@ -64,6 +57,23 @@ void Game::submitAnswer(std::string username, std::string answer)
             {
                 data.wrongAnswerCount++;
             }
+
+            for (size_t i = 0; i < m_questions.size(); i++)
+            {
+                if (m_questions[i].getQuestion() ==
+                    data.currentQuestion.getQuestion())
+                {
+                    if (i + 1 <= m_questions.size())
+                    {
+                        data.currentQuestion = m_questions[i + 1];
+                    }
+                    else
+                    {
+						data.currentQuestion = Question();
+                    }
+                }
+            }
+
             return;
         }
     }
