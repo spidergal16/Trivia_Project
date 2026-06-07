@@ -12,6 +12,7 @@ public:
 	Question& getQuestionForUser(std::string Username);
 	void submitAnswer(std::string Username, std::string answer);
 	void removePlayer(LoggedUser user);
+	int getGameId();
 
 private:
 	std::vector<Question> m_questions;

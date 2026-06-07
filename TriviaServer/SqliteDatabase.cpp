@@ -237,10 +237,10 @@ int SqliteDatabase::addNewUser(const std::string& username, const std::string& p
 	return newId;
 }
 
-std::list<Question> SqliteDatabase::getQuestions(int questionNum) const
+std::vector<Question> SqliteDatabase::getQuestions(int questionNum) const
 {
 	int res = 0;
-	std::list<Question> qList;		
+	std::vector<Question> qVector;		
 
 	// Querry to get the questions
 	std::string getQuestionsQuerry = "SELECT ID, QUESTION_TEXT FROM QUESTIONS LIMIT ?1;";
@@ -301,7 +301,7 @@ std::list<Question> SqliteDatabase::getQuestions(int questionNum) const
 			}
 
 			Question currQuestion = Question(questionStr, answers);
-			qList.emplace_back(currQuestion);
+			qVector.push_back(currQuestion);
 
 			sqlite3_finalize(getAnswersStmt);
 		}
@@ -315,7 +315,7 @@ std::list<Question> SqliteDatabase::getQuestions(int questionNum) const
 
 	sqlite3_finalize(stmt);
 
-	return qList;
+	return qVector;
 }
 
 float SqliteDatabase::getPlayerAverageAnswerTime(const std::string& username) const

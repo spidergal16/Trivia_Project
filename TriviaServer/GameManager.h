@@ -3,11 +3,13 @@
 #include "IDatabase.h"
 #include <vector>
 #include "Room.h"
+#include "Question.h"
+#include "LoggedUser.h"
 
-class Game
+class GameManager
 {
 public:
-	Game createGame(Room room);
+	Game createGame(Room& room);
 	void deleteGame(int gameId);
 
 private:

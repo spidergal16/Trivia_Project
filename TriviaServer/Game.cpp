@@ -1,10 +1,8 @@
 #include "Game.h"
 #include <stdexcept>
 
-Game::Game(std::vector<Question> questions, std::vector<LoggedUser> players, int gameId)
+Game::Game(std::vector<Question> questions, std::vector<LoggedUser> players, int gameId) : m_questions(questions), m_gameId(gameId)
 {
-    m_questions = questions;
-    m_gameId = gameId;
     for (auto& player : players)
     {
         GameData data;
@@ -63,7 +61,7 @@ void Game::submitAnswer(std::string username, std::string answer)
                 if (m_questions[i].getQuestion() ==
                     data.currentQuestion.getQuestion())
                 {
-                    if (i + 1 <= m_questions.size())
+                    if (i + 1 < m_questions.size())
                     {
                         data.currentQuestion = m_questions[i + 1];
                     }
@@ -90,6 +88,11 @@ void Game::removePlayer(LoggedUser user)
         sumitGameStatsToDB(it->second);
         m_players.erase(it);
     }
+}
+
+int Game::getGameId()
+{
+    return this->m_gameId;
 }
 
 void Game::sumitGameStatsToDB(GameData data)
