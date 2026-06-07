@@ -57,7 +57,7 @@ RoomMemberRequestHandler::RoomMemberRequestHandler(Room& room, LoggedUser& user,
 
 bool RoomMemberRequestHandler::isRequestRelevant(const RequestInfo& reqInfo) const
 {
-    return reqInfo.id == LEAVE_ROOM_CODE || reqInfo.id == GET_ROOM_STATE_CODE;
+    return reqInfo.id == LEAVE_ROOM_CODE || reqInfo.id == GET_ROOM_STATE_REQUEST;
 }
 
 RequestResult RoomMemberRequestHandler::handleRequest(const RequestInfo& reqInfo)
@@ -74,7 +74,7 @@ RequestResult RoomMemberRequestHandler::handleRequest(const RequestInfo& reqInfo
     case LEAVE_ROOM_CODE:
         return leaveRoom(reqInfo);        
 
-    case GET_ROOM_STATE_CODE:
+    case GET_ROOM_STATE_REQUEST:
         return getRoomState(reqInfo);        
 
     default:

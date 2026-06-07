@@ -18,6 +18,7 @@
     <None Remove="Images\LandscapePicture7.jpg" />
     <None Remove="Images\landscapePicture8.jpeg" />
     <None Remove="landscapePicture1.jpeg" />
+    <None Remove="LandscapePicture10.jpg" />
     <None Remove="LandscapePicture2.jpg" />
     <None Remove="LandscapePicture3.jpg" />
     <None Remove="LandscapePicture4.jpg" />
@@ -39,6 +40,7 @@
 
   <ItemGroup>
     <Resource Include="landscapePicture1.jpeg" />
+    <Resource Include="LandscapePicture10.jpg" />
     <Resource Include="LandscapePicture2.jpg" />
     <Resource Include="LandscapePicture3.jpg" />
     <Resource Include="LandscapePicture4.jpg" />
