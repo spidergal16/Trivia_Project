@@ -9,7 +9,7 @@ RoomAdminRequestHandler::RoomAdminRequestHandler(Room& room, LoggedUser& user, R
 
 bool RoomAdminRequestHandler::isRequestRelevant(const RequestInfo& reqInfo) const
 {
-    return (reqInfo.id == CLOSE_ROOM_CODE || reqInfo.id == GET_ROOM_STATE_CODE || reqInfo.id == START_GAME_CODE);
+    return (reqInfo.id == CLOSE_ROOM_REQUEST || reqInfo.id == GET_ROOM_STATE_REQUEST || reqInfo.id == START_GAME_REQUEST);
 }
 
 RequestResult RoomAdminRequestHandler::handleRequest(const RequestInfo& reqInfo)
@@ -18,13 +18,13 @@ RequestResult RoomAdminRequestHandler::handleRequest(const RequestInfo& reqInfo)
     std::cout << "room admin handling code: " << codeInt << std::endl;
     switch (codeInt)
     {
-    case GET_ROOM_STATE_CODE:
+    case GET_ROOM_STATE_REQUEST:
         return this->getRoomState(reqInfo);
 
-    case CLOSE_ROOM_CODE:
+    case CLOSE_ROOM_REQUEST:
         return this->closeRoom(reqInfo);
 
-    case START_GAME_CODE:
+    case START_GAME_REQUEST:
         return this->startGame(reqInfo);
 
     default:
