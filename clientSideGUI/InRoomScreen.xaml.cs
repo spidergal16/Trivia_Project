@@ -152,5 +152,13 @@ namespace clientSideGUI
         {
             this.IsAdmin = isAdmin;
         }
+
+        public void showStartButton()
+        {
+            if(this.IsAdmin)
+            {
+                this.StartButton.Visibility = Visibility.Visible;
+            }
+        }
     }
 }

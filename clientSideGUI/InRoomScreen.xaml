@@ -41,6 +41,14 @@
                         </ItemsControl.Background>
                     </ItemsControl>
                 </ScrollViewer>
+                <Button x:Name="StartButton" Content="Start Game" Visibility="Collapsed" Width="116" Height="32" Margin="20" Click="BackButton_Click" FontWeight="Bold" Foreground="White" FontSize="20">
+                    <Button.Background>
+                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                            <GradientStop Color="#FF00FF2A" Offset="0.129"/>
+                            <GradientStop Color="#FF08931F" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Button.Background>
+                </Button>
 
             </StackPanel>
         </Canvas>
