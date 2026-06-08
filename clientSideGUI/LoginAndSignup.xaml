@@ -19,8 +19,9 @@
         </Grid.ColumnDefinitions>
 
         <StackPanel Grid.Column="0" VerticalAlignment="Center" HorizontalAlignment="Center" Width="250">
+            <TextBlock Name="loginUsernameInstructions" Text="enter username..." FontSize="20" FontWeight="Bold" Foreground="#FFFFAB4E"/>
 
-            <TextBox Name="loginUsernameInput" Text="enter username..." Height="30" Margin="0,0,0,15" Foreground="Black">
+            <TextBox Name="loginUsernameInput" Height="30" Margin="0,0,0,15" Foreground="Black">
                 <TextBox.Background>
                     <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                         <GradientStop Color="#FFFF9927"/>
@@ -29,7 +30,9 @@
                 </TextBox.Background>
             </TextBox>
 
-            <TextBox Name="loginPasswordInput" Text="enter password..." Height="30" Margin="0,0,0,15" Foreground="Black">
+            <TextBlock Name="loginPasswordInstructions" Text="enter password..." FontSize="20" FontWeight="Bold" Foreground="#FFFFAB4E"/>
+            
+            <TextBox Name="loginPasswordInput" Height="30" Margin="0,0,0,15" Foreground="Black">
                 <TextBox.Background>
                     <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                         <GradientStop Color="#FFFFA034"/>
@@ -38,7 +41,7 @@
                 </TextBox.Background>
             </TextBox>
 
-            <Button Name="LoginSubmitButton" Content="send" Click="LoginButton_Click" HorizontalAlignment="Left" Margin="0,0,0,15" VerticalAlignment="Top" Width="191" Height="44">
+            <Button Name="LoginSubmitButton" Content="send" Click="LoginButton_Click" HorizontalAlignment="Left" Margin="0,0,0,15" VerticalAlignment="Top" Width="191" Height="44" FontWeight="Bold" FontSize="24">
                 <Button.Background>
                     <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                         <GradientStop Color="#FFFF8E10"/>
@@ -49,7 +52,8 @@
         </StackPanel>
 
         <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Center" Width="250">
-            <TextBox Name="signupUsernameInput" Text="enter username..." Height="30" Margin="0,0,0,15">
+            <TextBlock Name="signupUsernameInstructions" Text="enter username..." FontSize="20" FontWeight="Bold" Foreground="#FFFFAB4E"/>
+            <TextBox Name="signupUsernameInput" Height="30" Margin="0,0,0,15">
                 <TextBox.Background>
                     <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                         <GradientStop Color="#FFFF9825"/>
@@ -57,15 +61,9 @@
                     </LinearGradientBrush>
                 </TextBox.Background>
             </TextBox>
-            <TextBox Name="signupPasswordInput" Text="enter password..." Height="30" Margin="0,0,0,15">
-                <TextBox.Background>
-                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
-                        <GradientStop Color="#FFFF9825"/>
-                        <GradientStop Color="#FFFFC78A" Offset="1"/>
-                    </LinearGradientBrush>
-                </TextBox.Background>
-            </TextBox>
-            <TextBox Name="signupEmailInput" Text="enter email..." Height="30" Margin="0,0,0,15" Foreground="Black">
+            
+            <TextBlock Name="signupPasswordInstructions" Text="enter password..." FontSize="20" FontWeight="Bold" Foreground="#FFFFAB4E"/>
+            <TextBox Name="signupPasswordInput" Height="30" Margin="0,0,0,15">
                 <TextBox.Background>
                     <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                         <GradientStop Color="#FFFF9825"/>
@@ -74,7 +72,17 @@
                 </TextBox.Background>
             </TextBox>
 
-            <Button Name="signupSubmitButton" Content="send" Click="SignupButton_Click" HorizontalAlignment="Left" Margin="0,0,0,15" VerticalAlignment="Top" Width="191" Height="44">
+            <TextBlock Name="signupEmailInstructions" Text="enter email..." FontSize="20" FontWeight="Bold" Foreground="#FFFFAB4E"/>
+            <TextBox Name="signupEmailInput" Height="30" Margin="0,0,0,15" Foreground="Black">
+                <TextBox.Background>
+                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                        <GradientStop Color="#FFFF9825"/>
+                        <GradientStop Color="#FFFFC78A" Offset="1"/>
+                    </LinearGradientBrush>
+                </TextBox.Background>
+            </TextBox>
+        
+            <Button Name="signupSubmitButton" Content="send" Click="SignupButton_Click" HorizontalAlignment="Left" Margin="0,0,0,15" VerticalAlignment="Top" Width="191" Height="44" FontSize="24" FontWeight="Bold">
                 <Button.Background>
                     <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                         <GradientStop Color="#FFFF9218"/>

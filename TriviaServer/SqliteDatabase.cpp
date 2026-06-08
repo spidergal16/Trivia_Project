@@ -273,7 +273,7 @@ std::list<Question> SqliteDatabase::getQuestions(int questionNum) const
 			std::string questionStr = reinterpret_cast<const char*>(rawColumn);
 
 			// Querry to get the answers
-			std::string getAnswersQuerry = "SELECT ANSWER_TEXT FROM ANSWERS WHERE QUESTION_ID = ?1;";
+			std::string getAnswersQuerry = "SELECT ID, ANSWER_TEXT FROM ANSWERS WHERE QUESTION_ID = ?1 ORDER BY IS_RIGHT DESC;";
 			sqlite3_stmt* getAnswersStmt = nullptr;
 
 			if (sqlite3_prepare_v2(db, getAnswersQuerry.c_str(), -1, &getAnswersStmt, nullptr) != SQLITE_OK)
@@ -284,17 +284,27 @@ std::list<Question> SqliteDatabase::getQuestions(int questionNum) const
 
 			sqlite3_bind_int(getAnswersStmt, 1, questionId);
 
-			std::vector<std::string> answers;
+			int answerIndex = 0;
+			std::map<int, std::string> answers;
+			Question currQuestion = Question(questionStr, answers);
 
 			while ((answerRes = sqlite3_step(getAnswersStmt)) == SQLITE_ROW)
 			{
-				const unsigned char* rawAnswerColumn = sqlite3_column_text(getAnswersStmt, 0);
+				int answerId = sqlite3_column_int(getAnswersStmt, 0);
+
+				const unsigned char* rawAnswerColumn = sqlite3_column_text(getAnswersStmt, 1);
 
 				if (rawAnswerColumn != nullptr)
 				{
 					std::string answerStr = reinterpret_cast<const char*>(rawAnswerColumn);
-					answers.emplace_back(answerStr);
+					currQuestion.addAnswer(answerId, answerStr);
+					if (answerIndex == 0)
+					{
+						currQuestion.setCorrectAnswerId(answerId);
+					}
 				}
+
+				answerIndex++;
 			}
 
 			if (answerRes != SQLITE_DONE)
@@ -303,8 +313,7 @@ std::list<Question> SqliteDatabase::getQuestions(int questionNum) const
 				sqlite3_finalize(stmt);
 				throw std::runtime_error("Error executing!");
 			}
-
-			Question currQuestion = Question(questionStr, answers);
+			
 			qList.emplace_back(currQuestion);
 
 			sqlite3_finalize(getAnswersStmt);
