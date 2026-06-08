@@ -182,7 +182,7 @@ namespace clientSideGUI
 
             var mainWindow = (MainWindow)Application.Current.MainWindow;
 
-            NavigationService.Navigate(mainWindow.InRoomPage);
+            NavigationService.Navigate(mainWindow.GameScreen);
         }
     }
 }
