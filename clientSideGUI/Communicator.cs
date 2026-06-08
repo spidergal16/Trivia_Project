@@ -143,6 +143,9 @@ namespace clientSideGUI
                         mainWindow.InRoomPage.handleGetRoomStateResponse(responseContentStr);
                         break;
 
+                    case Constants.START_GAME_REQUEST:
+
+
                     default:
                         MessageBox.Show("invalid code: " + responseCodeInteger);
                         break;

@@ -175,5 +175,23 @@ namespace clientSideGUI
                 Communicator.CreateThreadForSend("", Constants.START_GAME_REQUEST);
             }            
         }
+
+        public void handleStartGameResponse(string buffer)
+        {
+            GetRoomStateResponse response = Deserializer.HandleStartRoomResponse(buffer);
+
+            Application.Current.Dispatcher.Invoke(() =>
+            {
+                ConnectedPlayersList.Items.Clear();
+
+                foreach (string player in response.players)
+                {
+                    if (player != null)
+                    {
+                        ConnectedPlayersList.Items.Add(player);
+                    }
+                }
+            });
+        }
     }
 }
