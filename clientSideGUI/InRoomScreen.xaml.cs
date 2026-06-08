@@ -159,6 +159,21 @@ namespace clientSideGUI
             {
                 this.StartButton.Visibility = Visibility.Visible;
             }
+
+            else
+            {
+                this.StartButton.Visibility = Visibility.Collapsed;
+            }
+        }
+
+        private void StartButton_Click(object sender, RoutedEventArgs e)
+        {
+            _keepRefresh = false;
+
+            if (IsAdmin)
+            {
+                Communicator.CreateThreadForSend("", Constants.START_GAME_REQUEST);
+            }            
         }
     }
 }
