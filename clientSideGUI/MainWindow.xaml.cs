@@ -28,6 +28,8 @@ namespace clientSideGUI
         public HighScoresScreen HighScoresPage { get; private set; }
         public InRoomScreen InRoomPage { get; private set; }
 
+        public GameScreen GameScreen { get; private set; }
+
         public MainWindow()
         {
             InitializeComponent();

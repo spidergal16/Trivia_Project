@@ -103,6 +103,7 @@ namespace clientSideGUI
             mainWindow.InRoomPage.setKeepRefresh(true);
             mainWindow.InRoomPage.CreateRefreshingThread();
             mainWindow.InRoomPage.setIsAdmin(false);
+            mainWindow.InRoomPage.showStartButton();
         }
 
         private void RefreshRoomsList()
