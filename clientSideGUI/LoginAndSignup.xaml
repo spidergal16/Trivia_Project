@@ -61,15 +61,9 @@
                     </LinearGradientBrush>
                 </TextBox.Background>
             </TextBox>
-            <TextBox Name="signupPasswordInput" Text="enter password..." Height="30" Margin="0,0,0,15">
-                <TextBox.Background>
-                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
-                        <GradientStop Color="#FFFF9825"/>
-                        <GradientStop Color="#FFFFC78A" Offset="1"/>
-                    </LinearGradientBrush>
-                </TextBox.Background>
-            </TextBox>
-            <TextBox Name="signupEmailInput" Text="enter email..." Height="30" Margin="0,0,0,15" Foreground="Black">
+            
+            <TextBlock Name="signupPasswordInstructions" Text="enter password..." FontSize="20" FontWeight="Bold" Foreground="#FFFFAB4E"/>
+            <TextBox Name="signupPasswordInput" Height="30" Margin="0,0,0,15">
                 <TextBox.Background>
                     <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                         <GradientStop Color="#FFFF9825"/>
@@ -78,6 +72,16 @@
                 </TextBox.Background>
             </TextBox>
 
+            <TextBlock Name="signupEmailInstructions" Text="enter email..." FontSize="20" FontWeight="Bold" Foreground="#FFFFAB4E"/>
+            <TextBox Name="signupEmailInput" Height="30" Margin="0,0,0,15" Foreground="Black">
+                <TextBox.Background>
+                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                        <GradientStop Color="#FFFF9825"/>
+                        <GradientStop Color="#FFFFC78A" Offset="1"/>
+                    </LinearGradientBrush>
+                </TextBox.Background>
+            </TextBox>
+        
             <Button Name="signupSubmitButton" Content="send" Click="SignupButton_Click" HorizontalAlignment="Left" Margin="0,0,0,15" VerticalAlignment="Top" Width="191" Height="44" FontSize="24" FontWeight="Bold">
                 <Button.Background>
                     <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
