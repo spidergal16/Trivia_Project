@@ -178,20 +178,11 @@ namespace clientSideGUI
 
         public void handleStartGameResponse(string buffer)
         {
-            GetRoomStateResponse response = Deserializer.HandleStartRoomResponse(buffer);
+            StartRoomResponse response = Deserializer.HandleStartRoomResponse(buffer);
 
-            Application.Current.Dispatcher.Invoke(() =>
-            {
-                ConnectedPlayersList.Items.Clear();
+            var mainWindow = (MainWindow)Application.Current.MainWindow;
 
-                foreach (string player in response.players)
-                {
-                    if (player != null)
-                    {
-                        ConnectedPlayersList.Items.Add(player);
-                    }
-                }
-            });
+            NavigationService.Navigate(mainWindow.InRoomPage);
         }
     }
 }
