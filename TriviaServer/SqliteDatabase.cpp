@@ -273,7 +273,7 @@ std::list<Question> SqliteDatabase::getQuestions(int questionNum) const
 			std::string questionStr = reinterpret_cast<const char*>(rawColumn);
 
 			// Querry to get the answers
-			std::string getAnswersQuerry = "SELECT ANSWER_TEXT FROM ANSWERS WHERE QUESTION_ID = ?1;";
+			std::string getAnswersQuerry = "SELECT ANSWER_TEXT FROM ANSWERS WHERE QUESTION_ID = ?1 OREDER BY IS_RIGHT DESC;";
 			sqlite3_stmt* getAnswersStmt = nullptr;
 
 			if (sqlite3_prepare_v2(db, getAnswersQuerry.c_str(), -1, &getAnswersStmt, nullptr) != SQLITE_OK)
