@@ -66,6 +66,7 @@ namespace clientSideGUI
                 mainWindow.InRoomPage.setKeepRefresh(true);
                 mainWindow.InRoomPage.CreateRefreshingThread();
                 mainWindow.InRoomPage.setIsAdmin(true);
+                mainWindow.InRoomPage.showStartButton();
             });
         }
 

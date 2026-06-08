@@ -104,5 +104,11 @@ namespace clientSideGUI
             GetGameResultsResponse response = JsonSerializer.Deserialize<GetGameResultsResponse>(buffer);
             return response;
         }
+
+        public static StartRoomResponse HandleStartRoomResponse(string buffer)
+        {
+            StartRoomResponse response = JsonSerializer.Deserialize<StartRoomResponse>(buffer);
+            return response;
+        }
     }
 }

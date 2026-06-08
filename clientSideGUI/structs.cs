@@ -157,4 +157,9 @@ namespace clientSideGUI
         public uint status { get; set; }
         public List<PlayerResults> results { get; set; }
     }
+
+    public class StartRoomResponse
+    {
+        public uint status { get; set; }
+    }
 }

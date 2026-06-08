@@ -152,5 +152,37 @@ namespace clientSideGUI
         {
             this.IsAdmin = isAdmin;
         }
+
+        public void showStartButton()
+        {
+            if(this.IsAdmin)
+            {
+                this.StartButton.Visibility = Visibility.Visible;
+            }
+
+            else
+            {
+                this.StartButton.Visibility = Visibility.Collapsed;
+            }
+        }
+
+        private void StartButton_Click(object sender, RoutedEventArgs e)
+        {
+            _keepRefresh = false;
+
+            if (IsAdmin)
+            {
+                Communicator.CreateThreadForSend("", Constants.START_GAME_REQUEST);
+            }            
+        }
+
+        public void handleStartGameResponse(string buffer)
+        {
+            StartRoomResponse response = Deserializer.HandleStartRoomResponse(buffer);
+
+            var mainWindow = (MainWindow)Application.Current.MainWindow;
+
+            NavigationService.Navigate(mainWindow.InRoomPage);
+        }
     }
 }
