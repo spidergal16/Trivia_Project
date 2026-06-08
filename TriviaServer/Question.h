@@ -2,17 +2,20 @@
 
 #include <string>
 #include <vector>
+#include <map>
 
 class Question
 {
 public:
-	Question(const std::string& question, const std::vector<std::string>& possibleAnswer);
+	Question(const std::string& question, const std::map<int, std::string>& possibleAnswer);
 	std::string getQuestion() const;
-	std::vector<std::string> getPossibleAnswers() const;
-	std::string getCorrectAnswer() const;
+	std::map<int, std::string> getPossibleAnswers() const;
+	int getCorrectAnswerId() const;
+	void setCorrectAnswerId(int correctId);
+	void addAnswer(int answerId, std::string answerText);
 
 private:
 	std::string m_question;
-	std::vector<std::string> m_possibleAnswers;
-	std::string m_correctAnswer;
+	std::map<int, std::string> m_possibleAnswers;
+	int m_correctAnswerId;
 };
