@@ -4,6 +4,7 @@ Question::Question(const std::string& question, const std::vector<std::string>& 
 {
 	this->m_question = question;
 	this->m_possibleAnswers = possibleAnswer;
+	this->m_correctAnswer = possibleAnswer.at(0);
 }
 
 std::string Question::getQuestion() const
@@ -18,5 +19,5 @@ std::vector<std::string> Question::getPossibleAnswers() const
 
 std::string Question::getCorrectAnswer() const
 {
-	return this->m_possibleAnswers[0];
+	return this->m_correctAnswer;
 }
