@@ -1,23 +1,28 @@
 #include "RoomManager.h"
+#include <iostream>
 
-void RoomManager::createRoom(LoggedUser user, RoomData data)
+void RoomManager::createRoom(LoggedUser user, RoomData& data)
 {
-	Room room(user, data);
-	this->m_rooms.insert({ data.id, room });
+	m_rooms[data.id] = new Room(user, data);
 }
 
-void RoomManager::deleteRoom(int ID)
+void RoomManager::deleteRoom(unsigned int ID)
 {
-	m_rooms.erase(ID);
+	auto it = m_rooms.find(ID);
+	if (it != m_rooms.end())
+	{
+		delete it->second;
+		m_rooms.erase(it);
+	}
 }
 
-unsigned int RoomManager::getRoomState(int ID)
+unsigned int RoomManager::getRoomState(unsigned int ID)
 {
 	for (auto it = this->m_rooms.begin(); it != this->m_rooms.end(); ++it)
 	{
 		if (it->first == ID)
 		{
-			return it->second.isActive();
+			return it->second->isActive();
 		}
 	}
 	return 0;
@@ -29,7 +34,7 @@ std::vector<Room> RoomManager::getRooms()
 
 	for (auto it = this->m_rooms.begin(); it != this->m_rooms.end(); ++it)
 	{
-		rooms.push_back(it->second);
+		rooms.push_back(*(it->second));
 	}
 
 	return rooms;
@@ -41,21 +46,13 @@ std::vector<RoomData> RoomManager::getRoomsData()
 
 	for (auto it = this->m_rooms.begin(); it != this->m_rooms.end(); ++it)
 	{
-		roomsData.push_back(it->second.getMetadata());
+		roomsData.push_back(it->second->getMetadata());
 	}
 
 	return roomsData;
 }
 
-Room& RoomManager::getRoom(int ID)
+Room& RoomManager::getRoom(int id)
 {
-	for (auto it = this->m_rooms.begin(); it != this->m_rooms.end(); ++it)
-	{
-		if (it->first == ID)
-		{
-			return it->second;
-		}
-	}
-
-	throw std::runtime_error("Room not found");
+	return *(m_rooms.at(id));
 }

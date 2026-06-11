@@ -54,9 +54,20 @@ namespace clientSideGUI
 
         public void handleCreateRoomRequest(string buffer)
         {
-            var mainWindow = (MainWindow)Application.Current.MainWindow;
-            
-            NavigationService.Navigate(mainWindow.InRoomPage);
+            CreateRoomResponse response = Deserializer.HandleCreateRoomResponse(buffer);
+
+            Application.Current.Dispatcher.Invoke(() =>
+            {
+                var mainWindow = (MainWindow)Application.Current.MainWindow;
+
+                mainWindow.InRoomPage.setRoomId(response.roomId);
+
+                NavigationService.Navigate(mainWindow.InRoomPage);
+                mainWindow.InRoomPage.setKeepRefresh(true);
+                mainWindow.InRoomPage.CreateRefreshingThread();
+                mainWindow.InRoomPage.setIsAdmin(true);
+                mainWindow.InRoomPage.showStartButton();
+            });
         }
 
         private void BackButton_Click(object sender, RoutedEventArgs e)

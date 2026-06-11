@@ -31,9 +31,24 @@
                         </LinearGradientBrush>
                     </TextBlock.Background>
                 </TextBlock>
-                <ScrollViewer VerticalScrollBarVisibility="Auto" Height="200" Width="50">
-                    <ItemsControl x:Name="ConnectedPlayersList" Width="134" HorizontalAlignment="Center"/>
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Height="200" Width="200">
+                    <ItemsControl x:Name="ConnectedPlayersList" FontSize="20" FontWeight="Bold" Foreground="White" Width="200" HorizontalAlignment="Center">
+                        <ItemsControl.Background>
+                            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                <GradientStop Color="#FF6F6CF5"/>
+                                <GradientStop Color="#FF4C48F8" Offset="1"/>
+                            </LinearGradientBrush>
+                        </ItemsControl.Background>
+                    </ItemsControl>
                 </ScrollViewer>
+                <Button x:Name="StartButton" Content="Start Game" Visibility="Collapsed" Width="116" Height="32" Margin="20" Click="StartButton_Click" FontWeight="Bold" Foreground="White" FontSize="20">
+                    <Button.Background>
+                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                            <GradientStop Color="#FF00FF2A" Offset="0.129"/>
+                            <GradientStop Color="#FF08931F" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Button.Background>
+                </Button>
 
             </StackPanel>
         </Canvas>

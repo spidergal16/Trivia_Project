@@ -2,6 +2,8 @@
 #include "RequestHandlerFactory.h"
 #include <iostream>
 
+unsigned int MenuRequestHandler::roomId = 0;
+
 MenuRequestHandler::MenuRequestHandler(const LoggedUser& user, RequestHandlerFactory& handlerFactory) : m_user(user), m_handlerFactory(handlerFactory)
 {        
 }
@@ -63,6 +65,8 @@ RequestResult MenuRequestHandler::logout(const RequestInfo& reqInfo)
 RequestResult MenuRequestHandler::getRooms(const RequestInfo& info)
 {
     std::vector<RoomData> rooms = this->m_handlerFactory.getRoomManager().getRoomsData();
+
+    std::cout << "num of rooms: " << rooms.size() << std::endl;
 
     GetRoomsResponse response;
     response.rooms = rooms;
@@ -137,7 +141,8 @@ RequestResult MenuRequestHandler::joinRoom(const RequestInfo& info)
 {
     JoinRoomRequest request = JsonRequestPacketDeserializer::deserializeJoinRoomRequest(info.buffer);
 
-	this->m_handlerFactory.getRoomManager().getRoom(request.roomId).addUser(this->m_user);
+	Room& room = this->m_handlerFactory.getRoomManager().getRoom(request.roomId);
+	room.addUser(this->m_user);
 
     JoinRoomResponse response;
     response.status = 1;
@@ -146,7 +151,7 @@ RequestResult MenuRequestHandler::joinRoom(const RequestInfo& info)
 
     RequestResult reqResult;
     reqResult.response = responseBuffer;
-    reqResult.newHandler = nullptr;
+    reqResult.newHandler = m_handlerFactory.createRoomMemberRequestHandler(this->m_user, room);
 
     return reqResult;
 }
@@ -156,7 +161,7 @@ RequestResult MenuRequestHandler::createRoom(const RequestInfo& info)
 	std::cout << "Creating room..." << std::endl;
     CreateRoomRequest request = JsonRequestPacketDeserializer::deserializeCreateRoomRequest(info.buffer);
 
-	unsigned int roomId = 0;//should get the next available room id from the database
+    roomId++;
     std::string roomName = request.roomName;
     unsigned int maxPlayers = request.maxUsers;
     unsigned int numOfQuestionsInGame = request.questionCount;
@@ -166,15 +171,20 @@ RequestResult MenuRequestHandler::createRoom(const RequestInfo& info)
     RoomData roomData{roomId, roomName, maxPlayers, numOfQuestionsInGame, timePerQuestion, isActive};
 
 	this->m_handlerFactory.getRoomManager().createRoom(this->m_user, roomData);
+    Room& room = this->m_handlerFactory.getRoomManager().getRoom(roomId);
+
+    std::cout << "room addr: " << &room << std::endl;
+    std::cout << "question count - 0: " << room.getMetadata().numOfQuestionsInGame << std::endl;
 
     CreateRoomResponse response;
     response.status = 1;
+    response.roomId = roomId;
 
     Buffer responseBuffer = JsonResponsePacketSerializer::serializeResponse(response);
 
     RequestResult reqResult;
     reqResult.response = responseBuffer;
-    reqResult.newHandler = nullptr;
+    reqResult.newHandler = m_handlerFactory.createRoomAdminRequestHandler(m_user, room);
 
     return reqResult;
 }
