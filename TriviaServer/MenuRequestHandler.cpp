@@ -166,7 +166,7 @@ RequestResult MenuRequestHandler::createRoom(const RequestInfo& info)
     unsigned int maxPlayers = request.maxUsers;
     unsigned int numOfQuestionsInGame = request.questionCount;
     unsigned int timePerQuestion = request.questionTimeout;
-    unsigned int isActive = 0;
+    unsigned int isActive = 1;
 
     RoomData roomData{roomId, roomName, maxPlayers, numOfQuestionsInGame, timePerQuestion, isActive};
 
