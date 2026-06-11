@@ -1,6 +1,12 @@
 #include "Question.h"
 
-Question::Question(const std::string& question, const std::map<int, std::string>& possibleAnswer)
+Question::Question()
+{
+	m_question = "";
+	m_possibleAnswers = std::vector<std::string>();
+}
+
+Question::Question(const std::string& question, const std::vector<std::string>& possibleAnswer)
 {
 	this->m_question = question;
 	this->m_possibleAnswers = possibleAnswer;	

@@ -15,6 +15,8 @@ public:
 	unsigned int isActive();
 	RoomData& getMetadata();
 
+	std::vector<LoggedUser> getLoggedUsersVector() const;
+
 private:
 	RoomData m_metadata;
 	std::vector<LoggedUser> m_users;

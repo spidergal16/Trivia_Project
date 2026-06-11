@@ -7,7 +7,8 @@
 class Question
 {
 public:
-	Question(const std::string& question, const std::map<int, std::string>& possibleAnswer);
+	Question();
+	Question(const std::string& question, const std::vector<std::string>& possibleAnswer);
 	std::string getQuestion() const;
 	std::map<int, std::string> getPossibleAnswers() const;
 	int getCorrectAnswerId() const;
