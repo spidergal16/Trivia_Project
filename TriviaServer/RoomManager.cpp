@@ -11,6 +11,7 @@ void RoomManager::deleteRoom(unsigned int ID)
 	auto it = m_rooms.find(ID);
 	if (it != m_rooms.end())
 	{
+		it->second->getMetadata().isActive = 0;
 		delete it->second;
 		m_rooms.erase(it);
 	}
