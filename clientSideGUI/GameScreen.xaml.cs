@@ -20,9 +20,6 @@ namespace clientSideGUI
     /// </summary>
     public partial class GameScreen : Page
     {
-        private uint _roomId;
-        private bool _keepRefresh;
-        private bool IsAdmin = false;
         private Communicator Communicator
         {
             get

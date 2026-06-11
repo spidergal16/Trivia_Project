@@ -9,10 +9,13 @@
       Title="GameScreen">
 
     <Page.Background>
-        <ImageBrush ImageSource="/LandscapePicture9.jpg"/>
+        <ImageBrush ImageSource="LandscapePicture9.jpg"/>
     </Page.Background>
 
     <Grid>
+        <Grid.Background>
+            <ImageBrush ImageSource="/LandscapePicture9.jpg"/>
+        </Grid.Background>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="574*"/>
             <ColumnDefinition Width="227*"/>
