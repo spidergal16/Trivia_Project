@@ -8,12 +8,12 @@ class Room
 {
 public:
 	Room();
-	Room(LoggedUser user, RoomData data);
+	Room(LoggedUser user, RoomData& data);
 	void addUser(LoggedUser user);
-	void removeUser(LoggedUser user);
+	void removeUser(const LoggedUser& user);
 	std::vector<string> getAllUsers();
 	unsigned int isActive();
-	RoomData getMetadata();
+	RoomData& getMetadata();
 
 private:
 	RoomData m_metadata;

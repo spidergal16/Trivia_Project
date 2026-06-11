@@ -12,6 +12,7 @@ class RequestHandlerFactory;
 class MenuRequestHandler : public IRequestHandler
 {
 public:
+    static unsigned int roomId;
 	MenuRequestHandler(const LoggedUser& user, RequestHandlerFactory& handlerFactory);
 	bool isRequestRelevant(const RequestInfo& info) const override;
     RequestResult handleRequest(const RequestInfo& info) override;

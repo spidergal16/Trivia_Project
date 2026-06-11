@@ -1,0 +1,96 @@
+#include "RoomMemberRequestHandler.h"
+#include "RequestHandlerFactory.h"
+#include <algorithm>
+
+RequestResult RoomMemberRequestHandler::leaveRoom(const RequestInfo& reqInfo)
+{
+    RequestResult result;
+    LeaveRoomResponse response;
+    std::vector<std::string> players = this->m_room.getAllUsers();
+
+    // Check if player is in the room and remove him
+    if (std::find(players.begin(), players.end(), this->m_user.getUsername()) != players.end())
+    {
+        this->m_room.removeUser(this->m_user);
+        response.status = 1;
+        result.newHandler = this->m_handleFactory.createMenuRequestHandler(this->m_user);
+    }
+        
+    else
+    {
+        response.status = 0;
+        result.newHandler = nullptr;
+    }
+    
+    // Return the result
+    Buffer responseBuffer = JsonResponsePacketSerializer::serializeResponse(response);
+    
+    result.response = responseBuffer;
+
+    return result;
+}
+
+RequestResult RoomMemberRequestHandler::getRoomState(const RequestInfo& reqInfo)
+{
+    unsigned int status = this->m_roomManager.getRoomState((this->m_room.getMetadata()).id);                
+
+    // Build the response
+    GetRoomStateResponse responseInfo;
+    responseInfo.status = status;   
+
+    if(status == 1)
+    {
+        responseInfo.hasGameBegun = this->m_room.isActive();
+        responseInfo.players = this->m_room.getAllUsers();
+        responseInfo.questionsCount = this->m_room.getMetadata().numOfQuestionsInGame;
+        responseInfo.answerTimeout = this->m_room.getMetadata().timePerQuestion;
+	}
+    else
+    {
+        responseInfo.hasGameBegun = false;
+        responseInfo.players = std::vector<string>();
+        responseInfo.questionsCount = 0;
+        responseInfo.answerTimeout = 0;
+    }
+
+    // Build the result and return it
+    Buffer responseBuffer = JsonResponsePacketSerializer::serializeResponse(responseInfo);
+    RequestResult result;
+    result.response = responseBuffer;
+    result.newHandler = nullptr;
+
+    return result;
+}
+
+RoomMemberRequestHandler::RoomMemberRequestHandler(Room& room, LoggedUser user, RoomManager& manager, RequestHandlerFactory& factory) : m_roomManager(manager), m_handleFactory(factory), m_user(user), m_room(room)
+{
+}
+
+bool RoomMemberRequestHandler::isRequestRelevant(const RequestInfo& reqInfo) const
+{
+    return reqInfo.id == LEAVE_ROOM_CODE || reqInfo.id == GET_ROOM_STATE_CODE;
+}
+
+RequestResult RoomMemberRequestHandler::handleRequest(const RequestInfo& reqInfo)
+{
+    if (reqInfo.buffer.empty())
+    {
+        throw std::runtime_error("Buffer is empty!");
+    }
+
+    int codeInt = static_cast<int>(static_cast<unsigned char>(reqInfo.buffer[0]));
+
+    switch (codeInt)
+    {
+    case LEAVE_ROOM_CODE:
+        return leaveRoom(reqInfo);        
+
+    case GET_ROOM_STATE_CODE:
+        return getRoomState(reqInfo);        
+
+    default:
+        throw std::runtime_error("Invalid Code!");
+    }
+}
+
+

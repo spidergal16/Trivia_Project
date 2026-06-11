@@ -44,15 +44,10 @@ namespace clientSideGUI
         {
             StatisticsResponse response = Deserializer.HandleStatisticsResponse(buffer);
 
-            MessageBox.Show(response.statistics[0]);
-            MessageBox.Show(response.statistics[1]);
-            MessageBox.Show(response.statistics[2]);
-            MessageBox.Show(response.statistics[3]);
-
-            TotalGamesPlayed.Text = $"Total Games Played: {response.statistics[0]}";
-            CorrectAnswers.Text = $"Total Wins: {response.statistics[1]}";
-            TotalAnswers.Text = $"Total Losses: {response.statistics[2]}";
-            AvgAnswerTime.Text = $"Total Draws: {response.statistics[3]}";
+            AvgAnswerTime.Text = $"{response.statistics[0]}";
+            CorrectAnswers.Text = $"{response.statistics[1]}";
+            TotalAnswers.Text = $"{response.statistics[2]}";
+            TotalGamesPlayed.Text = $"{response.statistics[3]}";
         }
     }
 }
