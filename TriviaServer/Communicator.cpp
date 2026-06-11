@@ -112,7 +112,17 @@ void Communicator::handleNewClient(SOCKET soc)
 				std::unique_lock<std::mutex> mapLock(m_clientsMapMutex);				
 				// Send the result to the user
 				std::cout << "3" << std::endl;
-				result = (m_clients.at(soc))->handleRequest(reqInfo);
+				bool isRelevant = (m_clients.at(soc))->isRequestRelevant(reqInfo);
+				if (isRelevant)
+				{
+					result = (m_clients.at(soc))->handleRequest(reqInfo);
+				}
+				else
+				{
+					std::cout << "Request is not relevant for the current handler" << std::endl;
+					result = RequestResult{ std::vector<unsigned char>(), nullptr };
+				}
+				
 				std::cout << "4" << std::endl;
 
 				if(result.newHandler != nullptr)
