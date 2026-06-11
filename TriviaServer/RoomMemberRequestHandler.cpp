@@ -37,10 +37,21 @@ RequestResult RoomMemberRequestHandler::getRoomState(const RequestInfo& reqInfo)
     // Build the response
     GetRoomStateResponse responseInfo;
     responseInfo.status = status;   
-    responseInfo.hasGameBegun = this->m_room.isActive();
-    responseInfo.players = this->m_room.getAllUsers();
-    responseInfo.questionsCount = this->m_room.getMetadata().numOfQuestionsInGame;
-    responseInfo.answerTimeout = this->m_room.getMetadata().timePerQuestion;
+
+    if(status == 1)
+    {
+        responseInfo.hasGameBegun = this->m_room.isActive();
+        responseInfo.players = this->m_room.getAllUsers();
+        responseInfo.questionsCount = this->m_room.getMetadata().numOfQuestionsInGame;
+        responseInfo.answerTimeout = this->m_room.getMetadata().timePerQuestion;
+	}
+    else
+    {
+        responseInfo.hasGameBegun = false;
+        responseInfo.players = std::vector<string>();
+        responseInfo.questionsCount = 0;
+        responseInfo.answerTimeout = 0;
+    }
 
     // Build the result and return it
     Buffer responseBuffer = JsonResponsePacketSerializer::serializeResponse(responseInfo);

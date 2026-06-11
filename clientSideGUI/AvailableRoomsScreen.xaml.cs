@@ -55,7 +55,7 @@ namespace clientSideGUI
 
                 foreach (RoomData room in response.rooms)
                 {
-                    if (room.isActive == 0)
+                    if (room.isActive == 1)
                     {
                         AvailableRoomsList.Items.Add(room);                        
                     }
