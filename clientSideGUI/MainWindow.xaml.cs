@@ -44,6 +44,7 @@ namespace clientSideGUI
             JoinRoomPage = new JoinRoom();
             HighScoresPage = new HighScoresScreen();
             InRoomPage = new InRoomScreen();
+            GameScreen = new GameScreen();
 
             MainFrame.Navigate(LoginAndSignupPage);
         }
