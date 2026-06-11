@@ -52,6 +52,7 @@ namespace clientSideGUI
         {
             if (status == 1)
             {
+                _keepRefresh = false;
                 var mainWindow = (MainWindow)Application.Current.MainWindow;
                 NavigationService.Navigate(mainWindow.MainMenuPage);
             }
@@ -97,6 +98,12 @@ namespace clientSideGUI
         public void handleGetRoomStateResponse(string buffer)
         {
             GetRoomStateResponse response = Deserializer.HandleGetRoomStateResponse(buffer);
+
+            if (response.status == 0)
+            {
+                leaveRoom(1);
+                return;
+            }
 
             Application.Current.Dispatcher.Invoke(() =>
             {
