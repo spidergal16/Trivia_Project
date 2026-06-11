@@ -25,10 +25,10 @@ public:
 	//Buffer serializeResponse(StartGameResponse response);
 	//Buffer serializeResponse(GetRoomStateResponse response);
 	static Buffer serializeResponse(LeaveRoomResponse response);
-	Buffer serializeResponse(GetGameResultsResponse response);
-	Buffer serializeResponse(SubmitAnswerResponse response);
-	Buffer serializeResponse(GetQuestionResponse response);
-	Buffer serializeResponse(LeaveGameResponse response);
+	static Buffer serializeResponse(GetGameResultsResponse response);
+	static Buffer serializeResponse(SubmitAnswerResponse response);
+	static Buffer serializeResponse(GetQuestionResponse response);
+	static Buffer serializeResponse(LeaveGameResponse response);
 
 private:
 	static void buildBuffer(Buffer& buffer, const Byte& msgCode, const json& j);

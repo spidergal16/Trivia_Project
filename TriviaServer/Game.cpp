@@ -95,6 +95,23 @@ int Game::getGameId()
     return this->m_gameId;
 }
 
+std::vector<PlayerResults> Game::getGameResults()
+{
+    std::vector<PlayerResults> results;
+
+    for (auto& player : m_players)
+    {
+        PlayerResults playerResult;
+        playerResult.username = player.first.getUsername();
+        playerResult.correctAnswerCount = player.second.correctAnswerCount;
+        playerResult.wrongAnswerCount = player.second.wrongAnswerCount;
+        playerResult.averageAnswerTime = player.second.averangeAnswerTime;
+        results.push_back(playerResult);
+	}
+
+	return results;
+}
+
 void Game::sumitGameStatsToDB(GameData data)
 {
     
