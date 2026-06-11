@@ -642,7 +642,12 @@ int SqliteDatabase::submitGameStatistics(const PlayerResults& data)
 	int updatedTotalAns = prevTotalAns + data.correctAnswerCount + data.wrongAnswerCount;
 	int updatedGamesNum = prevGamesNum + 1;	
 
-	float updatedAvgTime = (totalPrevTime + newTotalTime) / (float)(updatedTotalAns);
+	float updatedAvgTime = 0;
+	if (updatedTotalAns > 0)
+	{
+		updatedAvgTime = (totalPrevTime + newTotalTime) / (float)(updatedTotalAns);
+	}
+		
 
 	sqlite3_stmt* submitStats;
 	int execRes = 0;
@@ -655,7 +660,7 @@ int SqliteDatabase::submitGameStatistics(const PlayerResults& data)
 	{
 		std::cerr << "Error preparing the statement!" << std::endl;
 		sqlite3_finalize(submitStats);
-		return -1;
+		return 0;
 	}
 
 	// Enter the argument into the statement
