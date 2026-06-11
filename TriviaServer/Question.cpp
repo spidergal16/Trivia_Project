@@ -3,13 +3,15 @@
 Question::Question()
 {
 	m_question = "";
-	m_possibleAnswers = std::vector<std::string>();
+	m_possibleAnswers = std::map<int, std::string>();
+	this->m_correctAnswerId = 0;
 }
 
-Question::Question(const std::string& question, const std::vector<std::string>& possibleAnswer)
+Question::Question(const std::string& question, const std::map<int, std::string>& possibleAnswer)
 {
 	this->m_question = question;
-	this->m_possibleAnswers = possibleAnswer;	
+	this->m_possibleAnswers = possibleAnswer;
+	this->m_correctAnswerId = 0;
 }
 
 std::string Question::getQuestion() const

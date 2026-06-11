@@ -314,7 +314,7 @@ std::vector<Question> SqliteDatabase::getQuestions(int questionNum) const
 				throw std::runtime_error("Error executing!");
 			}
 
-			Question currQuestion = Question(questionStr, answers);
+			currQuestion = Question(questionStr, answers);
 			qVector.push_back(currQuestion);
 
 			sqlite3_finalize(getAnswersStmt);
