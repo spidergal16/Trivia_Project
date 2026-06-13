@@ -12,6 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using System.Windows.Threading;
 
 namespace clientSideGUI
 {
@@ -20,6 +21,10 @@ namespace clientSideGUI
     /// </summary>
     public partial class GameScreen : Page
     {
+        private double _answerTimeout;
+        private DispatcherTimer _answerTimer;
+        private double _remainingTime;
+
         private Communicator Communicator
         {
             get
@@ -30,6 +35,10 @@ namespace clientSideGUI
         public GameScreen()
         {
             InitializeComponent();
+
+            _answerTimer = new DispatcherTimer();
+            _answerTimer.Interval = TimeSpan.FromSeconds(1);
+            _answerTimer.Tick += Timer_Tick;
         }
 
         private void LeaveGame(uint status)
@@ -80,6 +89,8 @@ namespace clientSideGUI
                 {
                     button.ClearValue(BackgroundProperty);
                 }
+
+
             });
         }
 
@@ -129,6 +140,23 @@ namespace clientSideGUI
                 string json = Serializer.SerializeSubmitAnswer(answerId);
                 Communicator.CreateThreadForSend(json, Constants.SUBMIT_ANSWER_CODE);
             }            
+        }
+
+        public void SetTimeout(double time)
+        {
+            this._answerTimeout = time;
+        }
+
+        private void Timer_Tick(object sender, EventArgs e)
+        {
+            _remainingTime--;
+
+            QuestionTimer.Text = TimeSpan.FromSeconds(_remainingTime).ToString(@"mm\:ss");
+
+            if(_remainingTime <= 0)
+            {
+                _answerTimer.Stop();
+            }
         }
     }
 }
