@@ -33,7 +33,7 @@ namespace clientSideGUI
 
         public void showHighScores(HighScoreResponse response)
         {
-            foreach(string user in response.Statistics)
+            foreach(string user in response.statistics)
             {
                 BestScores.Items.Add(user);
             }
