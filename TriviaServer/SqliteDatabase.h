@@ -29,11 +29,12 @@ public:
 	int getNumOfPlayerGames(const std::string& username) const override;
 	int getPlayerScore(const std::string& username) const override;
 	std::vector<std::string> getHighScores() const override;
+	int submitGameStatistics(const PlayerResults& data) override;
 
 private:
 	sqlite3* db;
 
-	void addQuestionsAndAnswersToTable() const;	
+	void addQuestionsAndAnswersToTable() const;
 
 	int getUserId(const std::string& username) const;
 };

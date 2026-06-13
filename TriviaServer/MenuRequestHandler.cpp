@@ -13,8 +13,7 @@ MenuRequestHandler::MenuRequestHandler(const LoggedUser& user, RequestHandlerFac
 
 bool MenuRequestHandler::isRequestRelevant(const RequestInfo& info) const
 {
-    int codeInt = static_cast<int>(static_cast<unsigned char>(info.buffer[0]));
-	return (codeInt >= LOGOUT_CODE && codeInt <= CREATE_ROOM_CODE);
+	return (info.id >= LOGOUT_CODE && info.id <= CREATE_ROOM_CODE);
 }
 
 RequestResult MenuRequestHandler::handleRequest(const RequestInfo& info)
@@ -127,7 +126,7 @@ RequestResult MenuRequestHandler::getPersonalStats(const RequestInfo& info)
 
 RequestResult MenuRequestHandler::getHighScore(const RequestInfo& info)
 {
-	vector<std::string> highScore;//get high score from statistics manager
+    vector<std::string> highScore = this->m_handlerFactory.getStatisticsManager().getHighScore();
     getHighScoreResponse response;
     response.statistics = highScore;
     response.status = 1;

@@ -1,4 +1,4 @@
-﻿using System;
+﻿﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -105,6 +105,9 @@ namespace clientSideGUI
                 return;
             }
 
+            var mainWindow = (MainWindow)Application.Current.MainWindow;
+            mainWindow.GameScreen.SetTimeout(response.answerTimeout);
+
             Application.Current.Dispatcher.Invoke(() =>
             {
                 ConnectedPlayersList.Items.Clear();
@@ -189,7 +192,7 @@ namespace clientSideGUI
 
             var mainWindow = (MainWindow)Application.Current.MainWindow;
 
-            NavigationService.Navigate(mainWindow.GameScreen);
+            NavigationService.Navigate(mainWindow.GameScreen);            
         }
     }
 }

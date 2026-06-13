@@ -8,12 +8,11 @@ StatisticsManager::StatisticsManager(IDatabase* database)
 
 std::vector<std::string> StatisticsManager::getHighScore()
 {
-	std::vector<std::string> highScorePLayers;
-	highScorePLayers.push_back("spider gal");
+	std::vector<std::string> highScorePLayers = this->m_database->getHighScores();
 	return highScorePLayers;
 }
 
-std::vector<std::string> StatisticsManager::getUserStatistics(std::string username)
+std::vector<std::string> StatisticsManager::getUserStatistics(const std::string& username)
 {
 	std::vector<std::string> stats;
 
