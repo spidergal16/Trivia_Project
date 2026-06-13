@@ -1,5 +1,6 @@
 #include "RoomAdminRequestHandler.h"
 #include "RequestHandlerFactory.h"
+#include "MenuRequestHandler.h"
 #include <algorithm>
 #include <iostream>
 
@@ -86,7 +87,7 @@ RequestResult RoomAdminRequestHandler::startGame(const RequestInfo& reqInfo)
     // Return status 1
     RequestResult result;
     result.response = JsonResponsePacketSerializer::serializeResponse(response);
-    result.newHandler = nullptr;
+    result.newHandler = this->m_handleFactory.createGameRequestHandler(m_user, m_room);
 
     return result;
 }

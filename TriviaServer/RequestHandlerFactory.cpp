@@ -1,11 +1,16 @@
+#include "RoomAdminRequestHandler.h"
+#include "RoomMemberRequestHandler.h"
 #include "RequestHandlerFactory.h"
+#include "GameRequestHandler.h"
+#include "MenuRequestHandler.h"
 #include "LoginRequestHandler.h"
 
-RequestHandlerFactory::RequestHandlerFactory() : m_loginManager(LoginManager(nullptr)), m_database(nullptr), m_StatisticsManager(StatisticsManager(nullptr))
+RequestHandlerFactory::RequestHandlerFactory() : m_loginManager(LoginManager(nullptr)), m_database(nullptr), m_StatisticsManager(StatisticsManager(nullptr)), m_gameManager(GameManager(nullptr))
 {
+	
 }
 
-RequestHandlerFactory::RequestHandlerFactory(IDatabase* database) : m_loginManager(LoginManager(database)), m_StatisticsManager(StatisticsManager(database))
+RequestHandlerFactory::RequestHandlerFactory(IDatabase* database) : m_loginManager(LoginManager(database)), m_StatisticsManager(StatisticsManager(database)), m_gameManager(GameManager(database))
 {
     m_database = database;
 }
@@ -47,3 +52,12 @@ RoomMemberRequestHandler* RequestHandlerFactory::createRoomMemberRequestHandler(
     return new RoomMemberRequestHandler(room, user, this->m_roomManager, *this);
 }
 
+GameRequestHandler* RequestHandlerFactory::createGameRequestHandler(LoggedUser user, Room& room)
+{
+	return new GameRequestHandler(user, *this, room);
+}
+
+GameManager& RequestHandlerFactory::getGameManager()
+{
+    return this->m_gameManager;
+}

@@ -1,16 +1,22 @@
 #include "GameRequestHandler.h"
+#include "MenuRequestHandler.h"
 #include <iostream>
 
-bool GameRequestHandler::isRequestRelevant(RequestInfo info)
+GameRequestHandler::GameRequestHandler(LoggedUser user, RequestHandlerFactory& factory, Room& room) : m_user(user), m_handlerFacroty(factory), m_gameManager(factory.getGameManager()), m_game(m_gameManager.createGame(room))
+{
+	std::cout << "created game with id: " << m_game.getGameId() << std::endl;
+}
+
+bool GameRequestHandler::isRequestRelevant(const RequestInfo& info) const
 {
     int codeInt = static_cast<int>(static_cast<unsigned char>(info.buffer[0]));
     return (codeInt >= GET_GAME_RESULTS_CODE && codeInt <= LEAVE_GAME_CODE);
 }
 
-RequestResult GameRequestHandler::handleRequest(RequestInfo info)
+RequestResult GameRequestHandler::handleRequest(const RequestInfo& info)
 {
     int codeInt = static_cast<int>(static_cast<unsigned char>(info.buffer[0]));
-    std::cout << "handling menu request with code: " << codeInt << std::endl;
+    std::cout << "handling game request with code: " << codeInt << std::endl;
     switch (codeInt)
     {
         case GET_QUESTION_CODE:
@@ -62,7 +68,7 @@ RequestResult GameRequestHandler::submitAnswer(RequestInfo info)
 	Question currentQuestion = m_game.getQuestionForUser(m_user.getUsername());
 
     SubmitAnswerResponse response;
-	response.correctAnswerId = currentQuestion.getCorrectAnswer();
+    response.correctAnswerId = currentQuestion.getCorrectAnswerId();
     response.status = 1;
 
     Buffer responseBuffer = JsonResponsePacketSerializer::serializeResponse(response);

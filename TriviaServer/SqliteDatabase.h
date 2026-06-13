@@ -21,7 +21,7 @@ public:
 	bool doesUserExist(const std::string& username) const override;
 	bool doesPasswordMatch(const std::string& username, const std::string& passwrod) const override;
 	int addNewUser(const std::string& username, const std::string& password, const std::string& email) const override;
-	std::vector<Question> getQuestions(int questionNum) const override;
+	std::vector<Question> getQuestions(const unsigned int) const override;
 
 	float getPlayerAverageAnswerTime(const std::string& username) const override;
 	int getNumOfCorrectAnswers(const std::string& username) const override;

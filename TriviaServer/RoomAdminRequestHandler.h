@@ -3,6 +3,8 @@
 #include "IRequestHandler.h"
 #include "RoomManager.h"
 #include "Room.h"
+#include "LoggedUser.h"
+#include "GameRequestHandler.h"
 
 class RequestHandlerFactory;
 

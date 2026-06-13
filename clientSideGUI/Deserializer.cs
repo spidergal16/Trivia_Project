@@ -1,10 +1,12 @@
-﻿using System;
+﻿using Microsoft.VisualBasic;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Interop;
 
 namespace clientSideGUI
 {
@@ -83,6 +85,7 @@ namespace clientSideGUI
 
         public static LeaveGameResponse HandleLeaveGameResponse(string buffer)
         {
+            MessageBox.Show(buffer);
             LeaveGameResponse response = JsonSerializer.Deserialize<LeaveGameResponse>(buffer);
             return response;
         }
