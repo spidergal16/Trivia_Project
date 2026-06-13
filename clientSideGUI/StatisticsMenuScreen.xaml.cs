@@ -54,10 +54,12 @@ namespace clientSideGUI
             NavigationService.Navigate(mainWindow.HighScoresPage);
         }
 
-        public void handleHighScoreResponse(string buffer)
+        public void HandleHighScoreResponse(string buffer)
         {
             HighScoreResponse response = Deserializer.HandleHighScoreResponse(buffer);
-            MessageBox.Show(string.Join(Environment.NewLine, response.Statistics));
+            var mainWindow = (MainWindow)Application.Current.MainWindow;
+            mainWindow.HighScoresPage.showHighScores(response);
+
         }
     }
 }
