@@ -24,8 +24,8 @@ bool SqliteDatabase::open()
 		// Create the users' table
 		const char* createUsersTable = "CREATE TABLE USERS (ID INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, USERNAME TEXT NOT NULL, PASSWORD TEXT NOT NULL, EMAIL TEXT NOT NULL);";
 
-		char** errMessage = nullptr;
-		res = sqlite3_exec(db, createUsersTable, nullptr, nullptr, errMessage);
+		char* errMessage = nullptr;
+		res = sqlite3_exec(db, createUsersTable, nullptr, nullptr, &errMessage);
 		if (res != SQLITE_OK)
 		{
 			return false;
@@ -34,7 +34,7 @@ bool SqliteDatabase::open()
 		// Create questions table
 		const char* createQuestionsTable = "CREATE TABLE QUESTIONS (ID INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, QUESTION_TEXT TEXT NOT NULL);";
 		errMessage = nullptr;
-		res = sqlite3_exec(db, createQuestionsTable, nullptr, nullptr, errMessage);
+		res = sqlite3_exec(db, createQuestionsTable, nullptr, nullptr, &errMessage);
 		if (res != SQLITE_OK)
 		{
 			return false;
@@ -43,7 +43,7 @@ bool SqliteDatabase::open()
 		// Create answers table
 		const char* createAnswersTable = "CREATE TABLE ANSWERS (ID INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, QUESTION_ID INTEGER NOT NULL, ANSWER_TEXT TEXT NOT NULL, IS_RIGHT INTEGER, FOREIGN KEY(QUESTION_ID) REFERENCES QUESTIONS(ID));";
 		errMessage = nullptr;
-		res = sqlite3_exec(db, createAnswersTable, nullptr, nullptr, errMessage);
+		res = sqlite3_exec(db, createAnswersTable, nullptr, nullptr, &errMessage);
 		if (res != SQLITE_OK)
 		{
 			return false;
@@ -55,7 +55,7 @@ bool SqliteDatabase::open()
 		// Create statistics table
 		const char* createStatisticsTable = "CREATE TABLE STATISTICS (ID INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, USER_ID INTEGER NOT NULL, ANSWERS_NUM INTEGER, CORRECT_ANSWERS_NUM INTEGER, AVERAGE_TIME FLOAT, GAMES_NUM INTEGER, FOREIGN KEY(USER_ID) REFERENCES USERS(ID));";
 		errMessage = nullptr;
-		res = sqlite3_exec(db, createStatisticsTable, nullptr, nullptr, errMessage);
+		res = sqlite3_exec(db, createStatisticsTable, nullptr, nullptr, &errMessage);
 		if (res != SQLITE_OK)
 		{
 			return false;
