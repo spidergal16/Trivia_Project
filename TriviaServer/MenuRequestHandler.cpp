@@ -126,7 +126,7 @@ RequestResult MenuRequestHandler::getPersonalStats(const RequestInfo& info)
 
 RequestResult MenuRequestHandler::getHighScore(const RequestInfo& info)
 {
-	vector<std::string> highScore;//get high score from statistics manager
+    vector<std::string> highScore = this->m_handlerFactory.getStatisticsManager().getHighScore();
     getHighScoreResponse response;
     response.statistics = highScore;
     response.status = 1;

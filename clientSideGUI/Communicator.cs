@@ -128,7 +128,7 @@ namespace clientSideGUI
                         break;
 
                     case Constants.GET_HIGH_SCORE_CODE:
-                        mainWindow.StatisticsPage.handleHighScoreResponse(responseContentStr);
+                        mainWindow.StatisticsPage.HandleHighScoreResponse(responseContentStr);
                         break;
 
                     case Constants.LEAVE_ROOM_CODE:

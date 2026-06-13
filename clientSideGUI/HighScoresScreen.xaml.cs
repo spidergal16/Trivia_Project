@@ -30,5 +30,13 @@ namespace clientSideGUI
 
             NavigationService.Navigate(mainWindow.MainMenuPage);
         }
+
+        public void showHighScores(HighScoreResponse response)
+        {
+            foreach(string user in response.statistics)
+            {
+                BestScores.Items.Add(user);
+            }
+        }
     }
 }
