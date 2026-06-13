@@ -48,6 +48,7 @@ namespace clientSideGUI
         public void handleLeaveGameResponse(string buffer)
         {
             LeaveGameResponse response = Deserializer.HandleLeaveGameResponse(buffer);
+            MessageBox.Show("leave game request status:" + response.status);
             LeaveGame(response.status);
         }
 

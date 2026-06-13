@@ -241,8 +241,9 @@ int SqliteDatabase::addNewUser(const std::string& username, const std::string& p
 	return newId;
 }
 
-std::vector<Question> SqliteDatabase::getQuestions(int questionNum) const
+std::vector<Question> SqliteDatabase::getQuestions(const unsigned int questionNum) const
 {
+	std::cout << "Getting questions from DB..." << std::endl;
 	int res = 0;
 	std::vector<Question> qVector;		
 
@@ -285,12 +286,12 @@ std::vector<Question> SqliteDatabase::getQuestions(int questionNum) const
 			sqlite3_bind_int(getAnswersStmt, 1, questionId);
 
 			int answerIndex = 0;
-			std::map<int, std::string> answers;
+			std::map<unsigned int, std::string> answers;
 			Question currQuestion = Question(questionStr, answers);
 
 			while ((answerRes = sqlite3_step(getAnswersStmt)) == SQLITE_ROW)
 			{
-				int answerId = sqlite3_column_int(getAnswersStmt, 0);
+				unsigned int answerId = sqlite3_column_int(getAnswersStmt, 0);
 
 				const unsigned char* rawAnswerColumn = sqlite3_column_text(getAnswersStmt, 1);
 

@@ -64,7 +64,7 @@ std::vector<unsigned char> Helper::getMessage(SOCKET sc, int* codeInput)
 	delete[] codeChar;
 
 	std::cout << "checking code: " << codeInt << std::endl;
-	if ((codeInt < LOGIN_CODE || codeInt > GET_ROOM_STATE_REQUEST) && (codeInt != ERROR_CODE))
+	if ((codeInt < LOGIN_CODE || codeInt > GET_GAME_RESULTS_CODE) && (codeInt != ERROR_CODE))
 	{
 		std::cout << codeInt << std::endl;
 		throw std::runtime_error("Invalid Code!");

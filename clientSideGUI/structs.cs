@@ -122,7 +122,7 @@ namespace clientSideGUI
 
     public class LeaveGameResponse
     {
-        public uint status;
+        public uint status { get; set; }
     }
 
     public class GetQuestionResponse

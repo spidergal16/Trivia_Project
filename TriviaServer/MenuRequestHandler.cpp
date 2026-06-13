@@ -1,5 +1,8 @@
 #include "MenuRequestHandler.h"
 #include "RequestHandlerFactory.h"
+#include "LoginRequestHandler.h"
+#include "RoomAdminRequestHandler.h"
+#include "RoomMemberRequestHandler.h"
 #include <iostream>
 
 unsigned int MenuRequestHandler::roomId = 0;
