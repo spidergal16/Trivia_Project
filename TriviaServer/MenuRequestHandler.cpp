@@ -13,7 +13,8 @@ MenuRequestHandler::MenuRequestHandler(const LoggedUser& user, RequestHandlerFac
 
 bool MenuRequestHandler::isRequestRelevant(const RequestInfo& info) const
 {
-	return (info.id >= LOGOUT_CODE && info.id <= CREATE_ROOM_CODE);
+    int codeInt = static_cast<int>(static_cast<unsigned char>(info.buffer[0]));
+	return (codeInt >= LOGOUT_CODE && codeInt <= CREATE_ROOM_CODE);
 }
 
 RequestResult MenuRequestHandler::handleRequest(const RequestInfo& info)
