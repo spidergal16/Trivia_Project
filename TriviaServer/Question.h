@@ -8,15 +8,15 @@ class Question
 {
 public:
 	Question();
-	Question(const std::string& question, const std::map<int, std::string>& possibleAnswer);
+	Question(const std::string& question, const std::map<unsigned int, std::string>& possibleAnswer);
 	std::string getQuestion() const;
-	std::map<int, std::string> getPossibleAnswers() const;
+	std::map<unsigned int, std::string> getPossibleAnswers() const;
 	int getCorrectAnswerId() const;
 	void setCorrectAnswerId(int correctId);
 	void addAnswer(int answerId, std::string answerText);
 
 private:
 	std::string m_question;
-	std::map<int, std::string> m_possibleAnswers;
+	std::map<unsigned int, std::string> m_possibleAnswers;
 	int m_correctAnswerId;
 };

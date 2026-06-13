@@ -10,7 +10,7 @@ string LoggedUser::getUsername() const
 	return this->m_username;
 }
 
-bool LoggedUser::operator==(const LoggedUser& otherUser) const
+bool LoggedUser::operator<(const LoggedUser& other) const
 {
-	return this->m_username == otherUser.m_username;
+	return m_username < other.getUsername();
 }

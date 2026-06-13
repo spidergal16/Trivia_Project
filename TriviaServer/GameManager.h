@@ -9,6 +9,7 @@
 class GameManager
 {
 public:
+	GameManager(IDatabase* database);
 	Game createGame(Room& room);
 	void deleteGame(int gameId);
 

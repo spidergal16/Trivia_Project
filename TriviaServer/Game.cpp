@@ -37,7 +37,7 @@ Question& Game::getQuestionForUser(std::string username)
     throw std::runtime_error("player not found");
 }
 
-void Game::submitAnswer(std::string username, std::string answer)
+void Game::submitAnswer(std::string username, unsigned int answerId)
 {
     for (auto& player : m_players)
     {
@@ -45,7 +45,7 @@ void Game::submitAnswer(std::string username, std::string answer)
         {
             GameData& data = player.second;
 
-            bool isCorrect = (answer == data.currentQuestion.getCorrectAnswer());
+            bool isCorrect = (answerId == data.currentQuestion.getCorrectAnswerId());
 
             if (isCorrect)
             {

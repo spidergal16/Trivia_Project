@@ -1,5 +1,6 @@
 #include "RoomMemberRequestHandler.h"
 #include "RequestHandlerFactory.h"
+#include "MenuRequestHandler.h"
 #include <algorithm>
 
 RequestResult RoomMemberRequestHandler::leaveRoom(const RequestInfo& reqInfo)

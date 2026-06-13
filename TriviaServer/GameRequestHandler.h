@@ -3,12 +3,15 @@
 #include "RequestHandlerFactory.h"
 #include "GameManager.h"
 #include "JsonResponsePacketSerializer.h"
+#include "Structs.h"
+#include "IRequestHandler.h"
 
-class GameRequestHandler
+class GameRequestHandler : public IRequestHandler
 {
 public:
-	bool isRequestRelevant(RequestInfo info);
-	RequestResult handleRequest(RequestInfo info);
+	GameRequestHandler(LoggedUser user, RequestHandlerFactory& factory, Room& room);
+	bool isRequestRelevant(const RequestInfo& info) const override;
+	RequestResult handleRequest(const RequestInfo& reqInfo) override;
 
 private:
 	RequestResult getQuestion(RequestInfo info);
@@ -16,8 +19,8 @@ private:
 	RequestResult getGameResults(RequestInfo info);
 	RequestResult leaveGame(RequestInfo info);
 
-	Game& m_game;
 	LoggedUser m_user;
-	GameManager& m_gameManager;
 	RequestHandlerFactory& m_handlerFacroty;
+	GameManager& m_gameManager;
+	Game m_game;
 };

@@ -207,7 +207,7 @@ Buffer JsonResponsePacketSerializer::serializeResponse(LeaveRoomResponse respons
 Buffer JsonResponsePacketSerializer::serializeResponse(GetGameResultsResponse response)
 {
     Buffer buffer;
-    Byte msgCode = static_cast<Byte>(GET_GAME_RESULT_REQUEST);
+    Byte msgCode = static_cast<Byte>(GET_GAME_RESULTS_CODE);
     json j = json{ {"status", response.status}, {"results", response.results}};
 
     buildBuffer(buffer, msgCode, j);
@@ -218,7 +218,7 @@ Buffer JsonResponsePacketSerializer::serializeResponse(GetGameResultsResponse re
 Buffer JsonResponsePacketSerializer::serializeResponse(SubmitAnswerResponse response)
 {
     Buffer buffer;
-    Byte msgCode = static_cast<Byte>(SUBMIT_ANSWER_REQUEST);
+    Byte msgCode = static_cast<Byte>(SUBMIT_ANSWER_CODE);
     json j = json{ {"status", response.status}, {"correctAnswerId", response.correctAnswerId} };
 
     buildBuffer(buffer, msgCode, j);
@@ -229,7 +229,7 @@ Buffer JsonResponsePacketSerializer::serializeResponse(SubmitAnswerResponse resp
 Buffer JsonResponsePacketSerializer::serializeResponse(GetQuestionResponse response)
 {
     Buffer buffer;
-    Byte msgCode = static_cast<Byte>(GET_QUESTION_REQUEST);
+    Byte msgCode = static_cast<Byte>(GET_QUESTION_CODE);
     json j = json{ {"status", response.status}, {"question", response.question}, {"answers", response.answers}};
 
     buildBuffer(buffer, msgCode, j);
@@ -240,7 +240,7 @@ Buffer JsonResponsePacketSerializer::serializeResponse(GetQuestionResponse respo
 Buffer JsonResponsePacketSerializer::serializeResponse(LeaveGameResponse response)
 {
     Buffer buffer;
-    Byte msgCode = static_cast<Byte>(LEAVE_GAME_REQUEST);
+    Byte msgCode = static_cast<Byte>(LEAVE_GAME_CODE);
     json j = json{ {"status", response.status} };
 
     buildBuffer(buffer, msgCode, j);
