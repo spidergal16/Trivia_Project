@@ -1,15 +1,22 @@
 #include "GameManager.h"
 #include <iostream>
 
-unsigned int currentId = 1;
-
 GameManager::GameManager(IDatabase* database)
 {
 	m_database = database;
 }
 
-Game GameManager::createGame(Room& room)
-{
+Game& GameManager::createGame(Room& room)
+{    
+    unsigned int roomId = room.getMetadata().id;
+
+    std::lock_guard<std::mutex> lock(m_gameMutex);
+    if (m_games.find(roomId) != m_games.end())
+    {
+        std::cout << "A game was already created" << std::endl;
+        return m_games.at(roomId);
+    }
+
 	std::cout << "creating game..." << std::endl;
     std::cout << "num of questions needed: " << room.getMetadata().numOfQuestionsInGame << std::endl;
 	std::vector<Question> questions = m_database->getQuestions(room.getMetadata().numOfQuestionsInGame);
@@ -17,22 +24,19 @@ Game GameManager::createGame(Room& room)
 	std::vector<LoggedUser> users = room.getLoggedUsersVector();
     std::cout << "2" << std::endl;    
 
-	Game newGame(questions, users, currentId);
+	Game newGame(questions, users, roomId);
     std::cout << "3" << std::endl;
-	m_games.push_back(newGame);
-	currentId++;
+    m_games.insert({ roomId, newGame });
 
-	return newGame;
+	return m_games.at(roomId);
 }
 
 void GameManager::deleteGame(int gameId)
 {
-    for (auto it = m_games.begin(); it != m_games.end(); ++it)
-    {
-        if (it->getGameId() == gameId)
-        {
-            m_games.erase(it);
-            return;
-        }
-    }
+    m_games.erase(gameId);
+}
+
+void GameManager::submitGameStatsToDB(const PlayerResults& data)
+{
+    this->m_database->submitGameStatistics(data);
 }

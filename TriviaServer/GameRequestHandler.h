@@ -22,5 +22,5 @@ private:
 	LoggedUser m_user;
 	RequestHandlerFactory& m_handlerFacroty;
 	GameManager& m_gameManager;
-	Game m_game;
+	Game& m_game;
 };

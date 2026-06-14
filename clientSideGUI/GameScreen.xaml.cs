@@ -48,7 +48,22 @@ namespace clientSideGUI
             if (status == 1)
             {
                 var mainWindow = (MainWindow)Application.Current.MainWindow;
-                NavigationService.Navigate(mainWindow.MainMenuPage);
+
+                if (this.NavigationService != null)
+                {
+                    NavigationService.Navigate(mainWindow.MainMenuPage);
+                }
+
+                else if(mainWindow.Content is Page currentPage && currentPage.NavigationService != null)
+                {
+                    currentPage.NavigationService.Navigate(mainWindow.MainMenuPage);
+                }
+
+                else
+                {
+                    mainWindow.Content = mainWindow.MainMenuPage;
+                }
+                
             }
             else
             {
@@ -71,7 +86,9 @@ namespace clientSideGUI
             {
                 if(response.answers == null || response.answers.Count < 4)
                 {
-                    Communicator.CreateThreadForSend("", Constants.GET_GAME_RESULT_CODE);
+                    var mainWindow = (MainWindow)Application.Current.MainWindow;
+                    NavigationService.Navigate(mainWindow.AfterGamePage);
+                    mainWindow.AfterGamePage.StartResultsUpdate();
                     return;
                 }    
 
@@ -154,6 +171,8 @@ namespace clientSideGUI
 
         public void LeaveButton_Click(object sender, EventArgs e)
         {
+            _answerTimer.Stop();
+
             Communicator.CreateThreadForSend("", Constants.LEAVE_GAME_CODE);
         }
 

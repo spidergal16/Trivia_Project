@@ -79,6 +79,8 @@ RequestResult RoomAdminRequestHandler::closeRoom(const RequestInfo& reqInfo)
 
 RequestResult RoomAdminRequestHandler::startGame(const RequestInfo& reqInfo)
 {
+    m_handleFactory.getGameManager().createGame(m_room);
+
 	m_room.getMetadata().hasGameBegun = true;
     StartGameResponse response;
     response.status = 1;

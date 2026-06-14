@@ -5,12 +5,12 @@
 #include "MenuRequestHandler.h"
 #include "LoginRequestHandler.h"
 
-RequestHandlerFactory::RequestHandlerFactory() : m_loginManager(LoginManager(nullptr)), m_database(nullptr), m_StatisticsManager(StatisticsManager(nullptr)), m_gameManager(GameManager(nullptr))
+RequestHandlerFactory::RequestHandlerFactory() : m_loginManager(nullptr), m_database(nullptr), m_StatisticsManager(nullptr), m_gameManager(nullptr)
 {
 	
 }
 
-RequestHandlerFactory::RequestHandlerFactory(IDatabase* database) : m_loginManager(LoginManager(database)), m_StatisticsManager(StatisticsManager(database)), m_gameManager(GameManager(database))
+RequestHandlerFactory::RequestHandlerFactory(IDatabase* database) : m_loginManager(database), m_StatisticsManager(database), m_gameManager(database)
 {
     m_database = database;
 }
