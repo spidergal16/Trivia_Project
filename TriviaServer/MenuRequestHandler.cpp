@@ -171,8 +171,9 @@ RequestResult MenuRequestHandler::createRoom(const RequestInfo& info)
     unsigned int numOfQuestionsInGame = request.questionCount;
     unsigned int timePerQuestion = request.questionTimeout;
     unsigned int isActive = 1;
+	bool hasGameBegun = false;
 
-    RoomData roomData{roomId, roomName, maxPlayers, numOfQuestionsInGame, timePerQuestion, isActive};
+    RoomData roomData{roomId, roomName, maxPlayers, numOfQuestionsInGame, timePerQuestion, isActive, hasGameBegun};
 
 	this->m_handlerFactory.getRoomManager().createRoom(this->m_user, roomData);
     Room& room = this->m_handlerFactory.getRoomManager().getRoom(roomId);

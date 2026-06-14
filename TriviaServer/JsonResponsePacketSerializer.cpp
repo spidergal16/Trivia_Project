@@ -9,7 +9,8 @@ void to_json(json& j, const RoomData& room)
         {"maxPlayers", room.maxPlayers},
         {"numOfQuestionsInGame", room.numOfQuestionsInGame},
         {"timePerQuestion", room.timePerQuestion},
-        {"isActive", room.isActive}
+        {"isActive", room.isActive},
+        {"hasGameBegun", room.hasGameBegun}
     };
 }
 

@@ -55,7 +55,7 @@ namespace clientSideGUI
 
                 foreach (RoomData room in response.rooms)
                 {
-                    if (room.isActive == 1)
+                    if (room.isActive == 1 && room.hasGameBegun == false)
                     {
                         AvailableRoomsList.Items.Add(room);                        
                     }
@@ -96,6 +96,8 @@ namespace clientSideGUI
                 MessageBox.Show("Failed to join room");
                 return;
             }
+
+            MessageBox.Show("good, should refresh room");
 
             var mainWindow = (MainWindow)Application.Current.MainWindow;
 

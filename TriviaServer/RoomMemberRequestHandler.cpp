@@ -1,7 +1,9 @@
 #include "RoomMemberRequestHandler.h"
 #include "RequestHandlerFactory.h"
 #include "MenuRequestHandler.h"
+#include "GameRequestHandler.h"
 #include <algorithm>
+#include <iostream>
 
 RequestResult RoomMemberRequestHandler::leaveRoom(const RequestInfo& reqInfo)
 {
@@ -37,14 +39,21 @@ RequestResult RoomMemberRequestHandler::getRoomState(const RequestInfo& reqInfo)
 
     // Build the response
     GetRoomStateResponse responseInfo;
-    responseInfo.status = status;   
+    responseInfo.status = status;
+
+    RequestResult result;
 
     if(status == 1)
     {
-        responseInfo.hasGameBegun = this->m_room.isActive();
+		responseInfo.hasGameBegun = this->m_room.getMetadata().hasGameBegun;
         responseInfo.players = this->m_room.getAllUsers();
         responseInfo.questionsCount = this->m_room.getMetadata().numOfQuestionsInGame;
         responseInfo.answerTimeout = this->m_room.getMetadata().timePerQuestion;
+
+        if (responseInfo.hasGameBegun == true)
+        {
+            result.newHandler = m_handleFactory.createGameRequestHandler(m_user, m_room);
+        }
 	}
     else
     {
@@ -52,13 +61,12 @@ RequestResult RoomMemberRequestHandler::getRoomState(const RequestInfo& reqInfo)
         responseInfo.players = std::vector<string>();
         responseInfo.questionsCount = 0;
         responseInfo.answerTimeout = 0;
+        result.newHandler = m_handleFactory.createMenuRequestHandler(m_user);
     }
 
     // Build the result and return it
     Buffer responseBuffer = JsonResponsePacketSerializer::serializeResponse(responseInfo);
-    RequestResult result;
     result.response = responseBuffer;
-    result.newHandler = nullptr;
 
     return result;
 }
@@ -80,7 +88,7 @@ RequestResult RoomMemberRequestHandler::handleRequest(const RequestInfo& reqInfo
     }
 
     int codeInt = static_cast<int>(static_cast<unsigned char>(reqInfo.buffer[0]));
-
+    std::cout << "room member handling code: " << codeInt << std::endl;
     switch (codeInt)
     {
     case LEAVE_ROOM_CODE:

@@ -47,6 +47,7 @@ struct RoomData
 	unsigned int numOfQuestionsInGame;
 	unsigned int timePerQuestion;
 	unsigned int isActive;
+	bool hasGameBegun;
 };
 
 struct PlayerResults
@@ -178,7 +179,6 @@ struct GetRoomStateResponse
 	unsigned int questionsCount;
 	int answerTimeout;
 };
-
 
 struct LeaveRoomResponse
 {

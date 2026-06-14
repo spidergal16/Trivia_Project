@@ -44,7 +44,7 @@ RequestResult RoomAdminRequestHandler::getRoomState(const RequestInfo& reqInfo)
     // Build the response
     GetRoomStateResponse responseInfo;
     responseInfo.status = status;
-    responseInfo.hasGameBegun = this->m_room.isActive();
+    responseInfo.hasGameBegun = !this->m_room.isActive();
     responseInfo.players = this->m_room.getAllUsers();
     responseInfo.questionsCount = roomData.numOfQuestionsInGame;
     std::cout << "room addr: " << &(this->m_room) << std::endl;
@@ -72,7 +72,6 @@ RequestResult RoomAdminRequestHandler::closeRoom(const RequestInfo& reqInfo)
     // Return result
     RequestResult result;
     result.response = JsonResponsePacketSerializer::serializeResponse(response);
-    std::cout << "asd" << std::endl;
     result.newHandler = this->m_handleFactory.createMenuRequestHandler(this->m_user);
 
     return result;
@@ -80,8 +79,8 @@ RequestResult RoomAdminRequestHandler::closeRoom(const RequestInfo& reqInfo)
 
 RequestResult RoomAdminRequestHandler::startGame(const RequestInfo& reqInfo)
 {
+	m_room.getMetadata().hasGameBegun = true;
     StartGameResponse response;
-
     response.status = 1;
 
     // Return status 1

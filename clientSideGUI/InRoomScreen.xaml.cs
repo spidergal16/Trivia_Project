@@ -105,6 +105,14 @@ namespace clientSideGUI
                 return;
             }
 
+            if(response.hasGameBegun == true)
+            {
+                _keepRefresh = false;
+                var mainWindow = (MainWindow)Application.Current.MainWindow;
+                NavigationService.Navigate(mainWindow.GameScreen);
+                return;
+            }
+
             Application.Current.Dispatcher.Invoke(() =>
             {
                 ConnectedPlayersList.Items.Clear();
@@ -148,7 +156,6 @@ namespace clientSideGUI
                 {
                     string json = Serializer.SerializeGetPlayersInRoom(_roomId);
                     Communicator.CreateThreadForSend(json, Constants.GET_ROOM_STATE_REQUEST);
-
                 });
 
                 Thread.Sleep(3000);
