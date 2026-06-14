@@ -51,7 +51,7 @@ void Game::submitAnswer(std::string username, unsigned int answerId)
             double updatedAverageTime = (prevAnswersTime + currentAnswerTime) / (double)(data.correctAnswerCount + data.wrongAnswerCount + 1);
             data.averageAnswerTime = updatedAverageTime;            
 
-            bool isCorrect = (answerId == data.currentQuestion.getCorrectAnswerId());
+            bool isCorrect = (answerId == data.currentQuestion.getCorrectAnswerId());            
 
             if (isCorrect)
             {

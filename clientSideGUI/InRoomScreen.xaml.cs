@@ -106,10 +106,11 @@ namespace clientSideGUI
                 return;
             }
 
-            if(response.hasGameBegun == true)
+            if(response.hasGameBegun)
             {
                 _keepRefresh = false;
                 NavigationService.Navigate(mainWindow.GameScreen);
+                Communicator.CreateThreadForSend("", Constants.GET_QUESTION_CODE);
                 return;
             }
 
