@@ -131,7 +131,7 @@ bool SqliteDatabase::doesPasswordMatch(const std::string& username, const std::s
 	sqlite3_stmt* getPassword;
 	int execRes = 0;
 	int bindRes = 0;
-	bool matches = false;	
+	bool matches = false;
 	std::string tablePasswordStr = "";
 
 	std::string getPasswordStr = "SELECT PASSWORD FROM USERS WHERE USERNAME = ?1 LIMIT 1;";
@@ -188,7 +188,7 @@ bool SqliteDatabase::doesPasswordMatch(const std::string& username, const std::s
 int SqliteDatabase::addNewUser(const std::string& username, const std::string& password, const std::string& email) const
 {
 	sqlite3_stmt* insertUser;
-	int execRes = 0;	
+	int execRes = 0;
 	int bindRes = 0;
 	int newId = -1;
 
@@ -244,17 +244,17 @@ int SqliteDatabase::addNewUser(const std::string& username, const std::string& p
 std::list<Question> SqliteDatabase::getQuestions(int questionNum) const
 {
 	int res = 0;
-	std::list<Question> qList;		
+	std::list<Question> qList;
 
 	// Querry to get the questions
 	std::string getQuestionsQuerry = "SELECT ID, QUESTION_TEXT FROM QUESTIONS LIMIT ?1;";
 	sqlite3_stmt* stmt = nullptr;
 
 	if (sqlite3_prepare_v2(db, getQuestionsQuerry.c_str(), -1, &stmt, nullptr) != SQLITE_OK)
-	{		
+	{
 		throw std::runtime_error("Error while preparing the statement!");
 	}
-	
+
 	// Bind the statement
 	sqlite3_bind_int(stmt, 1, questionNum);
 
@@ -270,14 +270,14 @@ std::list<Question> SqliteDatabase::getQuestions(int questionNum) const
 		{
 			int answerRes = 0;
 
-			std::string questionStr = reinterpret_cast<const char*>(rawColumn);			
-			
+			std::string questionStr = reinterpret_cast<const char*>(rawColumn);
+
 			// Querry to get the answers
 			std::string getAnswersQuerry = "SELECT ANSWER_TEXT FROM ANSWERS WHERE QUESTION_ID = ?1;";
 			sqlite3_stmt* getAnswersStmt = nullptr;
 
 			if (sqlite3_prepare_v2(db, getAnswersQuerry.c_str(), -1, &getAnswersStmt, nullptr) != SQLITE_OK)
-			{				
+			{
 				sqlite3_finalize(stmt);
 				throw std::runtime_error("Error while preparing the statement!");
 			}
@@ -348,13 +348,14 @@ float SqliteDatabase::getPlayerAverageAnswerTime(const std::string& username) co
 
 	if (execRes == SQLITE_ROW)
 	{
-		averageTime = sqlite3_column_double(getAvgTime, 0);	
+		averageTime = sqlite3_column_double(getAvgTime, 0);
 	}
 
 	else if (execRes == SQLITE_DONE)
 	{
 		sqlite3_finalize(getAvgTime);
-		throw std::runtime_error("Error: User statistics not found!");
+		std::cout << "Error: User statistics not found!" << std::endl;
+		return 0;
 	}
 
 	else
@@ -398,7 +399,8 @@ int SqliteDatabase::getNumOfCorrectAnswers(const std::string& username) const
 	else if (execRes == SQLITE_DONE)
 	{
 		sqlite3_finalize(getCorrectAnswers);
-		throw std::runtime_error("Error: User not found!");
+		std::cout << "Error: User statistics not found!" << std::endl;
+		return 0;
 	}
 
 	else
@@ -442,7 +444,8 @@ int SqliteDatabase::getNumOfTotalAnswers(const std::string& username) const
 	else if (execRes == SQLITE_DONE)
 	{
 		sqlite3_finalize(getAnswersNum);
-		throw std::runtime_error("Error: User not found!");
+		std::cout << "Error: User statistics not found!" << std::endl;
+		return 0;
 	}
 
 	else
@@ -486,7 +489,8 @@ int SqliteDatabase::getNumOfPlayerGames(const std::string& username) const
 	else if (execRes == SQLITE_DONE)
 	{
 		sqlite3_finalize(getGamesNum);
-		throw std::runtime_error("Error: User not found!");
+		std::cout << "Error: User statistics not found!" << std::endl;
+		return 0;
 	}
 
 	else
@@ -501,7 +505,7 @@ int SqliteDatabase::getNumOfPlayerGames(const std::string& username) const
 }
 
 int SqliteDatabase::getPlayerScore(const std::string& username) const
-{	
+{
 	const float ACCURACY_WEIGHT = 80;
 	const float SPEED_WEIGHT = 20;
 	const float BONUS_TIME_LIMIT = 20;
@@ -512,7 +516,7 @@ int SqliteDatabase::getPlayerScore(const std::string& username) const
 		return 0;
 	}
 
-	int correctAnswersNum = getNumOfCorrectAnswers(username);	
+	int correctAnswersNum = getNumOfCorrectAnswers(username);
 	float avgTime = getPlayerAverageAnswerTime(username);
 
 	// Get score for the accuracy
@@ -528,7 +532,7 @@ int SqliteDatabase::getPlayerScore(const std::string& username) const
 
 	// Get and return total score
 	int playerScore = static_cast<int>(std::round(accuracyScore + speedScore));
-	
+
 	if (playerScore < 0)
 	{
 		return 0;
@@ -546,7 +550,7 @@ std::vector<std::string> SqliteDatabase::getHighScores() const
 {
 	std::vector<std::pair<std::string, int>> usernameScores;
 
-	int res = 0;	
+	int res = 0;
 
 	// Querry to get the usernames
 	std::string getUsernamesQuerry = "SELECT USERNAME FROM USERS;";
@@ -585,7 +589,7 @@ std::vector<std::string> SqliteDatabase::getHighScores() const
 					usernameScores.emplace_back(username, score);
 				}
 			}
-		}
+		}	
 	}	
 
 	if (res != SQLITE_DONE)
