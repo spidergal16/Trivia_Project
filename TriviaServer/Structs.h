@@ -2,6 +2,7 @@
 #include <string>
 #include <vector>
 #include <ctime>
+#include <chrono>
 #include "Question.h"
 
 class IRequestHandler;
@@ -54,7 +55,7 @@ struct PlayerResults
 	std::string username;
 	unsigned int correctAnswerCount;
 	unsigned int wrongAnswerCount;
-	unsigned int averageAnswerTime;
+	double averageAnswerTime;
 };
 
 struct ErrorResponse
@@ -214,5 +215,7 @@ struct GameData
 	Question currentQuestion;
 	unsigned int correctAnswerCount;
 	unsigned int wrongAnswerCount;
-	unsigned int averangeAnswerTime;
+	double averageAnswerTime;
+
+	std::chrono::time_point<std::chrono::steady_clock> questionSentTime;
 };

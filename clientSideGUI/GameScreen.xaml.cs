@@ -24,7 +24,7 @@ namespace clientSideGUI
         private double _answerTimeout;
         private DispatcherTimer _answerTimer;
         private double _remainingTime;
-        private Brush _deafultAnswerColor;
+        private Brush _deafultAnswerColor;       
         private Communicator Communicator
         {
             get
@@ -69,38 +69,58 @@ namespace clientSideGUI
 
             Application.Current.Dispatcher.Invoke(() =>
             {
+                if(response.answers == null || response.answers.Count < 4)
+                {
+                    Communicator.CreateThreadForSend("", Constants.GET_GAME_RESULT_CODE);
+                    return;
+                }    
+
                 _remainingTime = _answerTimeout;
-                _answerTimer.Start();
+                _answerTimer.Start();                
 
                 // Displaying the question
                 QuestionText.ClearValue(ContentProperty);
                 QuestionText.Text = response.question;
 
+                var shuffledAnswers = response.answers.ToList();
+                Random rand = new Random();
+                int n = shuffledAnswers.Count;
+
+                while(n > 1)
+                {
+                    n--;
+                    int k = rand.Next(n + 1);
+                    var tempVal = shuffledAnswers[k];
+                    shuffledAnswers[k] = shuffledAnswers[n];
+                    shuffledAnswers[n] = tempVal;
+                }
+
                 // Displaying the options
-                option1.Content = response.answers.ElementAt(0).Value;
-                option1.Tag = response.answers.ElementAt(0).Key;
+                option1.Content = shuffledAnswers[0].Value;
+                option1.Tag = shuffledAnswers[0].Key;
 
-                option2.Content = response.answers.ElementAt(1).Value;
-                option2.Tag = response.answers.ElementAt(1).Key;
+                option2.Content = shuffledAnswers[1].Value;
+                option2.Tag = shuffledAnswers[1].Key;
 
-                option3.Content = response.answers.ElementAt(2).Value;
-                option3.Tag = response.answers.ElementAt(2).Key;
+                option3.Content = shuffledAnswers[2].Value;
+                option3.Tag = shuffledAnswers[2].Key;
 
-                option4.Content = response.answers.ElementAt(3).Value;
-                option4.Tag = response.answers.ElementAt(3).Key;
+                option4.Content = shuffledAnswers[3].Value;
+                option4.Tag = shuffledAnswers[3].Key;
 
                 // Reseting the background colors
                 Button[] answerButtons = { option1, option2, option3, option4 };
                 foreach (Button button in answerButtons)
                 {
                     button.Background = _deafultAnswerColor;
+                    button.IsHitTestVisible = true;
                 }
 
 
             });
         }
 
-        public void HandleSubmitAnswerResponse(string buffer)
+        public async void HandleSubmitAnswerResponse(string buffer)
         {
             SubmitAnswerResponse response = Deserializer.HandleSubmitAnswerResponse(buffer);
 
@@ -124,11 +144,12 @@ namespace clientSideGUI
                             button.Background = Brushes.Red;
                         }
                     }
-                }
-
-
-                MessageBox.Show($"The correct answerId is:  {response.correctAnswerId}");
+                }                
             });
+
+            await Task.Delay(2000);            
+
+            Communicator.CreateThreadForSend("", Constants.GET_QUESTION_CODE);
         }
 
         public void LeaveButton_Click(object sender, EventArgs e)
@@ -143,6 +164,14 @@ namespace clientSideGUI
             if (answerButton != null && answerButton.Tag != null)
             {
                 _answerTimer.Stop();
+
+                // Disable the buttons to prevent double clicking an answer
+                Button[] answerButtons = { option1, option2, option3, option4 };
+                foreach(Button button in answerButtons)
+                {
+                    button.IsHitTestVisible = false;
+                }
+
                 uint answerId = Convert.ToUInt32(answerButton.Tag);
                 string json = Serializer.SerializeSubmitAnswer(answerId);
                 Communicator.CreateThreadForSend(json, Constants.SUBMIT_ANSWER_CODE);

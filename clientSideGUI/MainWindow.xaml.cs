@@ -30,6 +30,8 @@ namespace clientSideGUI
 
         public GameScreen GameScreen { get; private set; }
 
+        public AfterGamePage AfterGamePage { get; private set; }
+
         public MainWindow()
         {
             InitializeComponent();
@@ -45,6 +47,7 @@ namespace clientSideGUI
             HighScoresPage = new HighScoresScreen();
             InRoomPage = new InRoomScreen();
             GameScreen = new GameScreen();
+            AfterGamePage = new AfterGamePage();
 
             MainFrame.Navigate(LoginAndSignupPage);
         }
