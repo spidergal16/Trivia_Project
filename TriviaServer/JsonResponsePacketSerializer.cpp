@@ -9,7 +9,18 @@ void to_json(json& j, const RoomData& room)
         {"maxPlayers", room.maxPlayers},
         {"numOfQuestionsInGame", room.numOfQuestionsInGame},
         {"timePerQuestion", room.timePerQuestion},
-        {"isActive", room.isActive}
+        {"isActive", room.isActive},
+        {"hasGameBegun", room.hasGameBegun}
+    };
+}
+
+void to_json(json& j, const PlayerResults& results)
+{
+    j = json{
+        {"username", results.username},
+        {"correctAnswerCount", results.correctAnswerCount},
+        {"wrongAnswerCount", results.wrongAnswerCount},
+        {"averageAnswerTime", results.averageAnswerTime},
     };
 }
 
@@ -152,7 +163,7 @@ Buffer JsonResponsePacketSerializer::serializeResponse(getPersonalStatsResponse 
 Buffer JsonResponsePacketSerializer::serializeResponse(CloseRoomResponse response)
 {
     Buffer buffer;
-    Byte msgCode = static_cast<Byte>(CLOSE_ROOM_CODE);
+    Byte msgCode = static_cast<Byte>(CLOSE_ROOM_REQUEST);
     json j = json{ {"status", response.status} };
 
     buildBuffer(buffer, msgCode, j);
@@ -163,7 +174,7 @@ Buffer JsonResponsePacketSerializer::serializeResponse(CloseRoomResponse respons
 Buffer JsonResponsePacketSerializer::serializeResponse(StartGameResponse response)
 {
     Buffer buffer;
-    Byte msgCode = static_cast<Byte>(START_GAME_CODE);
+    Byte msgCode = static_cast<Byte>(START_GAME_REQUEST);
     json j = json{ {"status", response.status} };
 
     buildBuffer(buffer, msgCode, j);
@@ -174,7 +185,7 @@ Buffer JsonResponsePacketSerializer::serializeResponse(StartGameResponse respons
 Buffer JsonResponsePacketSerializer::serializeResponse(GetRoomStateResponse response)
 {
     Buffer buffer;
-    Byte msgCode = static_cast<Byte>(GET_ROOM_STATE_CODE);
+    Byte msgCode = static_cast<Byte>(GET_ROOM_STATE_REQUEST);
     json j = json{ {"status", response.status}, {"hasGameBegun", response.hasGameBegun}, {"players", response.players}, {"questionsCount", response.questionsCount}, {"answerTimeout", response.answerTimeout} };
 
     buildBuffer(buffer, msgCode, j);
@@ -187,6 +198,57 @@ Buffer JsonResponsePacketSerializer::serializeResponse(LeaveRoomResponse respons
 {
     Buffer buffer;
     Byte msgCode = static_cast<Byte>(LEAVE_ROOM_CODE);
+    json j = json{ {"status", response.status} };
+
+    buildBuffer(buffer, msgCode, j);
+
+    return buffer;
+}
+
+Buffer JsonResponsePacketSerializer::serializeResponse(GetGameResultsResponse response)
+{
+    Buffer buffer;
+    Byte msgCode = static_cast<Byte>(GET_GAME_RESULTS_CODE);
+    json j = json{ {"status", response.status}, {"results", response.results}};
+
+    buildBuffer(buffer, msgCode, j);
+
+    return buffer;
+}
+
+Buffer JsonResponsePacketSerializer::serializeResponse(SubmitAnswerResponse response)
+{
+    Buffer buffer;
+    Byte msgCode = static_cast<Byte>(SUBMIT_ANSWER_CODE);
+    json j = json{ {"status", response.status}, {"correctAnswerId", response.correctAnswerId} };
+
+    buildBuffer(buffer, msgCode, j);
+
+    return buffer;
+}
+
+Buffer JsonResponsePacketSerializer::serializeResponse(GetQuestionResponse response)
+{
+    Buffer buffer;
+    Byte msgCode = static_cast<Byte>(GET_QUESTION_CODE);
+
+    std::map<std::string, std::string> mapForSerialize;
+    for (const auto& answerPair : response.answers)
+    {
+        mapForSerialize[std::to_string(answerPair.first)] = answerPair.second;
+    }
+
+    json j = json{ {"status", response.status}, {"question", response.question}, {"answers", mapForSerialize}};
+
+    buildBuffer(buffer, msgCode, j);
+
+    return buffer;
+}
+
+Buffer JsonResponsePacketSerializer::serializeResponse(LeaveGameResponse response)
+{
+    Buffer buffer;
+    Byte msgCode = static_cast<Byte>(LEAVE_GAME_CODE);
     json j = json{ {"status", response.status} };
 
     buildBuffer(buffer, msgCode, j);

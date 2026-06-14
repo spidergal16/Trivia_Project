@@ -24,8 +24,8 @@ bool SqliteDatabase::open()
 		// Create the users' table
 		const char* createUsersTable = "CREATE TABLE USERS (ID INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, USERNAME TEXT NOT NULL, PASSWORD TEXT NOT NULL, EMAIL TEXT NOT NULL);";
 
-		char** errMessage = nullptr;
-		res = sqlite3_exec(db, createUsersTable, nullptr, nullptr, errMessage);
+		char* errMessage = nullptr;
+		res = sqlite3_exec(db, createUsersTable, nullptr, nullptr, &errMessage);
 		if (res != SQLITE_OK)
 		{
 			return false;
@@ -34,7 +34,7 @@ bool SqliteDatabase::open()
 		// Create questions table
 		const char* createQuestionsTable = "CREATE TABLE QUESTIONS (ID INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, QUESTION_TEXT TEXT NOT NULL);";
 		errMessage = nullptr;
-		res = sqlite3_exec(db, createQuestionsTable, nullptr, nullptr, errMessage);
+		res = sqlite3_exec(db, createQuestionsTable, nullptr, nullptr, &errMessage);
 		if (res != SQLITE_OK)
 		{
 			return false;
@@ -43,7 +43,7 @@ bool SqliteDatabase::open()
 		// Create answers table
 		const char* createAnswersTable = "CREATE TABLE ANSWERS (ID INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, QUESTION_ID INTEGER NOT NULL, ANSWER_TEXT TEXT NOT NULL, IS_RIGHT INTEGER, FOREIGN KEY(QUESTION_ID) REFERENCES QUESTIONS(ID));";
 		errMessage = nullptr;
-		res = sqlite3_exec(db, createAnswersTable, nullptr, nullptr, errMessage);
+		res = sqlite3_exec(db, createAnswersTable, nullptr, nullptr, &errMessage);
 		if (res != SQLITE_OK)
 		{
 			return false;
@@ -55,7 +55,7 @@ bool SqliteDatabase::open()
 		// Create statistics table
 		const char* createStatisticsTable = "CREATE TABLE STATISTICS (ID INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, USER_ID INTEGER NOT NULL, ANSWERS_NUM INTEGER, CORRECT_ANSWERS_NUM INTEGER, AVERAGE_TIME FLOAT, GAMES_NUM INTEGER, FOREIGN KEY(USER_ID) REFERENCES USERS(ID));";
 		errMessage = nullptr;
-		res = sqlite3_exec(db, createStatisticsTable, nullptr, nullptr, errMessage);
+		res = sqlite3_exec(db, createStatisticsTable, nullptr, nullptr, &errMessage);
 		if (res != SQLITE_OK)
 		{
 			return false;
@@ -188,16 +188,19 @@ bool SqliteDatabase::doesPasswordMatch(const std::string& username, const std::s
 int SqliteDatabase::addNewUser(const std::string& username, const std::string& password, const std::string& email) const
 {
 	sqlite3_stmt* insertUser;
+	sqlite3_stmt* insertStats;
 	int execRes = 0;
 	int bindRes = 0;
 	int newId = -1;
 
 	std::string insertUserStr = "INSERT INTO USERS (USERNAME, PASSWORD, EMAIL) VALUES (?1, ?2, ?3);";
+	std::string emptyStatsQuerry = "INSERT INTO STATISTICS (USER_ID, ANSWERS_NUM, CORRECT_ANSWERS_NUM, AVERAGE_TIME, GAMES_NUM) VALUES (?, 0, 0, 0.0, 0);";
 
 	// Prepare the statement
 	if (sqlite3_prepare_v2(db, insertUserStr.c_str(), -1, &insertUser, nullptr) != SQLITE_OK)
 	{
 		std::cerr << "Error preparing the statement!" << std::endl;
+		sqlite3_finalize(insertUser);
 		return -1;
 	}
 
@@ -206,21 +209,24 @@ int SqliteDatabase::addNewUser(const std::string& username, const std::string& p
 	if (bindRes != SQLITE_OK)
 	{
 		std::cerr << "Failed to bind!" << std::endl;
-		return false;
+		sqlite3_finalize(insertUser);
+		return -1;
 	}
 
 	bindRes = sqlite3_bind_text(insertUser, 2, password.c_str(), password.length(), SQLITE_STATIC);
 	if (bindRes != SQLITE_OK)
 	{
 		std::cerr << "Failed to bind!" << std::endl;
-		return false;
+		sqlite3_finalize(insertUser);
+		return -1;
 	}
 
 	bindRes = sqlite3_bind_text(insertUser, 3, email.c_str(), email.length(), SQLITE_STATIC);
 	if (bindRes != SQLITE_OK)
 	{
 		std::cerr << "Failed to bind!" << std::endl;
-		return false;
+		sqlite3_finalize(insertUser);
+		return -1;
 	}
 
 	execRes = sqlite3_step(insertUser);
@@ -233,18 +239,41 @@ int SqliteDatabase::addNewUser(const std::string& username, const std::string& p
 	else
 	{
 		std::cerr << "Failed to execute!" << std::endl;
-		return false;
+		sqlite3_finalize(insertUser);
+		return -1;
 	}
 
 	sqlite3_finalize(insertUser);
 
+	if (sqlite3_prepare_v2(db, emptyStatsQuerry.c_str(), -1, &insertStats, nullptr) != SQLITE_OK)
+	{
+		std::cerr << "Error preparing the statement!" << std::endl;
+		sqlite3_finalize(insertStats);
+		return -1;
+	}
+
+	sqlite3_bind_int(insertStats, 1, newId);
+	
+	execRes = sqlite3_step(insertStats);	
+
+	if(execRes != SQLITE_DONE)
+	{
+		std::cerr << "Failed to execute!" << std::endl;
+		sqlite3_finalize(insertStats);
+		return -1;
+	}
+
+	sqlite3_finalize(insertStats);
+
+
 	return newId;
 }
 
-std::list<Question> SqliteDatabase::getQuestions(int questionNum) const
+std::vector<Question> SqliteDatabase::getQuestions(const unsigned int questionNum) const
 {
+	std::cout << "Getting questions from DB..." << std::endl;
 	int res = 0;
-	std::list<Question> qList;
+	std::vector<Question> qVector;
 
 	// Querry to get the questions
 	std::string getQuestionsQuerry = "SELECT ID, QUESTION_TEXT FROM QUESTIONS LIMIT ?1;";
@@ -273,7 +302,7 @@ std::list<Question> SqliteDatabase::getQuestions(int questionNum) const
 			std::string questionStr = reinterpret_cast<const char*>(rawColumn);
 
 			// Querry to get the answers
-			std::string getAnswersQuerry = "SELECT ANSWER_TEXT FROM ANSWERS WHERE QUESTION_ID = ?1;";
+			std::string getAnswersQuerry = "SELECT ID, ANSWER_TEXT FROM ANSWERS WHERE QUESTION_ID = ?1 ORDER BY IS_RIGHT DESC;";
 			sqlite3_stmt* getAnswersStmt = nullptr;
 
 			if (sqlite3_prepare_v2(db, getAnswersQuerry.c_str(), -1, &getAnswersStmt, nullptr) != SQLITE_OK)
@@ -284,17 +313,27 @@ std::list<Question> SqliteDatabase::getQuestions(int questionNum) const
 
 			sqlite3_bind_int(getAnswersStmt, 1, questionId);
 
-			std::vector<std::string> answers;
+			int answerIndex = 0;
+			std::map<unsigned int, std::string> answers;
+			Question currQuestion = Question(questionStr, answers);
 
 			while ((answerRes = sqlite3_step(getAnswersStmt)) == SQLITE_ROW)
 			{
-				const unsigned char* rawAnswerColumn = sqlite3_column_text(getAnswersStmt, 0);
+				unsigned int answerId = sqlite3_column_int(getAnswersStmt, 0);
+
+				const unsigned char* rawAnswerColumn = sqlite3_column_text(getAnswersStmt, 1);
 
 				if (rawAnswerColumn != nullptr)
 				{
 					std::string answerStr = reinterpret_cast<const char*>(rawAnswerColumn);
-					answers.emplace_back(answerStr);
+					currQuestion.addAnswer(answerId, answerStr);
+					if (answerIndex == 0)
+					{
+						currQuestion.setCorrectAnswerId(answerId);
+					}
 				}
+
+				answerIndex++;
 			}
 
 			if (answerRes != SQLITE_DONE)
@@ -303,9 +342,8 @@ std::list<Question> SqliteDatabase::getQuestions(int questionNum) const
 				sqlite3_finalize(stmt);
 				throw std::runtime_error("Error executing!");
 			}
-
-			Question currQuestion = Question(questionStr, answers);
-			qList.emplace_back(currQuestion);
+			
+			qVector.push_back(currQuestion);
 
 			sqlite3_finalize(getAnswersStmt);
 		}
@@ -317,9 +355,9 @@ std::list<Question> SqliteDatabase::getQuestions(int questionNum) const
 		throw std::runtime_error("Error executing!");
 	}
 
-	sqlite3_finalize(stmt);
+	sqlite3_finalize(stmt);	
 
-	return qList;
+	return qVector;
 }
 
 float SqliteDatabase::getPlayerAverageAnswerTime(const std::string& username) const
@@ -327,15 +365,15 @@ float SqliteDatabase::getPlayerAverageAnswerTime(const std::string& username) co
 	float averageTime = 0;
 	int execRes = 0;
 
-	int userId = this->getUserId(username);	
+	int userId = this->getUserId(username);
 
 	// Querry to get average time
 	std::string getAverageTimeQuery = "SELECT AVERAGE_TIME FROM STATISTICS WHERE USER_ID = ?1 LIMIT 1;";
-	sqlite3_stmt* getAvgTime;	
+	sqlite3_stmt* getAvgTime;
 
 	// Prepare the statement
 	if (sqlite3_prepare_v2(db, getAverageTimeQuery.c_str(), -1, &getAvgTime, nullptr) != SQLITE_OK)
-	{		
+	{
 		std::string error = "Error preparing the statement: ";
 		error += sqlite3_errmsg(db);
 		throw std::runtime_error(error);
@@ -589,8 +627,8 @@ std::vector<std::string> SqliteDatabase::getHighScores() const
 					usernameScores.emplace_back(username, score);
 				}
 			}
-		}	
-	}	
+		}
+	}
 
 	if (res != SQLITE_DONE)
 	{
@@ -609,9 +647,109 @@ std::vector<std::string> SqliteDatabase::getHighScores() const
 	for (auto it = usernameScores.begin(); it != usernameScores.end(); ++it)
 	{
 		usernames.emplace_back(it->first);
-	}	
+	}
 
 	return usernames;
+}
+
+int SqliteDatabase::submitGameStatistics(const PlayerResults& data)
+{
+	int result = 0;
+
+	int userId = this->getUserId(data.username);
+
+	int prevCorrect = this->getNumOfCorrectAnswers(data.username);
+	int prevTotalAns = this->getNumOfTotalAnswers(data.username);
+	float prevAvgTime = this->getPlayerAverageAnswerTime(data.username);
+	int prevGamesNum = this->getNumOfPlayerGames(data.username);
+
+	float totalPrevTime = prevAvgTime * (float)(prevTotalAns);
+	float newTotalTime = data.averageAnswerTime * (float)(data.correctAnswerCount + data.wrongAnswerCount);
+
+	int updatedCorrect = prevCorrect + data.correctAnswerCount;
+	int updatedTotalAns = prevTotalAns + data.correctAnswerCount + data.wrongAnswerCount;
+	int updatedGamesNum = prevGamesNum + 1;
+
+	float updatedAvgTime = 0;
+	if (updatedTotalAns > 0)
+	{
+		updatedAvgTime = (totalPrevTime + newTotalTime) / (float)(updatedTotalAns);
+	}
+
+
+	sqlite3_stmt* submitStats;
+	int execRes = 0;
+	int bindRes = 0;
+
+	std::cout << "Submitting new stats:" << std::endl;
+
+	std::string submitStatsQuery = "UPDATE STATISTICS SET ANSWERS_NUM = ?1, CORRECT_ANSWERS_NUM = ?2, AVERAGE_TIME = ?3, GAMES_NUM = ?4 WHERE USER_ID = ?5;";
+
+	// Prepare the statement
+	if (sqlite3_prepare_v2(db, submitStatsQuery.c_str(), -1, &submitStats, nullptr) != SQLITE_OK)
+	{
+		std::cerr << "Error preparing the statement!" << std::endl;
+		sqlite3_finalize(submitStats);
+		return 0;
+	}
+
+	// Enter the argument into the statement
+	bindRes = sqlite3_bind_int(submitStats, 1, updatedTotalAns);
+	if (bindRes != SQLITE_OK)
+	{
+		std::cerr << "Failed to bind!" << std::endl;
+		sqlite3_finalize(submitStats);
+		return 0;
+	}
+
+	bindRes = sqlite3_bind_int(submitStats, 2, updatedCorrect);
+	if (bindRes != SQLITE_OK)
+	{
+		std::cerr << "Failed to bind!" << std::endl;
+		sqlite3_finalize(submitStats);
+		return 0;
+	}
+
+	bindRes = sqlite3_bind_double(submitStats, 3, (double)updatedAvgTime);
+	if (bindRes != SQLITE_OK)
+	{
+		std::cerr << "Failed to bind!" << std::endl;
+		sqlite3_finalize(submitStats);
+		return 0;
+	}
+
+	bindRes = sqlite3_bind_int(submitStats, 4, updatedGamesNum);
+	if (bindRes != SQLITE_OK)
+	{
+		std::cerr << "Failed to bind!" << std::endl;
+		sqlite3_finalize(submitStats);
+		return 0;
+	}
+
+	bindRes = sqlite3_bind_int(submitStats, 5, userId);
+	if (bindRes != SQLITE_OK)
+	{
+		std::cerr << "Failed to bind!" << std::endl;
+		sqlite3_finalize(submitStats);
+		return 0;
+	}
+
+	execRes = sqlite3_step(submitStats);
+
+	if (execRes == SQLITE_DONE)
+	{
+		result = 1;
+	}
+
+	else
+	{
+		std::cerr << "Failed to execute!" << std::endl;
+		result = 0;
+	}
+
+	sqlite3_finalize(submitStats);
+
+	return result;
 }
 
 void SqliteDatabase::addQuestionsAndAnswersToTable() const

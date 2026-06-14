@@ -6,6 +6,6 @@
         xmlns:local="clr-namespace:clientSideGUI"
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
-    <Frame Name="MainFrame"
+    <Frame x:Name="MainFrame"
            NavigationUIVisibility="Hidden"/>
 </Window>

@@ -1,4 +1,4 @@
-﻿using System;
+﻿﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -54,7 +54,7 @@ namespace clientSideGUI
             {
                 _keepRefresh = false;
                 var mainWindow = (MainWindow)Application.Current.MainWindow;
-                NavigationService.Navigate(mainWindow.MainMenuPage);
+                mainWindow.MainFrame.Navigate(mainWindow.MainMenuPage);
             }
             else
             {
@@ -98,12 +98,23 @@ namespace clientSideGUI
         public void handleGetRoomStateResponse(string buffer)
         {
             GetRoomStateResponse response = Deserializer.HandleGetRoomStateResponse(buffer);
+            var mainWindow = (MainWindow)Application.Current.MainWindow;
 
             if (response.status == 0)
             {
                 leaveRoom(1);
                 return;
             }
+
+            if(response.hasGameBegun)
+            {
+                _keepRefresh = false;
+                mainWindow.MainFrame.Navigate(mainWindow.GameScreen);
+                Communicator.CreateThreadForSend("", Constants.GET_QUESTION_CODE);
+                return;
+            }
+
+            mainWindow.GameScreen.SetTimeout(response.answerTimeout);
 
             Application.Current.Dispatcher.Invoke(() =>
             {
@@ -148,7 +159,6 @@ namespace clientSideGUI
                 {
                     string json = Serializer.SerializeGetPlayersInRoom(_roomId);
                     Communicator.CreateThreadForSend(json, Constants.GET_ROOM_STATE_REQUEST);
-
                 });
 
                 Thread.Sleep(3000);
@@ -158,6 +168,39 @@ namespace clientSideGUI
         public void setIsAdmin(bool isAdmin)
         {
             this.IsAdmin = isAdmin;
+        }
+
+        public void showStartButton()
+        {
+            if(this.IsAdmin)
+            {
+                this.StartButton.Visibility = Visibility.Visible;
+            }
+
+            else
+            {
+                this.StartButton.Visibility = Visibility.Collapsed;
+            }
+        }
+
+        private void StartButton_Click(object sender, RoutedEventArgs e)
+        {
+            _keepRefresh = false;
+
+            if (IsAdmin)
+            {
+                Communicator.CreateThreadForSend("", Constants.START_GAME_REQUEST);
+            }            
+        }
+
+        public void handleStartGameResponse(string buffer)
+        {
+            StartRoomResponse response = Deserializer.HandleStartRoomResponse(buffer);
+
+            var mainWindow = (MainWindow)Application.Current.MainWindow;
+
+            mainWindow.MainFrame.Navigate(mainWindow.GameScreen);
+            Communicator.CreateThreadForSend("", Constants.GET_QUESTION_CODE);
         }
     }
 }

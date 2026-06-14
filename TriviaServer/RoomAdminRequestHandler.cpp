@@ -1,5 +1,6 @@
 #include "RoomAdminRequestHandler.h"
 #include "RequestHandlerFactory.h"
+#include "MenuRequestHandler.h"
 #include <algorithm>
 #include <iostream>
 
@@ -9,7 +10,7 @@ RoomAdminRequestHandler::RoomAdminRequestHandler(Room& room, LoggedUser user, Ro
 
 bool RoomAdminRequestHandler::isRequestRelevant(const RequestInfo& reqInfo) const
 {
-    return (reqInfo.id == CLOSE_ROOM_CODE || reqInfo.id == GET_ROOM_STATE_CODE || reqInfo.id == START_GAME_CODE);
+    return (reqInfo.id == CLOSE_ROOM_REQUEST || reqInfo.id == GET_ROOM_STATE_REQUEST || reqInfo.id == START_GAME_REQUEST);
 }
 
 RequestResult RoomAdminRequestHandler::handleRequest(const RequestInfo& reqInfo)
@@ -18,17 +19,19 @@ RequestResult RoomAdminRequestHandler::handleRequest(const RequestInfo& reqInfo)
     std::cout << "room admin handling code: " << codeInt << std::endl;
     switch (codeInt)
     {
-    case GET_ROOM_STATE_CODE:
+    case GET_ROOM_STATE_REQUEST:
         return this->getRoomState(reqInfo);
 
-    case CLOSE_ROOM_CODE:
+    case CLOSE_ROOM_REQUEST:
         return this->closeRoom(reqInfo);
 
-    case START_GAME_CODE:
+    case START_GAME_REQUEST:
         return this->startGame(reqInfo);
 
     default:
-        throw std::runtime_error("Invalid code!");
+        std::cout << "invalid code: " << reqInfo.id << std::endl;
+        std::vector<unsigned char> errorPacket = { 99, 0 , 0 ,0, 0 };
+        return RequestResult{ errorPacket, nullptr };
     }
 }
 
@@ -43,7 +46,7 @@ RequestResult RoomAdminRequestHandler::getRoomState(const RequestInfo& reqInfo)
     // Build the response
     GetRoomStateResponse responseInfo;
     responseInfo.status = status;
-    responseInfo.hasGameBegun = this->m_room.isActive();
+    responseInfo.hasGameBegun = !this->m_room.isActive();
     responseInfo.players = this->m_room.getAllUsers();
     responseInfo.questionsCount = roomData.numOfQuestionsInGame;
     std::cout << "room addr: " << &(this->m_room) << std::endl;
@@ -71,7 +74,6 @@ RequestResult RoomAdminRequestHandler::closeRoom(const RequestInfo& reqInfo)
     // Return result
     RequestResult result;
     result.response = JsonResponsePacketSerializer::serializeResponse(response);
-    std::cout << "asd" << std::endl;
     result.newHandler = this->m_handleFactory.createMenuRequestHandler(this->m_user);
 
     return result;
@@ -79,14 +81,22 @@ RequestResult RoomAdminRequestHandler::closeRoom(const RequestInfo& reqInfo)
 
 RequestResult RoomAdminRequestHandler::startGame(const RequestInfo& reqInfo)
 {
-    StartGameResponse response;
+    m_handleFactory.getGameManager().createGame(m_room);
 
+	m_room.getMetadata().hasGameBegun = true;
+
+    StartGameResponse response;
     response.status = 1;
 
     // Return status 1
     RequestResult result;
     result.response = JsonResponsePacketSerializer::serializeResponse(response);
-    result.newHandler = nullptr;
+    result.newHandler = this->m_handleFactory.createGameRequestHandler(m_user, m_room);
+
+    if (this->m_room.getLoggedUsersVector().size() == 1)
+    {
+        this->m_roomManager.deleteRoom(this->m_room.getMetadata().id);
+    }
 
     return result;
 }

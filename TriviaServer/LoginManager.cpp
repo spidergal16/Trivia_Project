@@ -23,11 +23,19 @@ unsigned int LoginManager::signup(const string& username, const string& password
 unsigned int LoginManager::login(const string& username, const string& password)
 {
     bool isUsernameValid = (m_database->doesUserExist(username));
-
+    
     if (isUsernameValid == false || !this->m_database->doesPasswordMatch(username, password))
     {
         return 0;
     }
+
+    for (const auto& user : m_loggedUsers)
+    {
+        if (user.getUsername() == username)
+        {
+            return 0;
+        }
+	}
 
     LoggedUser user = LoggedUser(username);
     this->m_loggedUsers.push_back(user);

@@ -1,10 +1,12 @@
-﻿using System;
+﻿using Microsoft.VisualBasic;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Interop;
 
 namespace clientSideGUI
 {
@@ -78,6 +80,37 @@ namespace clientSideGUI
         public static GetRoomStateResponse HandleGetRoomStateResponse(string buffer)
         {
             GetRoomStateResponse response = JsonSerializer.Deserialize<GetRoomStateResponse>(buffer);
+            return response;
+        }
+
+        public static LeaveGameResponse HandleLeaveGameResponse(string buffer)
+        {
+            MessageBox.Show(buffer);
+            LeaveGameResponse response = JsonSerializer.Deserialize<LeaveGameResponse>(buffer);
+            return response;
+        }
+
+        public static GetQuestionResponse HandleGetQuestionResponse(string buffer)
+        {
+            GetQuestionResponse response = JsonSerializer.Deserialize<GetQuestionResponse>(buffer);
+            return response;
+        }
+
+        public static SubmitAnswerResponse HandleSubmitAnswerResponse(string buffer)
+        {
+            SubmitAnswerResponse response = JsonSerializer.Deserialize<SubmitAnswerResponse>(buffer);
+            return response;
+        }
+
+        public static GetGameResultsResponse HandleGetGameResultResponse(string buffer)
+        {
+            GetGameResultsResponse response = JsonSerializer.Deserialize<GetGameResultsResponse>(buffer);
+            return response;
+        }
+
+        public static StartRoomResponse HandleStartRoomResponse(string buffer)
+        {
+            StartRoomResponse response = JsonSerializer.Deserialize<StartRoomResponse>(buffer);
             return response;
         }
     }

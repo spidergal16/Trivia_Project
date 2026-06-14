@@ -1,5 +1,8 @@
 #include "MenuRequestHandler.h"
 #include "RequestHandlerFactory.h"
+#include "LoginRequestHandler.h"
+#include "RoomAdminRequestHandler.h"
+#include "RoomMemberRequestHandler.h"
 #include <iostream>
 
 unsigned int MenuRequestHandler::roomId = 0;
@@ -43,7 +46,8 @@ RequestResult MenuRequestHandler::handleRequest(const RequestInfo& info)
         default:
         {
             std::cout << "invalid code: " << info.id << std::endl;
-            return RequestResult{ std::vector<unsigned char>(), this };
+            std::vector<unsigned char> errorPacket = { 99, 0 , 0 ,0, 0 };
+            return RequestResult{ errorPacket, nullptr };
         }
     }
 }
@@ -123,7 +127,7 @@ RequestResult MenuRequestHandler::getPersonalStats(const RequestInfo& info)
 
 RequestResult MenuRequestHandler::getHighScore(const RequestInfo& info)
 {
-	vector<std::string> highScore;//get high score from statistics manager
+    vector<std::string> highScore = this->m_handlerFactory.getStatisticsManager().getHighScore();
     getHighScoreResponse response;
     response.statistics = highScore;
     response.status = 1;
@@ -142,16 +146,26 @@ RequestResult MenuRequestHandler::joinRoom(const RequestInfo& info)
     JoinRoomRequest request = JsonRequestPacketDeserializer::deserializeJoinRoomRequest(info.buffer);
 
 	Room& room = this->m_handlerFactory.getRoomManager().getRoom(request.roomId);
-	room.addUser(this->m_user);
+	bool success = room.addUser(this->m_user);
 
     JoinRoomResponse response;
     response.status = 1;
+
+    if(!success)
+    {
+        response.status = 0;
+	}
 
     Buffer responseBuffer = JsonResponsePacketSerializer::serializeResponse(response);
 
     RequestResult reqResult;
     reqResult.response = responseBuffer;
     reqResult.newHandler = m_handlerFactory.createRoomMemberRequestHandler(this->m_user, room);
+
+    if(!success)
+    {
+        reqResult.newHandler = nullptr;
+	}
 
     return reqResult;
 }
@@ -167,8 +181,9 @@ RequestResult MenuRequestHandler::createRoom(const RequestInfo& info)
     unsigned int numOfQuestionsInGame = request.questionCount;
     unsigned int timePerQuestion = request.questionTimeout;
     unsigned int isActive = 1;
+	bool hasGameBegun = false;
 
-    RoomData roomData{roomId, roomName, maxPlayers, numOfQuestionsInGame, timePerQuestion, isActive};
+    RoomData roomData{roomId, roomName, maxPlayers, numOfQuestionsInGame, timePerQuestion, isActive, hasGameBegun};
 
 	this->m_handlerFactory.getRoomManager().createRoom(this->m_user, roomData);
     Room& room = this->m_handlerFactory.getRoomManager().getRoom(roomId);

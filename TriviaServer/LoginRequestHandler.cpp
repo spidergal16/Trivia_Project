@@ -2,6 +2,7 @@
 #include "RequestHandlerFactory.h"
 #include "JsonRequestPacketDeserializer.h"
 #include "JsonResponsePacketSerializer.h"
+#include "MenuRequestHandler.h"
 #include <iostream>
 
 LoginManager::LoginManager(IDatabase* database)
