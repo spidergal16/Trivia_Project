@@ -3,7 +3,7 @@
 #include <stdexcept>
 #include <chrono>
 
-Game::Game(std::vector<Question> questions, std::vector<LoggedUser> players, int gameId) : m_questions(questions), m_gameId(gameId)
+Game::Game(std::vector<Question> questions, std::vector<LoggedUser> players, int gameId, IDatabase* database) : m_questions(questions), m_gameId(gameId), m_database(database)
 {
     for (auto& player : players)
     {
@@ -94,6 +94,15 @@ void Game::removePlayer(LoggedUser user)
 
     if (it != m_players.end())
     {        
+        GameData userData = m_players.at(user);
+        PlayerResults gameResults;
+        gameResults.averageAnswerTime = userData.averageAnswerTime;
+        gameResults.correctAnswerCount = userData.correctAnswerCount;
+        gameResults.wrongAnswerCount = userData.wrongAnswerCount;
+        gameResults.username = user.getUsername();
+
+        this->submitGameStatsToDB(gameResults);
+
         m_players.erase(it);
     }
 }

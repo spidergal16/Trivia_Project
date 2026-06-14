@@ -9,7 +9,7 @@
 class Game
 {
 public:
-	Game(std::vector<Question> questions, std::vector<LoggedUser> players, int gameId);
+	Game(std::vector<Question> questions, std::vector<LoggedUser> players, int gameId, IDatabase* database);
 	Question& getQuestionForUser(std::string Username);
 	void submitAnswer(std::string Username, unsigned int answerId);
 	void removePlayer(LoggedUser user);

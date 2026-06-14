@@ -24,7 +24,7 @@ Game& GameManager::createGame(Room& room)
 	std::vector<LoggedUser> users = room.getLoggedUsersVector();
     std::cout << "2" << std::endl;    
 
-	Game newGame(questions, users, roomId);
+	Game newGame(questions, users, roomId, m_database);
     std::cout << "3" << std::endl;
     m_games.insert({ roomId, newGame });
 
