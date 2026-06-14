@@ -98,7 +98,9 @@ RequestResult RoomMemberRequestHandler::handleRequest(const RequestInfo& reqInfo
         return getRoomState(reqInfo);        
 
     default:
-        throw std::runtime_error("Invalid Code!");
+        std::cout << "invalid code: " << reqInfo.id << std::endl;
+        std::vector<unsigned char> errorPacket = { 99, 0 , 0 ,0, 0 };
+        return RequestResult{ errorPacket, nullptr };
     }
 }
 

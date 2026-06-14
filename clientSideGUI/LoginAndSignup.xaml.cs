@@ -55,7 +55,7 @@ namespace clientSideGUI
             if(response.status == 1)
             {
                 var mainWindow = (MainWindow)Application.Current.MainWindow;
-                NavigationService.Navigate(mainWindow.MainMenuPage);
+                mainWindow.MainFrame.Navigate(mainWindow.MainMenuPage);
             }
             else if(response.status == 0)
             {

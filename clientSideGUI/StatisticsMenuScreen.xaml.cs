@@ -37,7 +37,7 @@ namespace clientSideGUI
         {
             var mainWindow = (MainWindow)Application.Current.MainWindow;
 
-            NavigationService.Navigate(mainWindow.MainMenuPage);
+            mainWindow.MainFrame.Navigate(mainWindow.MainMenuPage);
         }
 
         private void PersonalStats_Click(object sender, RoutedEventArgs e)
@@ -45,13 +45,13 @@ namespace clientSideGUI
             Communicator.CreateThreadForSend("", Constants.GET_PERSONAL_STATS_CODE);
             var mainWindow = (MainWindow)Application.Current.MainWindow;
 
-            NavigationService.Navigate(mainWindow.PersonalStatisticsPage);
+            mainWindow.MainFrame.Navigate(mainWindow.PersonalStatisticsPage);
         }
         private void HighScores_Click(object sender, RoutedEventArgs e)
         {
             Communicator.CreateThreadForSend("", Constants.GET_HIGH_SCORE_CODE);
             var mainWindow = (MainWindow)Application.Current.MainWindow;
-            NavigationService.Navigate(mainWindow.HighScoresPage);
+            mainWindow.MainFrame.Navigate(mainWindow.HighScoresPage);
         }
 
         public void HandleHighScoreResponse(string buffer)

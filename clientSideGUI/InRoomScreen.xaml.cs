@@ -54,7 +54,7 @@ namespace clientSideGUI
             {
                 _keepRefresh = false;
                 var mainWindow = (MainWindow)Application.Current.MainWindow;
-                NavigationService.Navigate(mainWindow.MainMenuPage);
+                mainWindow.MainFrame.Navigate(mainWindow.MainMenuPage);
             }
             else
             {
@@ -109,7 +109,7 @@ namespace clientSideGUI
             if(response.hasGameBegun)
             {
                 _keepRefresh = false;
-                NavigationService.Navigate(mainWindow.GameScreen);
+                mainWindow.MainFrame.Navigate(mainWindow.GameScreen);
                 Communicator.CreateThreadForSend("", Constants.GET_QUESTION_CODE);
                 return;
             }
@@ -199,7 +199,7 @@ namespace clientSideGUI
 
             var mainWindow = (MainWindow)Application.Current.MainWindow;
 
-            NavigationService.Navigate(mainWindow.GameScreen);
+            mainWindow.MainFrame.Navigate(mainWindow.GameScreen);
             Communicator.CreateThreadForSend("", Constants.GET_QUESTION_CODE);
         }
     }

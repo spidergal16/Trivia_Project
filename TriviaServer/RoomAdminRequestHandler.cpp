@@ -29,7 +29,9 @@ RequestResult RoomAdminRequestHandler::handleRequest(const RequestInfo& reqInfo)
         return this->startGame(reqInfo);
 
     default:
-        throw std::runtime_error("Invalid code!");
+        std::cout << "invalid code: " << reqInfo.id << std::endl;
+        std::vector<unsigned char> errorPacket = { 99, 0 , 0 ,0, 0 };
+        return RequestResult{ errorPacket, nullptr };
     }
 }
 

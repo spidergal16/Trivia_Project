@@ -45,7 +45,7 @@ namespace clientSideGUI
 
             var mainWindow = (MainWindow)Application.Current.MainWindow;
 
-            NavigationService.Navigate(mainWindow.MainMenuPage);
+            mainWindow.MainFrame.Navigate(mainWindow.MainMenuPage);
             Communicator.CreateThreadForSend("", Constants.LEAVE_GAME_CODE);
         }
 

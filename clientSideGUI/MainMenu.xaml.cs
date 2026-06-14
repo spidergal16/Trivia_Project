@@ -35,16 +35,16 @@ namespace clientSideGUI
 
         private void CreateRoomButton_Click(object sender, RoutedEventArgs e)
         {
-            var mainWindow = (MainWindow)Application.Current.MainWindow;            
-            NavigationService.Navigate(mainWindow.CreateRoomPage);
+            var mainWindow = (MainWindow)Application.Current.MainWindow;
+            mainWindow.MainFrame.Navigate(mainWindow.CreateRoomPage);
         }
 
         private void JoinRoomButton_Click(object sender, RoutedEventArgs e)
         {
             Communicator.CreateThreadForSend("", Constants.GET_ROOMS_CODE);
             var mainWindow = (MainWindow)Application.Current.MainWindow;
-            
-            NavigationService.Navigate(mainWindow.JoinRoomPage);
+
+            mainWindow.MainFrame.Navigate(mainWindow.JoinRoomPage);
             mainWindow.JoinRoomPage.setKeepRefresh(true);
             mainWindow.JoinRoomPage.CreateRefreshingThread();
         }
@@ -52,8 +52,8 @@ namespace clientSideGUI
         private void StatisticsButton_Click(object sender, RoutedEventArgs e)
         {
             var mainWindow = (MainWindow)Application.Current.MainWindow;
-            
-            NavigationService.Navigate(mainWindow.StatisticsPage);
+
+            mainWindow.MainFrame.Navigate(mainWindow.StatisticsPage);
         }
         private void LogoutButton_Click(object sender, RoutedEventArgs e)
         {
@@ -67,7 +67,7 @@ namespace clientSideGUI
             if (response.status == 1)
             {
                 var mainWindow = (MainWindow)Application.Current.MainWindow;
-                NavigationService.Navigate(mainWindow.LoginAndSignupPage);
+                mainWindow.MainFrame.Navigate(mainWindow.LoginAndSignupPage);
             }
             else
             {

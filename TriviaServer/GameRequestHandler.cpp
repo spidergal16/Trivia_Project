@@ -38,7 +38,8 @@ RequestResult GameRequestHandler::handleRequest(const RequestInfo& info)
         default:
         {
             std::cout << "invalid code: " << info.id << std::endl;
-            return RequestResult{ std::vector<unsigned char>(), nullptr };
+            std::vector<unsigned char> errorPacket = { 99, 0 , 0 ,0, 0 };
+            return RequestResult{ errorPacket, nullptr };
         }
     }
 }
@@ -102,7 +103,7 @@ RequestResult GameRequestHandler::leaveGame(RequestInfo info)
     m_game.removePlayer(m_user);
     if (m_game.isEmpty())
     {
-        m_gameManager.deleteGame(this->m_game.getGameId());
+        m_gameManager.deleteGame(this->m_game.getGameId());        
     }
 
     LeaveGameResponse response;

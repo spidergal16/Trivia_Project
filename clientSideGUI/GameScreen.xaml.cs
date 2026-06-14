@@ -49,21 +49,7 @@ namespace clientSideGUI
             {
                 var mainWindow = (MainWindow)Application.Current.MainWindow;
 
-                if (this.NavigationService != null)
-                {
-                    NavigationService.Navigate(mainWindow.MainMenuPage);
-                }
-
-                else if(mainWindow.Content is Page currentPage && currentPage.NavigationService != null)
-                {
-                    currentPage.NavigationService.Navigate(mainWindow.MainMenuPage);
-                }
-
-                else
-                {
-                    mainWindow.Content = mainWindow.MainMenuPage;
-                }
-                
+                mainWindow.MainFrame.Navigate(mainWindow.MainMenuPage);
             }
             else
             {
@@ -87,7 +73,7 @@ namespace clientSideGUI
                 if(response.answers == null || response.answers.Count < 4)
                 {
                     var mainWindow = (MainWindow)Application.Current.MainWindow;
-                    NavigationService.Navigate(mainWindow.AfterGamePage);
+                    mainWindow.MainFrame.Navigate(mainWindow.AfterGamePage);
                     mainWindow.AfterGamePage.StartResultsUpdate();
                     return;
                 }    

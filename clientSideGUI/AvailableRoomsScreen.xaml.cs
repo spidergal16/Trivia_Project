@@ -84,7 +84,7 @@ namespace clientSideGUI
             this._keepRefresh = false;
             var mainWindow = (MainWindow)Application.Current.MainWindow;
 
-            NavigationService.Navigate(mainWindow.MainMenuPage);
+            mainWindow.MainFrame.Navigate(mainWindow.MainMenuPage);
         }
 
         public void handleJoinRoomRequest(string buffer)
@@ -101,7 +101,7 @@ namespace clientSideGUI
 
             var mainWindow = (MainWindow)Application.Current.MainWindow;
 
-            NavigationService.Navigate(mainWindow.InRoomPage);
+            mainWindow.MainFrame.Navigate(mainWindow.InRoomPage);
             mainWindow.InRoomPage.setKeepRefresh(true);
             mainWindow.InRoomPage.CreateRefreshingThread();
             mainWindow.InRoomPage.setIsAdmin(false);
