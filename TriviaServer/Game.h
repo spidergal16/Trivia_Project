@@ -4,6 +4,7 @@
 #include <map>
 #include "Structs.h"
 #include "LoggedUser.h"
+#include "SqliteDatabase.h"
 
 class Game
 {
@@ -20,4 +21,7 @@ private:
 	std::vector<Question> m_questions;
 	std::map<LoggedUser, GameData> m_players;
 	int m_gameId;
+	IDatabase* m_database;
+
+	void submitGameStatsToDB(const PlayerResults& data);
 };

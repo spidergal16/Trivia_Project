@@ -17,7 +17,5 @@ public:
 private:
 	IDatabase* m_database;
 	std::map<unsigned int, Game> m_games;
-	std::mutex m_gameMutex;
-
-	void submitGameStatsToDB(const PlayerResults& data);
+	std::mutex m_gameMutex;	
 };

@@ -35,8 +35,3 @@ void GameManager::deleteGame(int gameId)
 {
     m_games.erase(gameId);
 }
-
-void GameManager::submitGameStatsToDB(const PlayerResults& data)
-{
-    this->m_database->submitGameStatistics(data);
-}

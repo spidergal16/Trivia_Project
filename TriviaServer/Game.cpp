@@ -124,3 +124,8 @@ bool Game::isEmpty() const
 {
     return this->m_players.empty();
 }
+
+void Game::submitGameStatsToDB(const PlayerResults& data)
+{
+    this->m_database->submitGameStatistics(data);
+}
