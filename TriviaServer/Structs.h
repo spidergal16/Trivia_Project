@@ -29,7 +29,8 @@ class IRequestHandler;
 #define GET_QUESTION_CODE 117
 #define SUBMIT_ANSWER_CODE 118
 #define GET_GAME_RESULTS_CODE 119
-#define SIGNOUT_REQ 120
+#define SUBMIT_WRONG_ANSWER_CODE 120
+#define SIGNOUT_REQ 121
 
 enum MessageType
 {

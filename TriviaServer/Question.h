@@ -12,6 +12,7 @@ public:
 	std::string getQuestion() const;
 	std::map<unsigned int, std::string> getPossibleAnswers() const;
 	int getCorrectAnswerId() const;
+	int getWrongAnswerId() const;
 	void setCorrectAnswerId(int correctId);
 	void addAnswer(int answerId, std::string answerText);
 

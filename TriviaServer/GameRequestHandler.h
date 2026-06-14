@@ -18,6 +18,7 @@ private:
 	RequestResult submitAnswer(RequestInfo info);
 	RequestResult getGameResults(RequestInfo info);
 	RequestResult leaveGame(RequestInfo info);
+	RequestResult submitWrongAnswer(RequestInfo info);
 
 	LoggedUser m_user;
 	RequestHandlerFactory& m_handlerFacroty;

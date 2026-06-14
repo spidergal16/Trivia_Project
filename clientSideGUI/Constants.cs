@@ -27,5 +27,6 @@ namespace clientSideGUI
         public const int GET_QUESTION_CODE = 117;
         public const int SUBMIT_ANSWER_CODE = 118;
         public const int GET_GAME_RESULT_CODE = 119;
+        public const int SUBMIT_WRONG_ANSWER_CODE = 120;
     }
 }

@@ -145,16 +145,26 @@ RequestResult MenuRequestHandler::joinRoom(const RequestInfo& info)
     JoinRoomRequest request = JsonRequestPacketDeserializer::deserializeJoinRoomRequest(info.buffer);
 
 	Room& room = this->m_handlerFactory.getRoomManager().getRoom(request.roomId);
-	room.addUser(this->m_user);
+	bool success = room.addUser(this->m_user);
 
     JoinRoomResponse response;
     response.status = 1;
+
+    if(!success)
+    {
+        response.status = 0;
+	}
 
     Buffer responseBuffer = JsonResponsePacketSerializer::serializeResponse(response);
 
     RequestResult reqResult;
     reqResult.response = responseBuffer;
     reqResult.newHandler = m_handlerFactory.createRoomMemberRequestHandler(this->m_user, room);
+
+    if(!success)
+    {
+        reqResult.newHandler = nullptr;
+	}
 
     return reqResult;
 }

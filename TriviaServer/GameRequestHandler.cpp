@@ -10,7 +10,7 @@ GameRequestHandler::GameRequestHandler(LoggedUser user, RequestHandlerFactory& f
 bool GameRequestHandler::isRequestRelevant(const RequestInfo& info) const
 {
     int codeInt = static_cast<int>(static_cast<unsigned char>(info.buffer[0]));
-    return (codeInt >= GET_GAME_RESULTS_CODE && codeInt <= LEAVE_GAME_CODE);
+    return (codeInt >= GET_GAME_RESULTS_CODE && codeInt <= SUBMIT_WRONG_ANSWER_CODE);
 }
 
 RequestResult GameRequestHandler::handleRequest(const RequestInfo& info)
@@ -34,6 +34,10 @@ RequestResult GameRequestHandler::handleRequest(const RequestInfo& info)
         case LEAVE_GAME_CODE:
         {
             return leaveGame(info);
+        }
+        case SUBMIT_WRONG_ANSWER_CODE:
+        {
+            return submitWrongAnswer(info);
         }
         default:
         {
@@ -109,6 +113,25 @@ RequestResult GameRequestHandler::leaveGame(RequestInfo info)
     RequestResult reqResult;
     reqResult.response = responseBuffer;
     reqResult.newHandler = m_handlerFacroty.createMenuRequestHandler(m_user);
+
+    return reqResult;
+}
+
+RequestResult GameRequestHandler::submitWrongAnswer(RequestInfo info)
+{
+    Question currentQuestion = m_game.getQuestionForUser(m_user.getUsername());
+
+    m_game.submitAnswer(m_user.getUsername(), currentQuestion.getWrongAnswerId());
+
+    SubmitAnswerResponse response;
+    response.correctAnswerId = currentQuestion.getCorrectAnswerId();
+    response.status = 1;
+
+    Buffer responseBuffer = JsonResponsePacketSerializer::serializeResponse(response);
+
+    RequestResult reqResult;
+    reqResult.response = responseBuffer;
+    reqResult.newHandler = nullptr;
 
     return reqResult;
 }

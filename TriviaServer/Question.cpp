@@ -29,6 +29,19 @@ int Question::getCorrectAnswerId() const
 	return this->m_correctAnswerId;
 }
 
+int Question::getWrongAnswerId() const
+{
+	for(auto& answer : this->m_possibleAnswers)
+	{
+		if (answer.first != this->m_correctAnswerId)
+		{
+			return answer.first;
+		}
+	}
+
+	return 0;
+}
+
 void Question::setCorrectAnswerId(int correctId)
 {
 	this->m_correctAnswerId = correctId;

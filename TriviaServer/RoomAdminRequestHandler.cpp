@@ -80,6 +80,7 @@ RequestResult RoomAdminRequestHandler::closeRoom(const RequestInfo& reqInfo)
 RequestResult RoomAdminRequestHandler::startGame(const RequestInfo& reqInfo)
 {
 	m_room.getMetadata().hasGameBegun = true;
+
     StartGameResponse response;
     response.status = 1;
 
@@ -87,6 +88,11 @@ RequestResult RoomAdminRequestHandler::startGame(const RequestInfo& reqInfo)
     RequestResult result;
     result.response = JsonResponsePacketSerializer::serializeResponse(response);
     result.newHandler = this->m_handleFactory.createGameRequestHandler(m_user, m_room);
+
+    if (this->m_room.getLoggedUsersVector().size() == 1)
+    {
+        this->m_roomManager.deleteRoom(this->m_room.getMetadata().id);
+    }
 
     return result;
 }

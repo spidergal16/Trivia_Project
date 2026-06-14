@@ -53,6 +53,13 @@ RequestResult RoomMemberRequestHandler::getRoomState(const RequestInfo& reqInfo)
         if (responseInfo.hasGameBegun == true)
         {
             result.newHandler = m_handleFactory.createGameRequestHandler(m_user, m_room);
+
+            this->m_room.removeUser(this->m_user);
+
+            if (this->m_room.getLoggedUsersVector().size() == 0)
+            {
+                this->m_roomManager.deleteRoom(this->m_room.getMetadata().id);
+            }
         }
 	}
     else

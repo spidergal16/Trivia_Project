@@ -24,7 +24,11 @@ namespace clientSideGUI
         private double _answerTimeout;
         private DispatcherTimer _answerTimer;
         private double _remainingTime;
-        private Brush _deafultAnswerColor;       
+        private Brush _defaultAnswerColor;
+        private int _questionNumber = 1;
+
+        static readonly object _hasSentAnswerLock = new object();
+
         private Communicator Communicator
         {
             get
@@ -36,7 +40,7 @@ namespace clientSideGUI
         {
             InitializeComponent();
 
-            _deafultAnswerColor = option1.Background;
+            _defaultAnswerColor = option1.Background;
 
             _answerTimer = new DispatcherTimer();
             _answerTimer.Interval = TimeSpan.FromSeconds(1);
@@ -47,6 +51,7 @@ namespace clientSideGUI
         {
             if (status == 1)
             {
+                _questionNumber++;
                 var mainWindow = (MainWindow)Application.Current.MainWindow;
                 NavigationService.Navigate(mainWindow.MainMenuPage);
             }
@@ -62,6 +67,18 @@ namespace clientSideGUI
             MessageBox.Show("leave game request status:" + response.status);
             LeaveGame(response.status);
         }
+        private async void checkHasSentAnswer(int questionNumber)
+        {
+            await Task.Delay(((int)_answerTimeout)*1000);
+
+            lock (_hasSentAnswerLock)
+            {
+                if (questionNumber == _questionNumber)
+                {
+                    Communicator.CreateThreadForSend("", Constants.SUBMIT_WRONG_ANSWER_CODE);
+                }
+            }
+        }
 
         public void handleGetQuestionResponse(string buffer)
         {
@@ -69,8 +86,14 @@ namespace clientSideGUI
 
             Application.Current.Dispatcher.Invoke(() =>
             {
-                if(response.answers == null || response.answers.Count < 4)
+                checkHasSentAnswer(_questionNumber);
+
+                if (response.answers == null || response.answers.Count < 4)
                 {
+                    lock (_hasSentAnswerLock)
+                    {
+                        _questionNumber++;
+                    }
                     Communicator.CreateThreadForSend("", Constants.GET_GAME_RESULT_CODE);
                     return;
                 }    
@@ -112,17 +135,20 @@ namespace clientSideGUI
                 Button[] answerButtons = { option1, option2, option3, option4 };
                 foreach (Button button in answerButtons)
                 {
-                    button.Background = _deafultAnswerColor;
+                    button.Background = _defaultAnswerColor;
                     button.IsHitTestVisible = true;
                 }
-
-
             });
         }
 
         public async void HandleSubmitAnswerResponse(string buffer)
         {
             SubmitAnswerResponse response = Deserializer.HandleSubmitAnswerResponse(buffer);
+
+            lock (_hasSentAnswerLock)
+            {
+                _questionNumber++;
+            }
 
             Application.Current.Dispatcher.Invoke(() =>
             {
