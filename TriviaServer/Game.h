@@ -14,11 +14,10 @@ public:
 	void removePlayer(LoggedUser user);
 	int getGameId();
 	std::vector<PlayerResults> getGameResults();
+	bool isEmpty() const;
 
 private:
 	std::vector<Question> m_questions;
 	std::map<LoggedUser, GameData> m_players;
 	int m_gameId;
-
-	void sumitGameStatsToDB(GameData);
 };

@@ -51,14 +51,6 @@
                     </ItemsControl>
                 </ScrollViewer>
 
-                <TextBlock FontSize="25" Foreground="White" Margin="10" Width="600">
-                    <TextBlock.Background>
-                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
-                            <GradientStop Color="#FF6D6AF5"/>
-                            <GradientStop Color="#FF514DF8" Offset="1"/>
-                        </LinearGradientBrush>
-                    </TextBlock.Background><Run x:Name="WinningPlayer" Text="Winner:"/></TextBlock>
-
 
 
             </StackPanel>

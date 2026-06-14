@@ -46,7 +46,8 @@ RequestResult MenuRequestHandler::handleRequest(const RequestInfo& info)
         default:
         {
             std::cout << "invalid code: " << info.id << std::endl;
-            return RequestResult{ std::vector<unsigned char>(), this };
+            std::vector<unsigned char> errorPacket = { 99, 0 , 0 ,0, 0 };
+            return RequestResult{ errorPacket, nullptr };
         }
     }
 }

@@ -28,11 +28,13 @@ namespace clientSideGUI
         {
             var mainWindow = (MainWindow)Application.Current.MainWindow;
 
-            NavigationService.Navigate(mainWindow.MainMenuPage);
+            mainWindow.MainFrame.Navigate(mainWindow.MainMenuPage);
         }
 
         public void showHighScores(HighScoreResponse response)
         {
+            BestScores.Items.Clear();
+
             foreach (string user in response.statistics)
             {
                 BestScores.Items.Add(user);

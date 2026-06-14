@@ -93,8 +93,7 @@ void Game::removePlayer(LoggedUser user)
     auto it = m_players.find(user);
 
     if (it != m_players.end())
-    {
-        sumitGameStatsToDB(it->second);
+    {        
         m_players.erase(it);
     }
 }
@@ -121,7 +120,7 @@ std::vector<PlayerResults> Game::getGameResults()
 	return results;
 }
 
-void Game::sumitGameStatsToDB(GameData data)
+bool Game::isEmpty() const
 {
-    
+    return this->m_players.empty();
 }

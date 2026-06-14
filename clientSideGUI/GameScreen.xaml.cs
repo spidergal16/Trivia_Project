@@ -53,7 +53,8 @@ namespace clientSideGUI
             {
                 _questionNumber++;
                 var mainWindow = (MainWindow)Application.Current.MainWindow;
-                NavigationService.Navigate(mainWindow.MainMenuPage);
+
+                mainWindow.MainFrame.Navigate(mainWindow.MainMenuPage);
             }
             else
             {
@@ -95,6 +96,10 @@ namespace clientSideGUI
                         _questionNumber++;
                     }
                     Communicator.CreateThreadForSend("", Constants.GET_GAME_RESULT_CODE);
+                    var mainWindow = (MainWindow)Application.Current.MainWindow;
+                    mainWindow.MainFrame.Navigate(mainWindow.AfterGamePage);
+                    mainWindow.AfterGamePage.StartResultsUpdate();
+
                     return;
                 }    
 
@@ -180,6 +185,8 @@ namespace clientSideGUI
 
         public void LeaveButton_Click(object sender, EventArgs e)
         {
+            _answerTimer.Stop();
+
             Communicator.CreateThreadForSend("", Constants.LEAVE_GAME_CODE);
         }
 

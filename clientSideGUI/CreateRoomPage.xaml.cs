@@ -62,7 +62,7 @@ namespace clientSideGUI
 
                 mainWindow.InRoomPage.setRoomId(response.roomId);
 
-                NavigationService.Navigate(mainWindow.InRoomPage);
+                mainWindow.MainFrame.Navigate(mainWindow.InRoomPage);
                 mainWindow.InRoomPage.setKeepRefresh(true);
                 mainWindow.InRoomPage.CreateRefreshingThread();
                 mainWindow.InRoomPage.setIsAdmin(true);
@@ -74,7 +74,7 @@ namespace clientSideGUI
         {
             var mainWindow = (MainWindow)Application.Current.MainWindow;
 
-            NavigationService.Navigate(mainWindow.MainMenuPage);
+            mainWindow.MainFrame.Navigate(mainWindow.MainMenuPage);
         }
     }
 }

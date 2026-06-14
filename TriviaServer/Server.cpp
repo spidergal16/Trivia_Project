@@ -6,11 +6,12 @@
 
 #include <thread>
 
-Server::Server()
+Server::Server() : m_database(new SqliteDatabase()), m_handlerFactory(m_database)
 {
-	m_database = new SqliteDatabase();
-	m_database->open();
-	this->m_handlerFactory = RequestHandlerFactory(this->m_database);
+	if (m_database != nullptr)
+	{
+		m_database->open();
+	}	
 }
 
 Server::~Server()
