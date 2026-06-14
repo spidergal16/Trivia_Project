@@ -101,6 +101,9 @@ void Game::removePlayer(LoggedUser user)
         gameResults.wrongAnswerCount = userData.wrongAnswerCount;
         gameResults.username = user.getUsername();
 
+        std::cout << "Stats to update: " << gameResults.averageAnswerTime << std::endl;
+        std::cout << gameResults.correctAnswerCount << std::endl;
+
         this->submitGameStatsToDB(gameResults);
 
         m_players.erase(it);
