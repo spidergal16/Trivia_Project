@@ -314,8 +314,7 @@ std::vector<Question> SqliteDatabase::getQuestions(const unsigned int questionNu
 				sqlite3_finalize(stmt);
 				throw std::runtime_error("Error executing!");
 			}
-
-			currQuestion = Question(questionStr, answers);
+			
 			qVector.push_back(currQuestion);
 
 			sqlite3_finalize(getAnswersStmt);
@@ -329,6 +328,8 @@ std::vector<Question> SqliteDatabase::getQuestions(const unsigned int questionNu
 	}
 
 	sqlite3_finalize(stmt);
+
+	std::cout << "Answers in DB: " << qVector[0].getPossibleAnswers()[1] << std::endl;
 
 	return qVector;
 }

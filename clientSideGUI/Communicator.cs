@@ -151,6 +151,10 @@ namespace clientSideGUI
                         mainWindow.GameScreen.handleLeaveGameResponse(responseContentStr);
                         break;
 
+                    case Constants.GET_QUESTION_CODE:
+                        mainWindow.GameScreen.handleGetQuestionResponse(responseContentStr);
+                        break;
+
                     default:
                         MessageBox.Show("invalid code: " + responseCodeInteger);
                         break;

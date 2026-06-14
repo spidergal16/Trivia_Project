@@ -230,7 +230,14 @@ Buffer JsonResponsePacketSerializer::serializeResponse(GetQuestionResponse respo
 {
     Buffer buffer;
     Byte msgCode = static_cast<Byte>(GET_QUESTION_CODE);
-    json j = json{ {"status", response.status}, {"question", response.question}, {"answers", response.answers}};
+
+    std::map<std::string, std::string> mapForSerialize;
+    for (const auto& answerPair : response.answers)
+    {
+        mapForSerialize[std::to_string(answerPair.first)] = answerPair.second;
+    }
+
+    json j = json{ {"status", response.status}, {"question", response.question}, {"answers", mapForSerialize}};
 
     buildBuffer(buffer, msgCode, j);
 
