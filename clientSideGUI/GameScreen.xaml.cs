@@ -24,7 +24,7 @@ namespace clientSideGUI
         private double _answerTimeout;
         private DispatcherTimer _answerTimer;
         private double _remainingTime;
-
+        private Brush _deafultAnswerColor;
         private Communicator Communicator
         {
             get
@@ -35,6 +35,8 @@ namespace clientSideGUI
         public GameScreen()
         {
             InitializeComponent();
+
+            _deafultAnswerColor = option1.Background;
 
             _answerTimer = new DispatcherTimer();
             _answerTimer.Interval = TimeSpan.FromSeconds(1);
@@ -91,7 +93,7 @@ namespace clientSideGUI
                 Button[] answerButtons = { option1, option2, option3, option4 };
                 foreach (Button button in answerButtons)
                 {
-                    button.ClearValue(BackgroundProperty);
+                    button.Background = _deafultAnswerColor;
                 }
 
 
