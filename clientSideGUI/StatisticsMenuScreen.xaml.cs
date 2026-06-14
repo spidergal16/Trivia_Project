@@ -42,22 +42,24 @@ namespace clientSideGUI
 
         private void PersonalStats_Click(object sender, RoutedEventArgs e)
         {
-            Communicator.CreateThreadForSend("", Constants.GET_PERSONAL_STATS_CODE);            
+            Communicator.CreateThreadForSend("", Constants.GET_PERSONAL_STATS_CODE);
             var mainWindow = (MainWindow)Application.Current.MainWindow;
-            
+
             NavigationService.Navigate(mainWindow.PersonalStatisticsPage);
         }
         private void HighScores_Click(object sender, RoutedEventArgs e)
         {
-            Communicator.CreateThreadForSend("", Constants.GET_HIGH_SCORE_CODE);            
-            var mainWindow = (MainWindow)Application.Current.MainWindow;            
+            Communicator.CreateThreadForSend("", Constants.GET_HIGH_SCORE_CODE);
+            var mainWindow = (MainWindow)Application.Current.MainWindow;
             NavigationService.Navigate(mainWindow.HighScoresPage);
         }
 
-        public void handleHighScoreResponse(string buffer)
+        public void HandleHighScoreResponse(string buffer)
         {
             HighScoreResponse response = Deserializer.HandleHighScoreResponse(buffer);
-            MessageBox.Show(string.Join(Environment.NewLine, response.Statistics));
+            var mainWindow = (MainWindow)Application.Current.MainWindow;
+            mainWindow.HighScoresPage.showHighScores(response);
+
         }
     }
 }

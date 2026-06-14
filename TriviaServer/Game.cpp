@@ -1,5 +1,7 @@
 #include "Game.h"
+#include <iostream>
 #include <stdexcept>
+#include <chrono>
 
 Game::Game(std::vector<Question> questions, std::vector<LoggedUser> players, int gameId) : m_questions(questions), m_gameId(gameId)
 {
@@ -9,7 +11,7 @@ Game::Game(std::vector<Question> questions, std::vector<LoggedUser> players, int
         data.currentQuestion = questions[0];
         data.correctAnswerCount = 0;
         data.wrongAnswerCount = 0;
-        data.averangeAnswerTime = 0;
+        data.averageAnswerTime = 0;
         m_players.insert({ player, data });
 	}
 }
@@ -19,18 +21,13 @@ Question& Game::getQuestionForUser(std::string username)
     for (auto& player : m_players)
     {
         if (player.first.getUsername() == username)
-        {
-            GameData& data = player.second;
-
-            for (size_t i = 0; i < m_questions.size(); i++)
+        {            
+            if (player.second.questionSentTime.time_since_epoch().count() == 0)
             {
-                if (m_questions[i].getQuestion() == data.currentQuestion.getQuestion())
-                {
-                    return data.currentQuestion;
-                }
+                player.second.questionSentTime = std::chrono::steady_clock::now();
             }
-
-            throw std::runtime_error("couldnt find the question");
+            
+            return player.second.currentQuestion;            
         }
     }
 
@@ -43,7 +40,16 @@ void Game::submitAnswer(std::string username, unsigned int answerId)
     {
         if (player.first.getUsername() == username)
         {
-            GameData& data = player.second;
+            GameData& data = player.second;            
+            
+            auto submitAnswerTime = std::chrono::steady_clock::now();            
+
+            std::chrono::duration<double> timeDiff = submitAnswerTime - data.questionSentTime;
+            double currentAnswerTime = timeDiff.count();            
+
+            double prevAnswersTime = data.averageAnswerTime * (data.correctAnswerCount + data.wrongAnswerCount);
+            double updatedAverageTime = (prevAnswersTime + currentAnswerTime) / (double)(data.correctAnswerCount + data.wrongAnswerCount + 1);
+            data.averageAnswerTime = updatedAverageTime;            
 
             bool isCorrect = (answerId == data.currentQuestion.getCorrectAnswerId());
 
@@ -58,8 +64,7 @@ void Game::submitAnswer(std::string username, unsigned int answerId)
 
             for (size_t i = 0; i < m_questions.size(); i++)
             {
-                if (m_questions[i].getQuestion() ==
-                    data.currentQuestion.getQuestion())
+                if (m_questions[i].getQuestion() == data.currentQuestion.getQuestion())
                 {
                     if (i + 1 < m_questions.size())
                     {
@@ -69,6 +74,10 @@ void Game::submitAnswer(std::string username, unsigned int answerId)
                     {
 						data.currentQuestion = Question();
                     }
+
+                    data.questionSentTime = std::chrono::time_point<std::chrono::steady_clock>();
+
+                    return;
                 }
             }
 
@@ -105,7 +114,7 @@ std::vector<PlayerResults> Game::getGameResults()
         playerResult.username = player.first.getUsername();
         playerResult.correctAnswerCount = player.second.correctAnswerCount;
         playerResult.wrongAnswerCount = player.second.wrongAnswerCount;
-        playerResult.averageAnswerTime = player.second.averangeAnswerTime;
+        playerResult.averageAnswerTime = player.second.averageAnswerTime;
         results.push_back(playerResult);
 	}
 

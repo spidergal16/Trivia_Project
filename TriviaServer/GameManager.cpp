@@ -15,7 +15,7 @@ Game GameManager::createGame(Room& room)
 	std::vector<Question> questions = m_database->getQuestions(room.getMetadata().numOfQuestionsInGame);
     std::cout << "1" << std::endl;
 	std::vector<LoggedUser> users = room.getLoggedUsersVector();
-    std::cout << "2" << std::endl;
+    std::cout << "2" << std::endl;    
 
 	Game newGame(questions, users, currentId);
     std::cout << "3" << std::endl;

@@ -1,4 +1,4 @@
-﻿using System;
+﻿﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -98,6 +98,7 @@ namespace clientSideGUI
         public void handleGetRoomStateResponse(string buffer)
         {
             GetRoomStateResponse response = Deserializer.HandleGetRoomStateResponse(buffer);
+            var mainWindow = (MainWindow)Application.Current.MainWindow;
 
             if (response.status == 0)
             {
@@ -108,10 +109,11 @@ namespace clientSideGUI
             if(response.hasGameBegun == true)
             {
                 _keepRefresh = false;
-                var mainWindow = (MainWindow)Application.Current.MainWindow;
                 NavigationService.Navigate(mainWindow.GameScreen);
                 return;
             }
+
+            mainWindow.GameScreen.SetTimeout(response.answerTimeout);
 
             Application.Current.Dispatcher.Invoke(() =>
             {
@@ -197,6 +199,7 @@ namespace clientSideGUI
             var mainWindow = (MainWindow)Application.Current.MainWindow;
 
             NavigationService.Navigate(mainWindow.GameScreen);
+            Communicator.CreateThreadForSend("", Constants.GET_QUESTION_CODE);
         }
     }
 }

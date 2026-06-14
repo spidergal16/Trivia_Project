@@ -46,6 +46,7 @@ RequestResult GameRequestHandler::handleRequest(const RequestInfo& info)
 RequestResult GameRequestHandler::getQuestion(RequestInfo info)
 {
     GetQuestionResponse response;
+    
 	Question q = m_game.getQuestionForUser(m_user.getUsername());
     response.question = q.getQuestion();
     response.answers = q.getPossibleAnswers();
@@ -62,10 +63,11 @@ RequestResult GameRequestHandler::getQuestion(RequestInfo info)
 
 RequestResult GameRequestHandler::submitAnswer(RequestInfo info)
 {
-	SubmitAnswerRequest request = JsonRequestPacketDeserializer::deserializeSubmitAnswerRequest(info.buffer);
-	m_game.submitAnswer(m_user.getUsername(), request.answerId);
+	SubmitAnswerRequest request = JsonRequestPacketDeserializer::deserializeSubmitAnswerRequest(info.buffer);    
 
-	Question currentQuestion = m_game.getQuestionForUser(m_user.getUsername());
+    Question currentQuestion = m_game.getQuestionForUser(m_user.getUsername());
+
+	m_game.submitAnswer(m_user.getUsername(), request.answerId);    
 
     SubmitAnswerResponse response;
     response.correctAnswerId = currentQuestion.getCorrectAnswerId();

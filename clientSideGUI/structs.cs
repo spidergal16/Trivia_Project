@@ -19,7 +19,7 @@ namespace clientSideGUI
         public bool hasGameBegun { get; set; }
 
         public string DisplayText => $"{name} (roomId: {id})";
-    }    
+    }
 
     public class GetRoomsResponse
     {
@@ -79,7 +79,7 @@ namespace clientSideGUI
     public class HighScoreResponse
     {
         public int status { get; set; }
-        public List<string> Statistics { get; set; }
+        public List<string> statistics { get; set; }
     }
 
     public class JoinRoomRequest
@@ -146,10 +146,10 @@ namespace clientSideGUI
 
     public class PlayerResults
     {
-        public string username {  get; set; }
+        public string username { get; set; }
         public uint correctAnswerCount { get; set; }
-        public uint wrongAnswerCount {  get; set; }
-        public double averageAnswerTime {  get; set; }
+        public uint wrongAnswerCount { get; set; }
+        public double averageAnswerTime { get; set; }
     }
 
 

@@ -44,6 +44,10 @@ namespace clientSideGUI
         {
             GetGameResultsResponse response = Deserializer.HandleGetGameResultResponse(buffer);
 
+            var mainWindow = (MainWindow)Application.Current.MainWindow;
+
+            NavigationService.Navigate(mainWindow.AfterGamePage);
+
             Application.Current.Dispatcher.Invoke(() =>
             {
                 foreach (PlayerResults result in response.results)

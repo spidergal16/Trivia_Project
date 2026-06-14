@@ -20,7 +20,7 @@
             <ColumnDefinition Width="574*"/>
             <ColumnDefinition Width="227*"/>
         </Grid.ColumnDefinitions>
-        <TextBlock x:Name="QuestionTimer" Text="00:00" FontSize="30" FontWeight="Bold" Margin="50,42,50,361" Grid.Column="1" TextAlignment="Center" Foreground="#FFFAD192">
+        <TextBlock x:Name="QuestionTimer" Text="00:00" FontSize="30" FontWeight="Bold" Margin="0, 42, 0, 0" Grid.Column="1" TextAlignment="Center" Foreground="#FFFAD192" Height="40" Width="100" VerticalAlignment="Top">   
             <TextBlock.Background>
                 <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                     <GradientStop Color="#FF0373B1"/>
@@ -29,7 +29,7 @@
             </TextBlock.Background>
         </TextBlock>
 
-        <TextBlock x:Name="QuestionText" FontSize="25" Foreground="White" Margin="242,78,16,267" TextAlignment="Center" FontWeight="Bold">
+        <TextBlock x:Name="QuestionText" FontSize="20" Foreground="White" Margin="242,78,16,267" TextAlignment="Center" FontWeight="Bold">
             <TextBlock.Background>
                 <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                     <GradientStop Color="#FF0072B1"/>
