@@ -37,7 +37,7 @@ namespace clientSideGUI
         {
             var mainWindow = (MainWindow)Application.Current.MainWindow;
 
-            NavigationService.Navigate(mainWindow.MainMenuPage);
+            mainWindow.MainFrame.Navigate(mainWindow.MainMenuPage);
         }
 
         public void handleStatisticsResponse(string buffer)

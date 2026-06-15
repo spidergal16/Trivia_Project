@@ -1,8 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Numerics;
 using System.Text;
 using System.Threading.Tasks;
+using System.Xml.Linq;
 
 namespace clientSideGUI
 {
@@ -14,9 +16,10 @@ namespace clientSideGUI
         public uint numOfQuestionsInGame { get; set; }
         public uint timePerQuestion { get; set; }
         public uint isActive { get; set; }
+        public bool hasGameBegun { get; set; }
 
         public string DisplayText => $"{name} (roomId: {id})";
-    }    
+    }
 
     public class GetRoomsResponse
     {
@@ -76,7 +79,7 @@ namespace clientSideGUI
     public class HighScoreResponse
     {
         public int status { get; set; }
-        public List<string> Statistics { get; set; }
+        public List<string> statistics { get; set; }
     }
 
     public class JoinRoomRequest
@@ -116,5 +119,48 @@ namespace clientSideGUI
         public List<string> players { get; set; }
         public uint questionsCount { get; set; }
         public uint answerTimeout { get; set; }
+    }
+
+    public class LeaveGameResponse
+    {
+        public uint status { get; set; }
+    }
+
+    public class GetQuestionResponse
+    {
+        public uint status { get; set; }
+        public string question { get; set; }
+        public Dictionary<uint, string> answers { get; set; }
+    }
+
+    public class SubmitAnswerResponse
+    {
+        public uint status { get; set; }
+        public uint correctAnswerId { get; set; }
+    }
+
+    public class SubmitAnswerRequest
+    {
+        public uint answerId { get; set; }
+    }
+
+    public class PlayerResults
+    {
+        public string username { get; set; }
+        public uint correctAnswerCount { get; set; }
+        public uint wrongAnswerCount { get; set; }
+        public double averageAnswerTime { get; set; }
+    }
+
+
+    public class GetGameResultsResponse
+    {
+        public uint status { get; set; }
+        public List<PlayerResults> results { get; set; }
+    }
+
+    public class StartRoomResponse
+    {
+        public uint status { get; set; }
     }
 }

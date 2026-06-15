@@ -55,7 +55,7 @@ namespace clientSideGUI
 
                 foreach (RoomData room in response.rooms)
                 {
-                    if (room.isActive == 1)
+                    if (room.isActive == 1 && room.hasGameBegun == false)
                     {
                         AvailableRoomsList.Items.Add(room);                        
                     }
@@ -84,7 +84,7 @@ namespace clientSideGUI
             this._keepRefresh = false;
             var mainWindow = (MainWindow)Application.Current.MainWindow;
 
-            NavigationService.Navigate(mainWindow.MainMenuPage);
+            mainWindow.MainFrame.Navigate(mainWindow.MainMenuPage);
         }
 
         public void handleJoinRoomRequest(string buffer)
@@ -97,12 +97,15 @@ namespace clientSideGUI
                 return;
             }
 
+            MessageBox.Show("good, should refresh room");
+
             var mainWindow = (MainWindow)Application.Current.MainWindow;
 
-            NavigationService.Navigate(mainWindow.InRoomPage);
+            mainWindow.MainFrame.Navigate(mainWindow.InRoomPage);
             mainWindow.InRoomPage.setKeepRefresh(true);
             mainWindow.InRoomPage.CreateRefreshingThread();
             mainWindow.InRoomPage.setIsAdmin(false);
+            mainWindow.InRoomPage.showStartButton();
         }
 
         private void RefreshRoomsList()

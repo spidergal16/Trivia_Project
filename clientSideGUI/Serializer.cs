@@ -67,5 +67,15 @@ namespace clientSideGUI
 
             return JsonSerializer.Serialize(data);
         }
+
+        public static string SerializeSubmitAnswer(uint answerId)
+        {
+            SubmitAnswerRequest data = new SubmitAnswerRequest
+            {
+                answerId = answerId
+            };
+
+            return JsonSerializer.Serialize(data);
+        }
     }
 }

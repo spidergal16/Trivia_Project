@@ -28,7 +28,7 @@ namespace clientSideGUI
         }
 
         public void CreateThreadForSend(String dataToSend, int code)
-        {            
+        {
             Thread sendDataT = new Thread(() => SendData(dataToSend, code));
             sendDataT.Start();
         }
@@ -85,7 +85,7 @@ namespace clientSideGUI
                 int bytesReadMessage = clientStream.Read(responseData, 0, responseLenInteger);
 
                 responseContentStr = Encoding.ASCII.GetString(responseData);
-            }            
+            }
 
             Application.Current.Dispatcher.Invoke(() =>
             {
@@ -104,7 +104,7 @@ namespace clientSideGUI
                         break;
 
                     case Constants.GET_PERSONAL_STATS_CODE:
-                        mainWindow.PersonalStatisticsPage.handleStatisticsResponse(responseContentStr); 
+                        mainWindow.PersonalStatisticsPage.handleStatisticsResponse(responseContentStr);
                         break;
 
                     case Constants.LOGOUT_CODE:
@@ -128,7 +128,7 @@ namespace clientSideGUI
                         break;
 
                     case Constants.GET_HIGH_SCORE_CODE:
-                        mainWindow.StatisticsPage.handleHighScoreResponse(responseContentStr);
+                        mainWindow.StatisticsPage.HandleHighScoreResponse(responseContentStr);
                         break;
 
                     case Constants.LEAVE_ROOM_CODE:
@@ -141,6 +141,26 @@ namespace clientSideGUI
 
                     case Constants.GET_ROOM_STATE_REQUEST:
                         mainWindow.InRoomPage.handleGetRoomStateResponse(responseContentStr);
+                        break;
+
+                    case Constants.START_GAME_REQUEST:
+                        mainWindow.InRoomPage.handleStartGameResponse(responseContentStr);
+                        break;
+
+                    case Constants.LEAVE_GAME_CODE:
+                        mainWindow.GameScreen.handleLeaveGameResponse(responseContentStr);
+                        break;
+
+                    case Constants.GET_QUESTION_CODE:
+                        mainWindow.GameScreen.handleGetQuestionResponse(responseContentStr);
+                        break;
+
+                    case Constants.SUBMIT_ANSWER_CODE:
+                        mainWindow.GameScreen.HandleSubmitAnswerResponse(responseContentStr);
+                        break;
+
+                    case Constants.GET_GAME_RESULT_CODE:
+                        mainWindow.AfterGamePage.handleGameResultResponse(responseContentStr);
                         break;
 
                     default:

@@ -28,6 +28,10 @@ namespace clientSideGUI
         public HighScoresScreen HighScoresPage { get; private set; }
         public InRoomScreen InRoomPage { get; private set; }
 
+        public GameScreen GameScreen { get; private set; }
+
+        public AfterGamePage AfterGamePage { get; private set; }
+
         public MainWindow()
         {
             InitializeComponent();
@@ -42,6 +46,8 @@ namespace clientSideGUI
             JoinRoomPage = new JoinRoom();
             HighScoresPage = new HighScoresScreen();
             InRoomPage = new InRoomScreen();
+            GameScreen = new GameScreen();
+            AfterGamePage = new AfterGamePage();
 
             MainFrame.Navigate(LoginAndSignupPage);
         }

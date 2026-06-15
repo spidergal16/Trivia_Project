@@ -9,7 +9,7 @@ class StatisticsManager
 public:
 	StatisticsManager(IDatabase* database);
 	std::vector<std::string> getHighScore();
-	std::vector<std::string> getUserStatistics(std::string username);
+	std::vector<std::string> getUserStatistics(const std::string& username);
 
 private:
 	IDatabase* m_database;

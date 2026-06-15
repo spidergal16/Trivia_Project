@@ -2,6 +2,8 @@
 #include <string>
 #include <vector>
 #include <ctime>
+#include <chrono>
+#include "Question.h"
 
 class IRequestHandler;
 
@@ -19,10 +21,16 @@ class IRequestHandler;
 #define GET_HIGH_SCORE_CODE 109
 #define LEAVE_ROOM_CODE 110
 #define GET_PERSONAL_STATS_CODE 111
-#define CLOSE_ROOM_CODE 112
-#define START_GAME_CODE 113
-#define GET_ROOM_STATE_CODE 114
-
+#define CLOSE_ROOM_REQUEST 112
+#define START_GAME_REQUEST 113
+#define GET_ROOM_STATE_REQUEST 114
+#define LEAVE_ROOM_REQUEST 115
+#define LEAVE_GAME_CODE 116
+#define GET_QUESTION_CODE 117
+#define SUBMIT_ANSWER_CODE 118
+#define GET_GAME_RESULTS_CODE 119
+#define SUBMIT_WRONG_ANSWER_CODE 120
+#define SIGNOUT_REQ 121
 
 enum MessageType
 {
@@ -41,6 +49,15 @@ struct RoomData
 	unsigned int numOfQuestionsInGame;
 	unsigned int timePerQuestion;
 	unsigned int isActive;
+	bool hasGameBegun;
+};
+
+struct PlayerResults
+{
+	std::string username;
+	unsigned int correctAnswerCount;
+	unsigned int wrongAnswerCount;
+	double averageAnswerTime;
 };
 
 struct ErrorResponse
@@ -165,8 +182,41 @@ struct GetRoomStateResponse
 	int answerTimeout;
 };
 
-
 struct LeaveRoomResponse
 {
 	unsigned int status;
+};
+
+struct LeaveGameResponse
+{
+	unsigned int status;
+};
+
+struct GetQuestionResponse
+{
+	unsigned int status;
+	std::string question;
+	std::map<unsigned int, std::string> answers;
+};
+
+struct SubmitAnswerResponse
+{
+	unsigned int status;
+	unsigned int correctAnswerId;
+};
+
+struct GetGameResultsResponse
+{
+	unsigned int status;
+	std::vector<PlayerResults> results;
+};
+
+struct GameData
+{
+	Question currentQuestion;
+	unsigned int correctAnswerCount;
+	unsigned int wrongAnswerCount;
+	double averageAnswerTime;
+
+	std::chrono::time_point<std::chrono::steady_clock> questionSentTime;
 };

@@ -22,12 +22,55 @@
             </Button.Background>
         </Button>
 
-        <StackPanel HorizontalAlignment="Left" VerticalAlignment="Top" Canvas.Left="289" Canvas.Top="68">
-            <TextBox x:Name="RoomNameInput" Margin="15" Text="enter room name..." Height="30" Background="White" Foreground="Black"/>
-            <TextBox x:Name="MaxPLayersInput" Margin="15" Text="enter amount of max players..." Height="30" Background="White" Foreground="Black"/>
-            <TextBox x:Name="QuestionsAnswerTimeInput" Margin="15" Text="enter questions answer time..." Height="30" Background="White" Foreground="Black"/>
-            <TextBox x:Name="QuestionsAmountInput" Margin="15" Text="enter questions amount..." Height="30" Background="White" Foreground="Black"/>
-            <Button x:Name="CreateRoomSubmitButton" Margin="15" Content="send" Click="CreateRoomButton_Click" Width="192" Height="44"/>
+        <StackPanel HorizontalAlignment="Left" VerticalAlignment="Top" Canvas.Left="299" Canvas.Top="81">
+            <TextBlock Name="RoomNameInstruction" Text="enter room name:" FontSize="20" FontWeight="Bold" Foreground="#FF0C5CB5"/>
+
+            <TextBox x:Name="RoomNameInput" Margin="5" Height="30" Foreground="Black">
+                <TextBox.Background>
+                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                        <GradientStop Color="#FF1886FF"/>
+                        <GradientStop Color="#FF0B59AF" Offset="1"/>
+                    </LinearGradientBrush>
+                </TextBox.Background>
+            </TextBox>
+
+            <TextBlock Name="RoomMaxInstruction" Text="enter max players:" FontSize="20" FontWeight="Bold" Foreground="#FF0C5CB5"/>
+            <TextBox x:Name="MaxPLayersInput" Margin="5" Height="30" Foreground="Black">
+                <TextBox.Background>
+                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                        <GradientStop Color="#FF0B59AF"/>
+                        <GradientStop Color="#FF1783F9" Offset="1"/>
+                    </LinearGradientBrush>
+                </TextBox.Background>
+            </TextBox>
+
+            <TextBlock Name="RoomTimeInstruction" Text="enter answer time:" FontSize="20" FontWeight="Bold" Foreground="#FF0C5CB5"/>
+            <TextBox x:Name="QuestionsAnswerTimeInput" Margin="5" Height="30" Foreground="Black">
+                <TextBox.Background>
+                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                        <GradientStop Color="#FF0B59AF"/>
+                        <GradientStop Color="#FF1781F6" Offset="1"/>
+                    </LinearGradientBrush>
+                </TextBox.Background>
+            </TextBox>
+
+            <TextBlock Name="RoomQuestionNumInstruction" Text="enter question amount:" FontSize="20" FontWeight="Bold" Foreground="#FF0C5CB5"/>
+            <TextBox x:Name="QuestionsAmountInput" Margin="5" Height="30" Foreground="Black">
+                <TextBox.Background>
+                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                        <GradientStop Color="#FF0B59AF"/>
+                        <GradientStop Color="#FF157AE9" Offset="1"/>
+                    </LinearGradientBrush>
+                </TextBox.Background>
+            </TextBox>
+            <Button x:Name="CreateRoomSubmitButton" Margin="5" Content="send" Click="CreateRoomButton_Click" Width="192" Height="44" Foreground="White" FontSize="24" FontWeight="Bold">
+                <Button.Background>
+                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                        <GradientStop Color="#FF0B59AF"/>
+                        <GradientStop Color="#FF1477E4" Offset="1"/>
+                    </LinearGradientBrush>
+                </Button.Background>
+            </Button>
         </StackPanel>
 
     </Canvas>

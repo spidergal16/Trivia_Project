@@ -22,5 +22,11 @@ namespace clientSideGUI
         public const int CLOSE_ROOM_REQUEST = 112;
         public const int START_GAME_REQUEST = 113;
         public const int GET_ROOM_STATE_REQUEST = 114;
+        public const int LEAVE_ROOM_REQUEST = 115;
+        public const int LEAVE_GAME_CODE = 116;
+        public const int GET_QUESTION_CODE = 117;
+        public const int SUBMIT_ANSWER_CODE = 118;
+        public const int GET_GAME_RESULT_CODE = 119;
+        public const int SUBMIT_WRONG_ANSWER_CODE = 120;
     }
 }
